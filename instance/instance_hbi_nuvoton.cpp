@@ -9,7 +9,7 @@
  * @brief Global driver instances initialization for Nuvoton HBI peripheral.
  */
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 
 #if defined(__M46x_SUBFAMILY)
 

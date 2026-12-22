@@ -10,12 +10,13 @@
  * @brief MCU Support Package (MSP) system/peripheral clock configuration for Nuvoton M2xx.
  */
 
-#include <drv/peripheral.h>
 
 #if defined(__M25x_FAMILY)
 
+#include <drv/peripherals.h>
 #include <config.h>
 #include <instance.h>
+#include <yss/reg.h>
 
 #if defined(__M251_SUBFAMILY)
 #define FBDIV_VALUE		(24)

@@ -8,7 +8,7 @@
 #ifndef YSS_DRV_BPWM__H_
 #define YSS_DRV_BPWM__H_
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/Drv.h>
 #include <yss/error.h>
 

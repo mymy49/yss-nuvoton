@@ -9,7 +9,7 @@
  * @brief Global driver instances initialization for Nuvoton I2C peripheral.
  */
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY) || defined(__M25x_FAMILY)
 

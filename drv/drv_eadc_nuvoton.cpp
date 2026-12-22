@@ -8,7 +8,7 @@
 #if defined(__M251_SUBFAMILY)
 
 #include <yss.h>
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/NuvotonEadc.h>
 #include <yss/scheduler.h>
 #include <yss/reg.h>

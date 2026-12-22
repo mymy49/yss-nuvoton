@@ -10,7 +10,7 @@
 
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY)
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/Drv.h>
 #include <yss/error.h>
 

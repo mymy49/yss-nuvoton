@@ -10,7 +10,7 @@
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY) || defined(__M25x_FAMILY)
 
 #include <yss.h>
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/NuvotonCrc.h>
 #include <yss/scheduler.h>
 #include <yss/reg.h>

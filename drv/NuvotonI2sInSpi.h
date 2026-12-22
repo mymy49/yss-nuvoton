@@ -8,7 +8,7 @@
 #ifndef YSS_NUVOTON_DRV_I2S__H_
 #define YSS_NUVOTON_DRV_I2S__H_
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/I2s.h>
 #include <drv/Dma.h>
 

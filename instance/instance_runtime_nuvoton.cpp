@@ -14,7 +14,7 @@
 #include <config.h>
 #include <instance.h>
 #include <util/runtime.h>
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 
 #pragma GCC optimize("O1")
 

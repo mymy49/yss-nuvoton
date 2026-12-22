@@ -9,12 +9,12 @@
  * @brief Global driver instances initialization for Nuvoton CRC peripheral.
  */
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 
 #if defined(__M251_SUBFAMILY) || defined(__M46x_SUBFAMILY)
 
 #include "../drv/NuvotonCrc.h"
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <config.h>
 #include <yss.h>
 

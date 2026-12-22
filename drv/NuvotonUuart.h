@@ -8,7 +8,7 @@
 #ifndef YSS_NUVOTON_DRV_UUART__H_
 #define YSS_NUVOTON_DRV_UUART__H_
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <stdint.h>
 #include <drv/Uart.h>
 #include "NuvotonDma.h"

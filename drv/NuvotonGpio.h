@@ -9,7 +9,7 @@
 #define YSS_CLASS_GPIO_NUVOTON__H_
 
 #include <yss/error.h>
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/Drv.h>
 #include <yss/scheduler.h>
 

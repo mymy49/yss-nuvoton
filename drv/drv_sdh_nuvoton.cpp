@@ -7,7 +7,7 @@
 
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY)
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/NuvotonSdh.h>
 #include <yss/reg.h>
 #include <util/Timeout.h>

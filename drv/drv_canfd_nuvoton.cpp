@@ -10,7 +10,7 @@
 #if defined(__M46x_SUBFAMILY)
 
 #include <yss.h>
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <drv/NuvotonCanFd.h>
 #include <yss/scheduler.h>
 #include <yss/reg.h>

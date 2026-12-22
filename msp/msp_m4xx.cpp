@@ -10,7 +10,7 @@
  * @brief MCU Support Package (MSP) system/peripheral clock configuration for Nuvoton M4xx.
  */
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY)
 

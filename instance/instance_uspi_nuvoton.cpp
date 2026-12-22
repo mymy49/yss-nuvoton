@@ -11,7 +11,7 @@
 
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY) || defined(__M25x_FAMILY)
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <instance.h>
 #include <config.h>
 #include <yss.h>

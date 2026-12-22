@@ -16,7 +16,7 @@ All peripheral drivers in `yss-nuvoton` derive from the hardware-independent bas
 ### Nuvoton Peripheral Drivers (`drv/`)
 | Category | Driver Classes & Modules |
 |---|---|
-| Core & System | `NuvotonClock` (Cortex-M & Cortex-A35), `NuvotonGpio` (pin-mux definitions for M25x, M43x, M46x, MA35H0), `NuvotonDma` (PDMA + dynamic channel allocator + `memdma` + MA35H0 PDMA), `NuvotonFlash`, `NuvotonCrc`, `NuvotonWdt` |
+| Core & System | `mcu.h` (target capability & core IRQ macros), `peripherals.h` (`NuMicro.h` wrapper), `NuvotonClock` (Cortex-M & Cortex-A35), `NuvotonGpio` (pin-mux definitions for M25x, M43x, M46x, MA35H0), `NuvotonDma` (PDMA + dynamic channel allocator + `memdma` + MA35H0 PDMA), `NuvotonFlash`, `NuvotonCrc`, `NuvotonWdt` |
 | Serial & Bus | `NuvotonUart`, `NuvotonUuart` (USCI UART), `NuvotonSpi`, `NuvotonUspi` (USCI SPI), `NuvotonQuadspi`, `NuvotonI2c`, `NuvotonCanFd` |
 | Networking & Audio | `NuvotonEmac` (Ethernet MAC), `NuvotonI2sInSpi` (I2S mode over SPI) |
 | Storage & External Memory | `NuvotonSdh` (SD/SDHC host controller), `NuvotonHbi` (HyperBus Interface / HyperRAM) |
@@ -38,7 +38,7 @@ All peripheral drivers in `yss-nuvoton` derive from the hardware-independent bas
 ```text
 yss-nuvoton/
 ├── instance.h          # Global extern declarations for enabled Nuvoton peripheral instances
-├── drv/                # Nuvoton peripheral driver implementations & GPIO alternate-function maps
+├── drv/                # Target mcu.h & peripherals.h, Nuvoton peripheral drivers & GPIO pin-mux maps
 ├── instance/           # Peripheral object instantiations, ISR vectors, DMA allocator, runtime/delay hooks
 ├── msp/                # MCU Support Packages (clock tree, PLL, MA35H0 MMU initialization)
 ├── usb_class/          # Nuvoton USB Device classes (CDC, DualCDC, Audio 1.0)
@@ -88,7 +88,7 @@ git submodule update --init --recursive
 ```
 
 ### 2. Project Integration & Configuration
-1. **Include paths**: Add `yss-nuvoton/`, `yss-nuvoton/yss/`, your application's `inc/` directory (containing `config.h`), and the Nuvoton NuMicro device header paths to your compiler include flags.
+1. **Include paths**: Add `yss-nuvoton/` (which provides `<drv/mcu.h>` and `<drv/peripherals.h>` required by `yss`), `yss-nuvoton/yss/`, your application's `inc/` directory (containing `config.h`), and the Nuvoton NuMicro device header paths to your compiler include flags.
 2. **Preprocessor macros**: Define the matching target macros in your build system (for example, `-D__M25x_FAMILY -D__M251_SUBFAMILY -D__M251KG6AE__` on NuMaker-M251KG).
 3. **Configuration header** (`config.h`): Copy a template from `config/` (e.g., `config/config_m251.h`) into your application's include directory and enable only the peripherals required by your board (`UART0_ENABLE`, `SPI0_ENABLE`, `I2C0_ENABLE`, `YSS_RUNTIME_TIMER`, `YSS_DELAY_TIMER`, etc.).
 4. **Build & Flash**: Build the project in Rowley CrossWorks for ARM (or your target Makefile/CMake setup) and program the device via Nu-Link / SWD / J-Link.
@@ -144,7 +144,7 @@ int main(void)
     // 2. Initialize board peripherals
     initializeBoard();
 
-    // 3. Periodically report uptime via UART0 and SWD debug console
+    // 3. Periodically report uptime to the SWD debug console
     while (1)
     {
         debug_printf("%d\r", (uint32_t)runtime::getMsec());

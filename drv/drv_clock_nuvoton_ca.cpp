@@ -9,7 +9,7 @@
 
 #include <drv/NuvotonClock.h>
 #include <yss/reg.h>
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 
 /**
  * @file drv_clock_nuvoton.cpp

@@ -8,7 +8,7 @@
 #ifndef YSS_DRV_NUVOTON_USCI__H_
 #define YSS_DRV_NUVOTON_USCI__H_
 
-#include <drv/peripheral.h>
+#include <drv/peripherals.h>
 #include <stdint.h>
 
 #include <drv/Spi.h>
