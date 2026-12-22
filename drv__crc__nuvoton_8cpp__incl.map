@@ -1,5 +1,5 @@
 <map id="drv/drv_crc_nuvoton.cpp" name="drv/drv_crc_nuvoton.cpp">
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,5,186,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="52,81,139,109"/>
+<area shape="rect" id="Node000002" href="$mcu_8h.html" title="Target MCU architecture selection, capability macros, and core interrupt abstractions." alt="" coords="52,81,139,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,32,98,66,93,64,94,36"/>
 </map>

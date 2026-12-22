@@ -99,12 +99,12 @@ $(function(){initNavTree('drv__crc__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * See the file &quot;LICENSE&quot; in the main directory of this archive for more details.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> */</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;drv/mcu.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="mcu_8h.html">drv/mcu.h</a>&gt;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#if defined(__M480_FAMILY) || defined(__M4xx_FAMILY) || defined(__M25x_FAMILY)</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;yss.h&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;drv/peripheral.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="peripherals_8h.html">drv/peripherals.h</a>&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#include &lt;<a class="code" href="NuvotonCrc_8h.html">drv/NuvotonCrc.h</a>&gt;</span></div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#include &lt;yss/scheduler.h&gt;</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#include &lt;yss/reg.h&gt;</span></div>
@@ -198,6 +198,8 @@ $(function(){initNavTree('drv__crc__nuvoton_8cpp_source.html','',''); });
 <div class="ttc" id="aclassNuvotonCrc_html_ab5c78b5eb32ceba92195fa398f28392a"><div class="ttname"><a href="classNuvotonCrc.html#ab5c78b5eb32ceba92195fa398f28392a">NuvotonCrc::NuvotonCrc</a></div><div class="ttdeci">NuvotonCrc(const Drv::setup_t drvSetup)</div></div>
 <div class="ttc" id="aclassNuvotonCrc_html_ae3e83c6c656d589cd75f59ef9fbd34cd"><div class="ttname"><a href="classNuvotonCrc.html#ae3e83c6c656d589cd75f59ef9fbd34cd">NuvotonCrc::calculate</a></div><div class="ttdeci">uint32_t calculate(void *src, uint32_t size) override</div><div class="ttdoc">Calculates the CRC checksum for a data block.</div></div>
 <div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689c"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a></div><div class="ttdeci">error_t</div></div>
+<div class="ttc" id="amcu_8h_html"><div class="ttname"><a href="mcu_8h.html">mcu.h</a></div><div class="ttdoc">Target MCU architecture selection, capability macros, and core interrupt abstractions.</div></div>
+<div class="ttc" id="aperipherals_8h_html"><div class="ttname"><a href="peripherals_8h.html">peripherals.h</a></div><div class="ttdoc">Nuvoton target hardware register and peripheral definition wrapper header.</div></div>
 <div class="ttc" id="areg_8h_html_aadd875c50f85a8cbbc22c6b41c83b916"><div class="ttname"><a href="https://mymy49.github.io/yss/reg_8h.html#aadd875c50f85a8cbbc22c6b41c83b916">setTwoFieldsData</a></div><div class="ttdeci">#define setTwoFieldsData(des, mask1, data1, shift1, mask2, data2, shift2)</div></div>
 <div class="ttc" id="areg_8h_html_abc82166295f640ab64422521a694e1b7"><div class="ttname"><a href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a></div><div class="ttdeci">#define setBitData(des, bit, shift)</div></div>
 <div class="ttc" id="astructDrv_1_1setup__t_html"><div class="ttname"><a href="https://mymy49.github.io/yss/structDrv_1_1setup__t.html">Drv::setup_t</a></div></div>

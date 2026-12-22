@@ -1,5 +1,5 @@
 <map id="instance/instance_canfd_nuvoton.cpp" name="instance/instance_canfd_nuvoton.cpp">
 <area shape="rect" id="Node000001" title="Global driver instances initialization for Nuvoton CANFD peripheral." alt="" coords="5,5,184,50"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="51,98,138,126"/>
+<area shape="rect" id="Node000002" href="$mcu_8h.html" title="Target MCU architecture selection, capability macros, and core interrupt abstractions." alt="" coords="51,98,138,126"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,48,97,83,92,81,93,52"/>
 </map>

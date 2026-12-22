@@ -19,7 +19,7 @@ var searchData=
   ['checkmbr_16',['checkMbr',['https://mymy49.github.io/yss/classFileSystem.html#ab42018e6cbf54c944f925e082c06a386',1,'FileSystem']]],
   ['cleandcache_17',['cleanDCache',['https://mymy49.github.io/yss/classDrv.html#ab313c781294d6a1316449e348eb97a88',1,'Drv']]],
   ['cleaninvalidatedcache_18',['cleanInvalidateDCache',['https://mymy49.github.io/yss/classDrv.html#ab59383183d3d04c8c9fdd3f5cdc3395f',1,'Drv']]],
-  ['clear_19',['clear',['https://mymy49.github.io/yss/classFunctionQueue.html#aa146f97e8175689e969f24491e176edb',1,'FunctionQueue::clear()'],['https://mymy49.github.io/yss/classUart.html#a7ed788b980171e06ed5bc0716e9e1668',1,'Uart::clear()'],['https://mymy49.github.io/yss/classFifo.html#a61aa8164d2e6fbdb2718835755495c95',1,'Fifo::clear()'],['https://mymy49.github.io/yss/classTouchEventDispatcher.html#affc03c116cc1439629ed74d66024e1ba',1,'TouchEventDispatcher::clear()']]],
+  ['clear_19',['clear',['https://mymy49.github.io/yss/classFunctionQueue.html#aa146f97e8175689e969f24491e176edb',1,'FunctionQueue::clear()'],['https://mymy49.github.io/yss/classUart.html#a7ed788b980171e06ed5bc0716e9e1668',1,'Uart::clear()'],['https://mymy49.github.io/yss/classTouchEventDispatcher.html#affc03c116cc1439629ed74d66024e1ba',1,'TouchEventDispatcher::clear()'],['https://mymy49.github.io/yss/classFifo.html#a61aa8164d2e6fbdb2718835755495c95',1,'Fifo::clear()'],['https://mymy49.github.io/yss/namespacetactileSwitch.html#a49a1444a716b98ec93b9ca556f03126a',1,'tactileSwitch::clear()']]],
   ['clearevent_20',['clearEvent',['https://mymy49.github.io/yss/classPointerDevice.html#a10f16b7e2bab2cc56a96f3c39b2b5cdc',1,'PointerDevice']]],
   ['clearfeature_21',['clearFeature',['https://mymy49.github.io/yss/classUsbd.html#a6735c1b765558b702552e7f4c3c83212',1,'Usbd']]],
   ['cleartriggerid_22',['clearTriggerId',['https://mymy49.github.io/yss/classPointerDevice.html#a7035d00cf1102b0628d235b8c1e42ad0',1,'PointerDevice']]],
@@ -30,7 +30,9 @@ var searchData=
   ['convert_27',['convert',['https://mymy49.github.io/yss/classAdc.html#a89fb17ae4ed5bd28859a2d55d53257fd',1,'Adc::convert()'],['../classNuvotonEadc.html#aaab822b62af268b94ac66a23c7356abc',1,'NuvotonEadc::convert()']]],
   ['copy_28',['copy',['https://mymy49.github.io/yss/classDma2d.html#a7d254a89f5c64f4ba11eae13e8ec189a',1,'Dma2d']]],
   ['copywithblending_29',['copyWithBlending',['https://mymy49.github.io/yss/classDma2d.html#ad397fe4c6e9f7e94c790f90052858620',1,'Dma2d']]],
-  ['countutf8char_30',['countUtf8Char',['https://mymy49.github.io/yss/classFileSystem.html#ab409f1352bc78b2ca0e399ccbe43966f',1,'FileSystem']]],
-  ['crc_31',['Crc',['https://mymy49.github.io/yss/classCrc.html#a573ccc3339ce01e646820712a54fd552',1,'Crc']]],
-  ['crc32_32',['Crc32',['https://mymy49.github.io/yss/classCrc32.html#a24cd5feb17b24c5b54f0e96febc490b6',1,'Crc32']]]
+  ['countdown_30',['countdown',['https://mymy49.github.io/yss/classTactileSwitch.html#abff1871d65d484a8d0345c7f3bebab7f',1,'TactileSwitch']]],
+  ['countup_31',['countup',['https://mymy49.github.io/yss/classTactileSwitch.html#ade65b03951b429a5167046fd8c672830',1,'TactileSwitch']]],
+  ['countutf8char_32',['countUtf8Char',['https://mymy49.github.io/yss/classFileSystem.html#ab409f1352bc78b2ca0e399ccbe43966f',1,'FileSystem']]],
+  ['crc_33',['Crc',['https://mymy49.github.io/yss/classCrc.html#a573ccc3339ce01e646820712a54fd552',1,'Crc']]],
+  ['crc32_34',['Crc32',['https://mymy49.github.io/yss/classCrc32.html#a24cd5feb17b24c5b54f0e96febc490b6',1,'Crc32']]]
 ];

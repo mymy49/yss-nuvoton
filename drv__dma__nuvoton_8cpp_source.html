@@ -99,7 +99,7 @@ $(function(){initNavTree('drv__dma__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> * See the file &quot;LICENSE&quot; in the main directory of this archive for more details.</span></div>
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> */</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span> </div>
-<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;drv/mcu.h&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;<a class="code" href="mcu_8h.html">drv/mcu.h</a>&gt;</span></div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment"></span> </div>
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="comment">/**</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="comment"> * @file drv_dma_nuvoton.cpp</span></div>
@@ -108,7 +108,7 @@ $(function(){initNavTree('drv__dma__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#if defined(__M480_FAMILY) || defined(__M4xx_FAMILY) || defined(__M25x_FAMILY) || defined(__MA35H0_FAMILY)</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;drv/peripheral.h&gt;</span></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#include &lt;<a class="code" href="peripherals_8h.html">drv/peripherals.h</a>&gt;</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="preprocessor">#include &lt;<a class="code" href="NuvotonDma_8h.html">drv/NuvotonDma.h</a>&gt;</span></div>
 <div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#include &lt;util/Timeout.h&gt;</span></div>
 <div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="preprocessor">#include &lt;yss/reg.h&gt;</span></div>
@@ -1393,11 +1393,13 @@ $(function(){initNavTree('drv__dma__nuvoton_8cpp_source.html','',''); });
 <div class="ttc" id="agroup__PDMA__EXPORTED__CONSTANTS_html_ga13db352eda01f643647f8a585cf92d86"><div class="ttname"><a href="group__PDMA__EXPORTED__CONSTANTS.html#ga13db352eda01f643647f8a585cf92d86">PDMA_OP_BASIC</a></div><div class="ttdeci">#define PDMA_OP_BASIC</div><div class="ttdef"><b>Definition</b> <a href="ma35h__pdma_8h_source.html#l00034">ma35h_pdma.h:34</a></div></div>
 <div class="ttc" id="agroup__PDMA__EXPORTED__CONSTANTS_html_ga68e4d278f78fd1f03a518ec5e85be54f"><div class="ttname"><a href="group__PDMA__EXPORTED__CONSTANTS.html#ga68e4d278f78fd1f03a518ec5e85be54f">PDMA_OP_SCATTER</a></div><div class="ttdeci">#define PDMA_OP_SCATTER</div><div class="ttdef"><b>Definition</b> <a href="ma35h__pdma_8h_source.html#l00035">ma35h_pdma.h:35</a></div></div>
 <div class="ttc" id="agroup__PDMA__EXPORTED__CONSTANTS_html_gac2d69c77ef2c12860be0c946ab509c52"><div class="ttname"><a href="group__PDMA__EXPORTED__CONSTANTS.html#gac2d69c77ef2c12860be0c946ab509c52">PDMA_WIDTH_8</a></div><div class="ttdeci">#define PDMA_WIDTH_8</div><div class="ttdef"><b>Definition</b> <a href="ma35h__pdma_8h_source.html#l00040">ma35h_pdma.h:40</a></div></div>
+<div class="ttc" id="amcu_8h_html"><div class="ttname"><a href="mcu_8h.html">mcu.h</a></div><div class="ttdoc">Target MCU architecture selection, capability macros, and core interrupt abstractions.</div></div>
 <div class="ttc" id="anamespacethread_html_a0c2425a93b60c84e3ce619f2d2afa631"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#a0c2425a93b60c84e3ce619f2d2afa631">thread::getCurrentThreadId</a></div><div class="ttdeci">threadId_t getCurrentThreadId(void)</div></div>
 <div class="ttc" id="anamespacethread_html_a308a3393fad99beb934b6e82ac9b4d39"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#a308a3393fad99beb934b6e82ac9b4d39">thread::waitForSignal</a></div><div class="ttdeci">void waitForSignal(uint32_t timeout)</div></div>
 <div class="ttc" id="anamespacethread_html_a6cb60db427dc740fc2a14dc505f3cd4d"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#a6cb60db427dc740fc2a14dc505f3cd4d">thread::resetWaitingSignalPendingFlag</a></div><div class="ttdeci">void resetWaitingSignalPendingFlag(void)</div></div>
 <div class="ttc" id="anamespacethread_html_aaa349a9c5a01e3248acc2793b8d8bac1"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a></div><div class="ttdeci">void yield(void)</div></div>
 <div class="ttc" id="anamespacethread_html_ac1c6e872fc25a33dd8f24bae7f1be71e"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#ac1c6e872fc25a33dd8f24bae7f1be71e">thread::signal</a></div><div class="ttdeci">void signal(threadId_t id, bool lock=true)</div></div>
+<div class="ttc" id="aperipherals_8h_html"><div class="ttname"><a href="peripherals_8h.html">peripherals.h</a></div><div class="ttdoc">Nuvoton target hardware register and peripheral definition wrapper header.</div></div>
 <div class="ttc" id="astructDma_1_1setup__t_html"><div class="ttname"><a href="structDma_1_1setup__t.html">Dma::setup_t</a></div><div class="ttdef"><b>Definition</b> <a href="NuvotonDma_8h_source.html#l00147">NuvotonDma.h:148</a></div></div>
 <div class="ttc" id="astructDrv_1_1setup__t_html"><div class="ttname"><a href="https://mymy49.github.io/yss/structDrv_1_1setup__t.html">Drv::setup_t</a></div></div>
 </div><!-- fragment --></div><!-- contents -->

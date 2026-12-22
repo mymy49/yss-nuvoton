@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['bit_5ft_0',['bit_t',['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4',1,'Adc::bit_t'],['https://mymy49.github.io/yss/classSpi.html#a4e0a039191860f3dff85f6fce9d66e98',1,'Spi::bit_t']]],
+  ['bit_5ft_0',['bit_t',['https://mymy49.github.io/yss/classSpi.html#a4e0a039191860f3dff85f6fce9d66e98',1,'Spi::bit_t'],['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4',1,'Adc::bit_t']]],
   ['bitorder_5ft_1',['bitOrder_t',['https://mymy49.github.io/yss/classQuadspi.html#a0a22e4743733d99a6dd292a3ba9fabb9',1,'Quadspi']]],
   ['bitwidthdir_5ft_2',['bitWidthDir_t',['https://mymy49.github.io/yss/classQuadspi.html#ae609c642b8c9c259691fb639b388911c',1,'Quadspi']]],
   ['blocksize_5ft_3',['blockSize_t',['https://mymy49.github.io/yss/classSdmmc.html#a0b8272edcd38410ef301ffc448f5245a',1,'Sdmmc']]],

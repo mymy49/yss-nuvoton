@@ -104,7 +104,7 @@ $(function(){initNavTree('instance__delay__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;config.h&gt;</span></div>
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="instance_8h.html">instance.h</a>&gt;</span></div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;util/runtime.h&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;drv/peripheral.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#include &lt;<a class="code" href="peripherals_8h.html">drv/peripherals.h</a>&gt;</span></div>
 <div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
 <div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="preprocessor">#pragma GCC optimize(&quot;O1&quot;)</span></div>
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
@@ -199,7 +199,7 @@ $(function(){initNavTree('instance__delay__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>    __enableInterrupt(RUNTIME_IRQ);</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>}</div>
 <div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">void</span> setDelayTimer(<a class="code hl_typedefRef" href="https://mymy49.github.io/yss/scheduler_8h.html#ac9fd42f526a638a33121e0ae941d5d85">threadId_t</a> <span class="keywordtype">id</span>, uint64_t sleepTime)</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span><span class="keywordtype">void</span> <a class="code hl_functionRef" href="https://mymy49.github.io/yss/yss__scheduler_8cpp.html#a321b8a195ffd259b36638f027cb3224e">setDelayTimer</a>(<a class="code hl_typedefRef" href="https://mymy49.github.io/yss/scheduler_8h.html#ac9fd42f526a638a33121e0ae941d5d85">threadId_t</a> <span class="keywordtype">id</span>, uint64_t sleepTime)</div>
 <div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>{</div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    RUNTIME_DEV-&gt;CTL &amp;= ~TIMER_CTL_CNTEN_Msk;</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    RUNTIME_DEV-&gt;INTSTS = TIMER_INTSTS_TIF_Msk;</div>
@@ -229,8 +229,10 @@ $(function(){initNavTree('instance__delay__nuvoton_8cpp_source.html','',''); });
 <div class="ttc" id="ainstance_8h_html"><div class="ttname"><a href="instance_8h.html">instance.h</a></div></div>
 <div class="ttc" id="ainstance_8h_html_ad81e30048cd2731dfc1fd15d25ccecab"><div class="ttname"><a href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a></div><div class="ttdeci">Clock clock</div></div>
 <div class="ttc" id="anamespacethread_html_ac1c6e872fc25a33dd8f24bae7f1be71e"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#ac1c6e872fc25a33dd8f24bae7f1be71e">thread::signal</a></div><div class="ttdeci">void signal(threadId_t id, bool lock=true)</div></div>
+<div class="ttc" id="aperipherals_8h_html"><div class="ttname"><a href="peripherals_8h.html">peripherals.h</a></div><div class="ttdoc">Nuvoton target hardware register and peripheral definition wrapper header.</div></div>
 <div class="ttc" id="ascheduler_8h_html_ac9fd42f526a638a33121e0ae941d5d85"><div class="ttname"><a href="https://mymy49.github.io/yss/scheduler_8h.html#ac9fd42f526a638a33121e0ae941d5d85">threadId_t</a></div><div class="ttdeci">int32_t threadId_t</div></div>
 <div class="ttc" id="ayss__init_8cpp_html_a1918dbcbd3ea630ac71edf5fe5722b34"><div class="ttname"><a href="https://mymy49.github.io/yss/yss__init_8cpp.html#a1918dbcbd3ea630ac71edf5fe5722b34">initializeDelayTimer</a></div><div class="ttdeci">void initializeDelayTimer(void)</div></div>
+<div class="ttc" id="ayss__scheduler_8cpp_html_a321b8a195ffd259b36638f027cb3224e"><div class="ttname"><a href="https://mymy49.github.io/yss/yss__scheduler_8cpp.html#a321b8a195ffd259b36638f027cb3224e">setDelayTimer</a></div><div class="ttdeci">void setDelayTimer(threadId_t id, uint64_t sleepTime)</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

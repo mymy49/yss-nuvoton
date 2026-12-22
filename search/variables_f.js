@@ -9,11 +9,13 @@ var searchData=
   ['topleftx_6',['topLeftX',['https://mymy49.github.io/yss/structResistiveTouch_1_1calibration__t.html#a21dd3db49cbfacab5779bf0a98c54a14',1,'ResistiveTouch::calibration_t']]],
   ['toplefty_7',['topLeftY',['https://mymy49.github.io/yss/structResistiveTouch_1_1calibration__t.html#a5e006612b23605f77ec1c92d7b0ba7a2',1,'ResistiveTouch::calibration_t']]],
   ['totalclusternum_8',['totalClusterNum',['https://mymy49.github.io/yss/structMalloc_1_1MallocSet.html#aa876061e07dbbdbe541536c107e28191',1,'Malloc::MallocSet']]],
-  ['txdescriptorcount_9',['txDescriptorCount',['https://mymy49.github.io/yss/structEthernet_1_1config__t.html#af53d8c9f7e1abfde751e829ca057c3ae',1,'Ethernet::config_t']]],
-  ['txdma_10',['txDma',['https://mymy49.github.io/yss/structSai_1_1Config.html#ae953984e7d5a22adaa1a989f229ae4bb',1,'Sai::Config']]],
-  ['txdmainfo_11',['txDmaInfo',['https://mymy49.github.io/yss/structSai_1_1Config.html#a2aafdea30a397eb4e21678f7f7c708de',1,'Sai::Config::txDmaInfo'],['../structNuvotonI2sInSpi_1_1setup__t.html#a7efe78b506bc58a632d9692155215ce9',1,'NuvotonI2sInSpi::setup_t::txDmaInfo'],['../structNuvotonQuadspi_1_1setup__t.html#a2b7baa920faa46def954c33375a5d9ea',1,'NuvotonQuadspi::setup_t::txDmaInfo'],['../structNuvotonSpi_1_1setup__t.html#acb3e66d8b5e5f29bedbc5779c57c3938',1,'NuvotonSpi::setup_t::txDmaInfo'],['../structNuvotonUart_1_1setup__t.html#a37731cc527d6d474dd57c81122b39f6f',1,'NuvotonUart::setup_t::txDmaInfo']]],
-  ['type_5fbulk_12',['TYPE_BULK',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3a2f26684ebbbc0726cecca541582e67ad',1,'UsbClass']]],
-  ['type_5fcontrol_13',['TYPE_CONTROL',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3ac04b65d6132a9eae4965f7bfce8d1424',1,'UsbClass']]],
-  ['type_5finterrupt_14',['TYPE_INTERRUPT',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3a2ecaaa1504c84ee401bc484e7b8e4195',1,'UsbClass']]],
-  ['type_5fisochronous_15',['TYPE_ISOCHRONOUS',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3acf30aeab9ac819c0420a0535a05585a8',1,'UsbClass']]]
+  ['trigger_9',['trigger',['https://mymy49.github.io/yss/structtask__t.html#adf89252e7bd6fe613ecd4906e9106cf0',1,'task_t']]],
+  ['triggercontinuefromsignal_10',['triggerContinueFromSignal',['https://mymy49.github.io/yss/structtask__t.html#a6a3783ef18cc93bdfb169c4d836fe191',1,'task_t']]],
+  ['txdescriptorcount_11',['txDescriptorCount',['https://mymy49.github.io/yss/structEthernet_1_1config__t.html#af53d8c9f7e1abfde751e829ca057c3ae',1,'Ethernet::config_t']]],
+  ['txdma_12',['txDma',['https://mymy49.github.io/yss/structSai_1_1Config.html#ae953984e7d5a22adaa1a989f229ae4bb',1,'Sai::Config']]],
+  ['txdmainfo_13',['txDmaInfo',['https://mymy49.github.io/yss/structSai_1_1Config.html#a2aafdea30a397eb4e21678f7f7c708de',1,'Sai::Config::txDmaInfo'],['../structNuvotonI2sInSpi_1_1setup__t.html#a7efe78b506bc58a632d9692155215ce9',1,'NuvotonI2sInSpi::setup_t::txDmaInfo'],['../structNuvotonQuadspi_1_1setup__t.html#a2b7baa920faa46def954c33375a5d9ea',1,'NuvotonQuadspi::setup_t::txDmaInfo'],['../structNuvotonSpi_1_1setup__t.html#acb3e66d8b5e5f29bedbc5779c57c3938',1,'NuvotonSpi::setup_t::txDmaInfo'],['../structNuvotonUart_1_1setup__t.html#a37731cc527d6d474dd57c81122b39f6f',1,'NuvotonUart::setup_t::txDmaInfo']]],
+  ['type_5fbulk_14',['TYPE_BULK',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3a2f26684ebbbc0726cecca541582e67ad',1,'UsbClass']]],
+  ['type_5fcontrol_15',['TYPE_CONTROL',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3ac04b65d6132a9eae4965f7bfce8d1424',1,'UsbClass']]],
+  ['type_5finterrupt_16',['TYPE_INTERRUPT',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3a2ecaaa1504c84ee401bc484e7b8e4195',1,'UsbClass']]],
+  ['type_5fisochronous_17',['TYPE_ISOCHRONOUS',['https://mymy49.github.io/yss/classUsbClass.html#ab1a3ffc703cccbcc833f723a018283f3acf30aeab9ac819c0420a0535a05585a8',1,'UsbClass']]]
 ];

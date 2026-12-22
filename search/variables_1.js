@@ -22,7 +22,7 @@ var searchData=
   ['binterfaceprotocol_19',['bInterfaceProtocol',['https://mymy49.github.io/yss/structUsbClass_1_1interfaceDesc__t.html#aedd35fe8fc5d08092b28288a38adccc8',1,'UsbClass::interfaceDesc_t']]],
   ['binterfacesubclass_20',['bInterfaceSubClass',['https://mymy49.github.io/yss/structUsbClass_1_1interfaceDesc__t.html#a1e3c9850a2ee5c950385338b1d7b8d65',1,'UsbClass::interfaceDesc_t']]],
   ['binterval_21',['bInterval',['https://mymy49.github.io/yss/structUsbClass_1_1epDesc__t.html#aa4a0a40c3d4e0119b1e19ff328a6140c',1,'UsbClass::epDesc_t::bInterval'],['https://mymy49.github.io/yss/structUsbClass_1_1configurationAttribute__t.html#a3f4acd4e43cd282a49f73ad07b94dcbf',1,'UsbClass::configurationAttribute_t::bInterval']]],
-  ['bit_22',['bit',['https://mymy49.github.io/yss/structAdc_1_1channel__t.html#aa6888c74605af75b87a89eca99fce62c',1,'Adc::channel_t::bit'],['https://mymy49.github.io/yss/structSpi_1_1specification__t.html#ada0d53b669f6743ffac00fa053818f18',1,'Spi::specification_t::bit']]],
+  ['bit_22',['bit',['https://mymy49.github.io/yss/structSpi_1_1specification__t.html#ada0d53b669f6743ffac00fa053818f18',1,'Spi::specification_t::bit'],['https://mymy49.github.io/yss/structAdc_1_1channel__t.html#aa6888c74605af75b87a89eca99fce62c',1,'Adc::channel_t::bit']]],
   ['bit_5fbit10_23',['BIT_BIT10',['https://mymy49.github.io/yss/classSpi.html#a4e0a039191860f3dff85f6fce9d66e98ac1a29c61eb6d30f7031a8557532e1786',1,'Spi']]],
   ['bit_5fbit11_24',['BIT_BIT11',['https://mymy49.github.io/yss/classSpi.html#a4e0a039191860f3dff85f6fce9d66e98a6f1211e235b413f1dcece3966182b6dc',1,'Spi']]],
   ['bit_5fbit12_25',['BIT_BIT12',['https://mymy49.github.io/yss/classSpi.html#a4e0a039191860f3dff85f6fce9d66e98adc8b300a95fcf18cbaa16b32d45e99e9',1,'Spi']]],

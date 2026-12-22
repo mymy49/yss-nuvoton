@@ -1,15 +1,17 @@
 <map id="drv/drv_emac_nuvoton.cpp" name="drv/drv_emac_nuvoton.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="244,5,442,33"/>
-<area shape="rect" id="Node000002" href="$NuvotonEmac_8h.html" title=" " alt="" coords="107,81,256,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="312,35,225,77,223,72,316,32"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="281,81,405,109"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="344,31,345,67,341,64,341,36"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="429,81,542,109"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="369,31,449,74,444,74,368,36"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="290,5,487,33"/>
+<area shape="rect" id="Node000002" href="$NuvotonEmac_8h.html" title=" " alt="" coords="135,81,284,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="354,35,256,77,254,72,359,32"/>
+<area shape="rect" id="Node000006" href="$peripherals_8h.html" title="Nuvoton target hardware register and peripheral definition wrapper header." alt="" coords="322,81,454,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="390,31,390,67,386,64,387,36"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="477,81,590,109"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="415,31,497,74,491,74,414,36"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,157,118,184"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="163,109,97,151,94,146,157,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="186,109,102,152,100,147,180,109"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="141,157,222,184"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="183,107,184,142,179,140,180,111"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="207,108,194,144,190,140,202,111"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="246,157,336,184"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="202,107,261,148,256,148,200,112"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="225,107,268,147,263,146,223,112"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="359,157,446,184"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="392,107,400,143,395,140,389,111"/>
 </map>

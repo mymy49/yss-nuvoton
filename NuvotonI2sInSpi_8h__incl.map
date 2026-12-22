@@ -1,9 +1,11 @@
 <map id="drv/NuvotonI2sInSpi.h" name="drv/NuvotonI2sInSpi.h">
-<area shape="rect" id="Node000001" title="I2S (Inter&#45;IC Sound) driver class header file using SPI hardware on Nuvoton MCUs." alt="" coords="111,5,275,33"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,130,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,33,104,76,101,71,168,34"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="154,81,232,109"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,32,195,67,191,64,191,35"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="256,81,346,109"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,31,272,72,266,72,211,36"/>
+<area shape="rect" id="Node000001" title="I2S (Inter&#45;IC Sound) driver class header file using SPI hardware on Nuvoton MCUs." alt="" coords="117,5,281,33"/>
+<area shape="rect" id="Node000002" href="$peripherals_8h.html" title="Nuvoton target hardware register and peripheral definition wrapper header." alt="" coords="5,81,137,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,36,108,75,105,71,178,32"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="160,81,238,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="200,31,201,66,197,64,198,36"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="262,81,352,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="219,31,278,72,273,72,218,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="27,157,115,184"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="73,107,74,142,68,140,69,111"/>
 </map>
