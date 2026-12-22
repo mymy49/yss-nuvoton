@@ -405,137 +405,143 @@ $(function(){initNavTree('drv__quadspi__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00311" name="l00311"></a><span class="lineno">  311</span><span class="comment"></span> </div>
 <div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span><span class="comment">/**</span></div>
 <div class="line"><a id="l00313" name="l00313"></a><span class="lineno">  313</span><span class="comment"> * @details Executes a PDMA-driven block transfer for `size` elements in `data`:</span></div>
-<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="comment"> *          1. On Cortex-A35 (`YSS__CORE_CA35_H_GENERIC`), cleans and invalidates the D-Cache for</span></div>
-<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="comment"> *             `[data, data + size)` prior to DMA.</span></div>
-<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="comment"> *          2. Updates the QSPI format via `updateForm()` if `mLastForm != &amp;dataform`.</span></div>
-<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="comment"> *          3. Dispatches one of three PDMA paths based on `mTxFlag` and `mRxFlag`:</span></div>
-<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="comment"> *             - TX-only: prepares `mTxDma`, enables `TXPDMAEN`, and waits for `mTxDma-&gt;isComplete()`.</span></div>
-<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="comment"> *             - RX-only: prepares `mRxDma`, enables `RXPDMAEN`, sets `QSPI_CTL_RXONLY_Msk` to clock</span></div>
-<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span><span class="comment"> *               in data without TX writes, waits for `mRxDma-&gt;isComplete()`, and clears `RXONLY`.</span></div>
-<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="comment"> *             - Full-duplex (TX+RX): prepares both `mTxDma` and `mRxDma`, enables both `TXPDMAEN`</span></div>
-<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span><span class="comment"> *               and `RXPDMAEN`, and waits until both channels complete.</span></div>
-<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span><span class="comment"> *          4. Waits for `QSPI_STATUS_BUSY_Msk` to clear, flushes the RX FIFO, disables `PDMACTL`,</span></div>
-<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span><span class="comment"> *             and invalidates the D-Cache on Cortex-A35 so CPU reads see received DMA data.</span></div>
-<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span><span class="comment"> * @see NuvotonQuadspi::updateForm()</span></div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="comment"> * @see Drv::cleanInvalidateDCache()</span></div>
-<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="comment"> * @see Drv::invalidateDCache()</span></div>
-<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span><span class="comment"> * @todo None.</span></div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="comment"> * @bug In the full-duplex (`else`) branch, `QSPI_CTL_RXONLY_Msk` is set and never cleared, which</span></div>
-<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span><span class="comment"> *      may interfere with TX-driven full-duplex transfers or subsequent operations. Also, `size`</span></div>
-<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="comment"> *      passed to `cleanInvalidateDCache()`/`invalidateDCache()` assumes 8-bit elements; for 16-bit</span></div>
-<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="comment"> *      or 32-bit `dataWidth`, byte length is `size * 2` or `size * 4`.</span></div>
-<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> <a class="code hl_function" href="classNuvotonQuadspi.html#ad59efbc197ce2c3a60a2066302677dd1">NuvotonQuadspi::transfer</a>(<span class="keyword">const</span> dataform_t &amp;dataform, <span class="keywordtype">void</span> *data, uint32_t size)</div>
-<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span>{</div>
-<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span><span class="preprocessor">#if defined(YSS__CORE_CA35_H_GENERIC)</span></div>
-<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    <span class="comment">// Clean and invalidate D-Cache before DMA so dirty lines are flushed and stale lines are evicted</span></div>
-<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <a class="code hl_functionRef" href="https://mymy49.github.io/yss/classDrv.html#ab59383183d3d04c8c9fdd3f5cdc3395f">cleanInvalidateDCache</a>(data, size);</div>
-<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span> </div>
-<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    <span class="comment">// Reconfigure QSPI hardware format if a different dataform is requested</span></div>
-<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="keywordflow">if</span>(<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a461b89a0945a8120279c9a6d5b0f0182">mLastForm</a> != &amp;dataform)</div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        updateForm(dataform);</div>
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno">  314</span><span class="comment"> *          1. On Cortex-A35 (`YSS__CORE_CA35_H_GENERIC`), computes `byteSize` from `size` and</span></div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span><span class="comment"> *             `dataform.dataWidth` (1, 2, or 4 bytes per element) and cleans/invalidates D-Cache</span></div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span><span class="comment"> *             over `[data, data + byteSize)` prior to DMA.</span></div>
+<div class="line"><a id="l00317" name="l00317"></a><span class="lineno">  317</span><span class="comment"> *          2. Updates the QSPI format via `updateForm()` if `mLastForm != &amp;dataform`.</span></div>
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno">  318</span><span class="comment"> *          3. Dispatches one of three PDMA paths based on `mTxFlag` and `mRxFlag`:</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="comment"> *             - TX-only: prepares `mTxDma`, enables `TXPDMAEN`, and waits for `mTxDma-&gt;isComplete()`.</span></div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span><span class="comment"> *             - RX-only: prepares `mRxDma`, enables `RXPDMAEN`, sets `QSPI_CTL_RXONLY_Msk` to clock</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span><span class="comment"> *               in data without TX writes, waits for `mRxDma-&gt;isComplete()`, and clears `RXONLY`.</span></div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span><span class="comment"> *             - Full-duplex (TX+RX): prepares `mRxDma` and `mTxDma`, enables both `TXPDMAEN`</span></div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span><span class="comment"> *               and `RXPDMAEN`, and waits until both channels complete (clock driven by TX PDMA).</span></div>
+<div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span><span class="comment"> *          4. Waits for `QSPI_STATUS_BUSY_Msk` to clear, flushes the RX FIFO, disables `PDMACTL`,</span></div>
+<div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span><span class="comment"> *             and on Cortex-A35 invalidates `[data, data + byteSize)` when `mRxFlag` is set so</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span><span class="comment"> *             subsequent CPU reads fetch the received DMA data.</span></div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span><span class="comment"> * @see NuvotonQuadspi::updateForm()</span></div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span><span class="comment"> * @see Drv::cleanInvalidateDCache()</span></div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span><span class="comment"> * @see Drv::invalidateDCache()</span></div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span><span class="comment"> * @todo None.</span></div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span><span class="comment"> * @bug None.</span></div>
+<div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00333" name="l00333"></a><span class="lineno">  333</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> <a class="code hl_function" href="classNuvotonQuadspi.html#ad59efbc197ce2c3a60a2066302677dd1">NuvotonQuadspi::transfer</a>(<span class="keyword">const</span> dataform_t &amp;dataform, <span class="keywordtype">void</span> *data, uint32_t size)</div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno">  334</span>{</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span><span class="preprocessor">#if defined(YSS__CORE_CA35_H_GENERIC)</span></div>
+<div class="line"><a id="l00336" name="l00336"></a><span class="lineno">  336</span>    <span class="comment">// Convert element count to byte length matching PDMA transfer width for D-Cache maintenance</span></div>
+<div class="line"><a id="l00337" name="l00337"></a><span class="lineno">  337</span>    uint32_t byteSize;</div>
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno">  338</span>    <span class="keywordflow">if</span> (dataform.dataWidth == <a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a07f9deb99403b132e0dbfc6cb830b60fa6d07b20c93e23a9c2c3e220e2a07f546">Quadspi::DATA_WIDTH_8BIT</a>)</div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span>        byteSize = size;</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (dataform.dataWidth &lt;= <a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a07f9deb99403b132e0dbfc6cb830b60fa11afaedec2c65aa8b979eb35d77432ac">Quadspi::DATA_WIDTH_16BIT</a>)</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>        byteSize = size * 2;</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        byteSize = size * 4;</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span> </div>
-<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="keywordflow">if</span>(<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a> &amp;&amp; !<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a982a62f0bf8a73a84cef7e891741a93d">mRxFlag</a>)</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    {</div>
-<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        <span class="comment">// TX-only PDMA transfer path</span></div>
-<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>        mTxDma-&gt;ready(mTxDmaInfo, data, size);</div>
-<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span> </div>
-<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        mDev-&gt;PDMACTL = QSPI_PDMACTL_TXPDMAEN_Msk;</div>
-<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        __DSB();</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>    <span class="comment">// Clean and invalidate D-Cache before DMA so dirty lines are flushed and stale lines are evicted</span></div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>    <a class="code hl_functionRef" href="https://mymy49.github.io/yss/classDrv.html#ab59383183d3d04c8c9fdd3f5cdc3395f">cleanInvalidateDCache</a>(data, byteSize);</div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="comment">// Reconfigure QSPI hardware format if a different dataform is requested</span></div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>    <span class="keywordflow">if</span>(<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a461b89a0945a8120279c9a6d5b0f0182">mLastForm</a> != &amp;dataform)</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        updateForm(dataform);</div>
 <div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span> </div>
-<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        <span class="keywordflow">while</span>(!mTxDma-&gt;isComplete())</div>
-<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>            <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
-<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    }</div>
-<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(!<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a> &amp;&amp; <a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a982a62f0bf8a73a84cef7e891741a93d">mRxFlag</a>)</div>
-<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    {</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        <span class="comment">// RX-only PDMA transfer path using Receive-Only mode to generate bus clocks automatically</span></div>
-<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        mRxDma-&gt;ready(mRxDmaInfo, data, size);</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>    <span class="keywordflow">if</span>(<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a> &amp;&amp; !<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a982a62f0bf8a73a84cef7e891741a93d">mRxFlag</a>)</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    {</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        <span class="comment">// TX-only PDMA transfer path</span></div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        mTxDma-&gt;ready(mTxDmaInfo, data, size);</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span> </div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>        mDev-&gt;PDMACTL = QSPI_PDMACTL_TXPDMAEN_Msk;</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>        __DSB();</div>
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span> </div>
-<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        mDev-&gt;PDMACTL = QSPI_PDMACTL_RXPDMAEN_Msk;</div>
-<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>        (void)mDev-&gt;PDMACTL; <span class="comment">// Read-back to ensure peripheral register write has completed</span></div>
-<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>        __DSB();</div>
-<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>        __ISB();</div>
-<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    </div>
-<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="comment">// Start Receive-Only clocking and wait until RX PDMA finishes</span></div>
-<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        mDev-&gt;CTL |= QSPI_CTL_RXONLY_Msk;</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>        <span class="keywordflow">while</span>(!mTxDma-&gt;isComplete())</div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span>            <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    }</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span>(!<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a> &amp;&amp; <a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a982a62f0bf8a73a84cef7e891741a93d">mRxFlag</a>)</div>
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno">  365</span>    {</div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span>        <span class="comment">// RX-only PDMA transfer path using Receive-Only mode to generate bus clocks automatically</span></div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>        mRxDma-&gt;ready(mRxDmaInfo, data, size);</div>
 <div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span> </div>
-<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        <span class="keywordflow">while</span>(!mRxDma-&gt;isComplete())</div>
-<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>            <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
-<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span> </div>
-<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        <span class="comment">// Stop Receive-Only mode once the requested number of elements has been received</span></div>
-<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>        mDev-&gt;CTL &amp;= ~QSPI_CTL_RXONLY_Msk;</div>
-<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>    }</div>
-<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span>    {</div>
-<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="comment">// Full-duplex (simultaneous TX and RX) PDMA transfer path</span></div>
-<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>        mTxDma-&gt;ready(mTxDmaInfo, data, size);</div>
-<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span>        mRxDma-&gt;ready(mRxDmaInfo, data, size);</div>
-<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span> </div>
-<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        mDev-&gt;PDMACTL = QSPI_PDMACTL_TXPDMAEN_Msk | QSPI_PDMACTL_RXPDMAEN_Msk;</div>
-<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>        __DSB();</div>
-<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>        __ISB();</div>
-<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span> </div>
-<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        mDev-&gt;CTL |= QSPI_CTL_RXONLY_Msk;</div>
-<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span> </div>
-<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        <span class="keywordflow">while</span>(!mTxDma-&gt;isComplete() || !mRxDma-&gt;isComplete())</div>
-<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span>            <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
-<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>    }</div>
-<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span> </div>
-<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>    <span class="comment">// Wait until the QSPI shift register finishes the final clock cycles</span></div>
-<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    <span class="keywordflow">while</span>(mDev-&gt;STATUS &amp; QSPI_STATUS_BUSY_Msk)</div>
-<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
-<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>    </div>
-<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    <span class="comment">// Flush any residual RX FIFO data and disable PDMA triggers</span></div>
-<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#a41d0d7ff41fe85ddefb3aa03af1ff150">setFieldData</a>(mDev-&gt;FIFOCTL, QSPI_FIFOCTL_RXFBCLR_Msk, 1, QSPI_FIFOCTL_RXFBCLR_Pos);</div>
-<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span> </div>
-<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    mDev-&gt;PDMACTL = 0;</div>
-<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span> </div>
-<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span><span class="preprocessor">#if defined(YSS__CORE_CA35_H_GENERIC)</span></div>
-<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <span class="comment">// Invalidate D-Cache after DMA so subsequent CPU reads fetch freshly received memory contents</span></div>
-<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span>    <a class="code hl_functionRef" href="https://mymy49.github.io/yss/classDrv.html#a367ffff7ae7fed9915ff68c84304d12a">invalidateDCache</a>(data, size);</div>
-<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>        mDev-&gt;PDMACTL = QSPI_PDMACTL_RXPDMAEN_Msk;</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span>        (void)mDev-&gt;PDMACTL; <span class="comment">// Read-back to ensure peripheral register write has completed</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span>        __DSB();</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span>        __ISB();</div>
+<div class="line"><a id="l00373" name="l00373"></a><span class="lineno">  373</span>    </div>
+<div class="line"><a id="l00374" name="l00374"></a><span class="lineno">  374</span>        <span class="comment">// Start Receive-Only clocking and wait until RX PDMA finishes</span></div>
+<div class="line"><a id="l00375" name="l00375"></a><span class="lineno">  375</span>        mDev-&gt;CTL |= QSPI_CTL_RXONLY_Msk;</div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno">  376</span> </div>
+<div class="line"><a id="l00377" name="l00377"></a><span class="lineno">  377</span>        <span class="keywordflow">while</span>(!mRxDma-&gt;isComplete())</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span>            <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno">  379</span> </div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span>        <span class="comment">// Stop Receive-Only mode once the requested number of elements has been received</span></div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span>        mDev-&gt;CTL &amp;= ~QSPI_CTL_RXONLY_Msk;</div>
+<div class="line"><a id="l00382" name="l00382"></a><span class="lineno">  382</span>    }</div>
+<div class="line"><a id="l00383" name="l00383"></a><span class="lineno">  383</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l00384" name="l00384"></a><span class="lineno">  384</span>    {</div>
+<div class="line"><a id="l00385" name="l00385"></a><span class="lineno">  385</span>        <span class="comment">// Full-duplex: TX PDMA drives the clock; do NOT set QSPI_CTL_RXONLY_Msk</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>        mRxDma-&gt;ready(mRxDmaInfo, data, size);</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span>        mTxDma-&gt;ready(mTxDmaInfo, data, size);</div>
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno">  388</span> </div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span>        mDev-&gt;PDMACTL = QSPI_PDMACTL_TXPDMAEN_Msk | QSPI_PDMACTL_RXPDMAEN_Msk;</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span>        __DSB();</div>
+<div class="line"><a id="l00391" name="l00391"></a><span class="lineno">  391</span>        __ISB();</div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span> </div>
+<div class="line"><a id="l00393" name="l00393"></a><span class="lineno">  393</span>        <span class="keywordflow">while</span>(!mTxDma-&gt;isComplete() || !mRxDma-&gt;isComplete())</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span>            <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
+<div class="line"><a id="l00395" name="l00395"></a><span class="lineno">  395</span>    }</div>
+<div class="line"><a id="l00396" name="l00396"></a><span class="lineno">  396</span> </div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span>    <span class="comment">// Wait until the QSPI shift register finishes the final clock cycles</span></div>
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno">  398</span>    <span class="keywordflow">while</span>(mDev-&gt;STATUS &amp; QSPI_STATUS_BUSY_Msk)</div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span> </div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#a41d0d7ff41fe85ddefb3aa03af1ff150">setFieldData</a>(mDev-&gt;FIFOCTL, QSPI_FIFOCTL_RXFBCLR_Msk, 1, QSPI_FIFOCTL_RXFBCLR_Pos);</div>
+<div class="line"><a id="l00402" name="l00402"></a><span class="lineno">  402</span> </div>
+<div class="line"><a id="l00403" name="l00403"></a><span class="lineno">  403</span>    mDev-&gt;PDMACTL = 0;</div>
 <div class="line"><a id="l00404" name="l00404"></a><span class="lineno">  404</span> </div>
-<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>}</div>
-<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span><span class="comment"></span> </div>
-<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="comment"> * @details Reconfigures the QSPI format via `updateForm()` if `mLastForm != &amp;dataform`, writes</span></div>
-<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span><span class="comment"> *          `data` to `mDev-&gt;TX`, enforces completion with `__DSB()`, yields while</span></div>
-<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span><span class="comment"> *          `QSPI_STATUS_BUSY_Msk` is set, and stores the received word from `mDev-&gt;RX` back into</span></div>
-<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span><span class="comment"> *          `data`.</span></div>
-<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span><span class="comment"> * @see NuvotonQuadspi::updateForm()</span></div>
-<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span><span class="comment"> * @see NuvotonQuadspi::transmit()</span></div>
-<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span><span class="comment"> * @todo None.</span></div>
-<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span><span class="comment"> * @bug None.</span></div>
-<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> <a class="code hl_function" href="classNuvotonQuadspi.html#ad59efbc197ce2c3a60a2066302677dd1">NuvotonQuadspi::transfer</a>(<span class="keyword">const</span> dataform_t &amp;dataform, uint32_t &amp;data)</div>
-<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span>{</div>
-<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span>    <span class="comment">// Reconfigure QSPI hardware format if a different dataform is requested</span></div>
-<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span>    <span class="keywordflow">if</span>(<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a461b89a0945a8120279c9a6d5b0f0182">mLastForm</a> != &amp;dataform)</div>
-<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span>        updateForm(dataform);</div>
-<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span> </div>
-<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span>    <span class="comment">// Initiate single-word transfer and ensure the MMIO write reaches the peripheral</span></div>
-<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>    mDev-&gt;TX = data;</div>
-<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    __DSB();</div>
-<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span> </div>
-<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>    <span class="comment">// Yield until the hardware finishes shifting the word</span></div>
-<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span>    <span class="keywordflow">while</span>(mDev-&gt;STATUS &amp; QSPI_STATUS_BUSY_Msk)</div>
-<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
-<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    </div>
-<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    <span class="comment">// Read the received word from the RX register</span></div>
-<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>    data = mDev-&gt;RX;</div>
-<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span> </div>
-<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>}</div>
-<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span> </div>
-<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span><span class="keywordtype">void</span> <a class="code hl_function" href="classNuvotonQuadspi.html#a513d38355aab0cc7463a4af7ac8f533a">NuvotonQuadspi::isr</a>(<span class="keywordtype">void</span>)</div>
-<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>{</div>
-<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span>    mDev-&gt;STATUS = QSPI_STATUS_UNITIF_Msk;</div>
-<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>}</div>
-<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span> </div>
-<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span> </div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span><span class="preprocessor">#if defined(YSS__CORE_CA35_H_GENERIC)</span></div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno">  406</span>    <span class="comment">// Invalidate D-Cache after RX DMA so subsequent CPU reads fetch freshly received contents</span></div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span>    <span class="keywordflow">if</span> (<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a982a62f0bf8a73a84cef7e891741a93d">mRxFlag</a>)</div>
+<div class="line"><a id="l00408" name="l00408"></a><span class="lineno">  408</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/classDrv.html#a367ffff7ae7fed9915ff68c84304d12a">invalidateDCache</a>(data, byteSize);</div>
+<div class="line"><a id="l00409" name="l00409"></a><span class="lineno">  409</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno">  410</span> </div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>}</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span><span class="comment"></span> </div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span><span class="comment"> * @details Reconfigures the QSPI format via `updateForm()` if `mLastForm != &amp;dataform`, writes</span></div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span><span class="comment"> *          `data` to `mDev-&gt;TX`, enforces completion with `__DSB()`, yields while</span></div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span><span class="comment"> *          `QSPI_STATUS_BUSY_Msk` is set, and stores the received word from `mDev-&gt;RX` back into</span></div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span><span class="comment"> *          `data`.</span></div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span><span class="comment"> * @see NuvotonQuadspi::updateForm()</span></div>
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno">  420</span><span class="comment"> * @see NuvotonQuadspi::transmit()</span></div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span><span class="comment"> * @todo None.</span></div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span><span class="comment"> * @bug None.</span></div>
+<div class="line"><a id="l00423" name="l00423"></a><span class="lineno">  423</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00424" name="l00424"></a><span class="lineno">  424</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> <a class="code hl_function" href="classNuvotonQuadspi.html#ad59efbc197ce2c3a60a2066302677dd1">NuvotonQuadspi::transfer</a>(<span class="keyword">const</span> dataform_t &amp;dataform, uint32_t &amp;data)</div>
+<div class="line"><a id="l00425" name="l00425"></a><span class="lineno">  425</span>{</div>
+<div class="line"><a id="l00426" name="l00426"></a><span class="lineno">  426</span>    <span class="comment">// Reconfigure QSPI hardware format if a different dataform is requested</span></div>
+<div class="line"><a id="l00427" name="l00427"></a><span class="lineno">  427</span>    <span class="keywordflow">if</span>(<a class="code hl_variableRef" href="https://mymy49.github.io/yss/classQuadspi.html#a461b89a0945a8120279c9a6d5b0f0182">mLastForm</a> != &amp;dataform)</div>
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno">  428</span>        updateForm(dataform);</div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span> </div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span>    <span class="comment">// Initiate single-word transfer and ensure the MMIO write reaches the peripheral</span></div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>    mDev-&gt;TX = data;</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span>    __DSB();</div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span> </div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span>    <span class="comment">// Yield until the hardware finishes shifting the word</span></div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span>    <span class="keywordflow">while</span>(mDev-&gt;STATUS &amp; QSPI_STATUS_BUSY_Msk)</div>
+<div class="line"><a id="l00436" name="l00436"></a><span class="lineno">  436</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
+<div class="line"><a id="l00437" name="l00437"></a><span class="lineno">  437</span>    </div>
+<div class="line"><a id="l00438" name="l00438"></a><span class="lineno">  438</span>    <span class="comment">// Read the received word from the RX register</span></div>
+<div class="line"><a id="l00439" name="l00439"></a><span class="lineno">  439</span>    data = mDev-&gt;RX;</div>
+<div class="line"><a id="l00440" name="l00440"></a><span class="lineno">  440</span> </div>
+<div class="line"><a id="l00441" name="l00441"></a><span class="lineno">  441</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00442" name="l00442"></a><span class="lineno">  442</span>}</div>
+<div class="line"><a id="l00443" name="l00443"></a><span class="lineno">  443</span> </div>
+<div class="line"><a id="l00444" name="l00444"></a><span class="lineno">  444</span><span class="keywordtype">void</span> <a class="code hl_function" href="classNuvotonQuadspi.html#a513d38355aab0cc7463a4af7ac8f533a">NuvotonQuadspi::isr</a>(<span class="keywordtype">void</span>)</div>
+<div class="line"><a id="l00445" name="l00445"></a><span class="lineno">  445</span>{</div>
+<div class="line"><a id="l00446" name="l00446"></a><span class="lineno">  446</span>    mDev-&gt;STATUS = QSPI_STATUS_UNITIF_Msk;</div>
+<div class="line"><a id="l00447" name="l00447"></a><span class="lineno">  447</span>}</div>
+<div class="line"><a id="l00448" name="l00448"></a><span class="lineno">  448</span> </div>
+<div class="line"><a id="l00449" name="l00449"></a><span class="lineno">  449</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00450" name="l00450"></a><span class="lineno">  450</span> </div>
 <div class="ttc" id="aNuvotonQuadspi_8h_html"><div class="ttname"><a href="NuvotonQuadspi_8h.html">NuvotonQuadspi.h</a></div><div class="ttdoc">Quad SPI (QSPI) driver class header file for Nuvoton MCUs.</div></div>
 <div class="ttc" id="aclassDrv_html_a367ffff7ae7fed9915ff68c84304d12a"><div class="ttname"><a href="https://mymy49.github.io/yss/classDrv.html#a367ffff7ae7fed9915ff68c84304d12a">Drv::invalidateDCache</a></div><div class="ttdeci">static void invalidateDCache(void *addr, uint32_t size)</div></div>
 <div class="ttc" id="aclassDrv_html_a50f50c3485cd938f9e4f0c9e7be5753a"><div class="ttname"><a href="https://mymy49.github.io/yss/classDrv.html#a50f50c3485cd938f9e4f0c9e7be5753a">Drv::getClockFrequency</a></div><div class="ttdeci">uint32_t getClockFrequency(void)</div></div>
