@@ -1,0 +1,11 @@
+<map id="drv/NuvotonGpio.h" name="drv/NuvotonGpio.h">
+<area shape="rect" id="Node000001" title="GPIO (General Purpose Input/Output) driver class header file for Nuvoton MCUs." alt="" coords="172,5,315,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,95,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="210,36,99,78,97,73,208,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="118,81,243,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,32,203,71,200,67,230,35"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="267,81,348,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,31,289,70,283,69,254,36"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="372,81,493,109"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="278,31,388,75,382,75,277,36"/>
+</map>

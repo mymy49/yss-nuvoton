@@ -1,0 +1,11 @@
+<map id="drv/NuvotonClock.h" name="drv/NuvotonClock.h">
+<area shape="rect" id="Node000001" title="Clock controller driver class header file for Nuvoton MCUs." alt="" coords="191,5,340,33"/>
+<area shape="rect" id="Node000002" href="$instance_8h.html" title=" " alt="" coords="144,90,232,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,43,202,91,199,87,241,46"/>
+<area shape="rect" id="Node000005" href="$instance__clock__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton CLOCK peripheral." alt="" coords="256,81,432,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="290,42,326,80,321,80,288,47"/>
+<area shape="rect" id="Node000003" href="$instance__dma__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton DMA peripheral." alt="" coords="5,174,177,218"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="166,127,116,175,113,171,161,129"/>
+<area shape="rect" id="Node000004" href="$instance__gpio__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton GPIO peripheral." alt="" coords="200,174,371,218"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="214,125,265,173,260,173,212,130"/>
+</map>

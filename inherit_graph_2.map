@@ -1,0 +1,144 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classEthernet.html" title=" " alt="" coords="130,889,206,917"/>
+<area shape="rect" id="Node000001" href="$classNuvotonEmac.html" title=" " alt="" coords="272,889,384,917"/>
+<area shape="poly" id="edge1_Node000000_Node000001" title=" " alt="" coords="220,901,273,901,269,905,224,905"/>
+<area shape="rect" id="Node000062" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="5,1436,68,1464"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="146,1280,190,1308"/>
+<area shape="poly" id="edge2_Node000062_Node000002" title=" " alt="" coords="57,1423,156,1306,154,1311,62,1425"/>
+<area shape="rect" id="Node000061" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMassStorage.html" title=" " alt="" coords="116,1461,221,1489"/>
+<area shape="poly" id="edge70_Node000062_Node000061" title=" " alt="" coords="81,1456,118,1463,113,1467,84,1461"/>
+<area shape="poly" id="edge57_Node000002_Node000001" title=" " alt="" coords="167,1264,171,1197,186,1109,198,1061,216,1014,238,969,267,928,285,915,283,920,271,932,243,972,220,1016,203,1063,191,1110,177,1198,172,1264"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classAdc.html" title=" " alt="" coords="305,1097,350,1125"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="179,1265,213,1201,238,1167,267,1136,285,1124,306,1116,303,1120,288,1128,271,1140,242,1170,218,1204,184,1266"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCan.html" title=" " alt="" coords="304,1149,351,1177"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="187,1267,223,1227,267,1188,306,1169,302,1173,271,1192,227,1231,192,1269"/>
+<area shape="rect" id="Node000008" href="$classClock.html" title="Clock controller driver class for managing internal/external oscillators, PLL, HCLK,..." alt="" coords="299,1201,356,1229"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="202,1274,268,1239,300,1226,297,1230,270,1244,206,1277"/>
+<area shape="rect" id="Node000009" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCrc.html" title=" " alt="" coords="306,1253,349,1281"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="204,1286,308,1269,304,1273,208,1290"/>
+<area shape="rect" id="Node000011" href="$classDma.html" title="Base DMA class providing driver functions for DMA/PDMA channels on Nuvoton MCUs." alt="" coords="302,1305,354,1333"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="204,1297,303,1313,299,1317,207,1302"/>
+<area shape="rect" id="Node000052" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classI2c.html" title=" " alt="" coords="308,1357,348,1385"/>
+<area shape="poly" id="edge52_Node000002_Node000052" title=" " alt="" coords="203,1309,270,1342,310,1361,305,1364,268,1347,205,1314"/>
+<area shape="rect" id="Node000054" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classI2s.html" title=" " alt="" coords="308,1409,348,1437"/>
+<area shape="poly" id="edge54_Node000002_Node000054" title=" " alt="" coords="189,1317,227,1356,270,1394,310,1415,305,1418,268,1399,223,1360,190,1322"/>
+<area shape="rect" id="Node000056" href="$classNuvotonBpwm.html" title="Driver class for the BPWM peripheral on Nuvoton MCUs." alt="" coords="269,1461,386,1489"/>
+<area shape="poly" id="edge56_Node000002_Node000056" title=" " alt="" coords="181,1319,218,1383,242,1417,271,1446,290,1460,285,1462,267,1451,238,1420,214,1386,182,1325"/>
+<area shape="rect" id="Node000057" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classQuadspi.html" title=" " alt="" coords="290,1513,365,1541"/>
+<area shape="poly" id="edge58_Node000002_Node000057" title=" " alt="" coords="177,1320,191,1361,210,1408,237,1456,271,1499,292,1514,287,1516,267,1502,232,1459,206,1410,186,1362,177,1325"/>
+<area shape="rect" id="Node000059" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classSdmmc.html" title=" " alt="" coords="292,1617,363,1645"/>
+<area shape="poly" id="edge60_Node000002_Node000059" title=" " alt="" coords="179,1320,224,1449,234,1495,238,1532,247,1566,271,1603,295,1620,290,1622,267,1606,242,1568,233,1533,228,1496,218,1451,179,1325"/>
+<area shape="rect" id="Node000063" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classSpi.html" title=" " alt="" coords="307,941,348,969"/>
+<area shape="poly" id="edge62_Node000002_Node000063" title=" " alt="" coords="169,1264,176,1206,192,1131,221,1052,242,1014,267,980,286,966,309,958,305,962,288,970,271,984,246,1017,226,1054,197,1133,181,1207,174,1265"/>
+<area shape="rect" id="Node000065" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classTimer.html" title=" " alt="" coords="298,993,357,1021"/>
+<area shape="poly" id="edge64_Node000002_Node000065" title=" " alt="" coords="171,1264,181,1215,198,1154,226,1090,245,1059,267,1032,281,1021,299,1013,296,1018,284,1025,271,1036,249,1062,231,1092,203,1156,186,1217,176,1265"/>
+<area shape="rect" id="Node000067" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classUart.html" title=" " alt="" coords="303,1045,352,1073"/>
+<area shape="poly" id="edge66_Node000002_Node000067" title=" " alt="" coords="174,1264,186,1225,205,1177,232,1128,267,1084,284,1072,304,1064,301,1068,286,1076,271,1088,237,1131,210,1179,191,1227,179,1266"/>
+<area shape="rect" id="Node000069" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classWatchdog.html" title=" " alt="" coords="285,1565,370,1593"/>
+<area shape="poly" id="edge68_Node000002_Node000069" title=" " alt="" coords="179,1320,229,1454,254,1517,271,1551,287,1564,282,1566,267,1554,249,1519,224,1456,179,1325"/>
+<area shape="rect" id="Node000004" href="$classNuvotonEadc.html" title="Driver class for the EADC peripheral on Nuvoton MCUs." alt="" coords="445,161,553,189"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="363,1100,375,1092,384,1083,401,1049,413,1006,419,956,422,901,417,776,407,643,396,509,392,385,395,329,402,279,414,235,432,200,449,187,447,192,436,203,419,237,407,280,400,329,397,385,401,509,412,642,423,776,427,901,425,957,418,1007,406,1050,389,1086,378,1097,367,1103"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCanFd.html" title=" " alt="" coords="468,213,530,241"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="363,1152,375,1144,384,1135,401,1101,413,1058,419,1008,422,953,417,828,407,695,396,561,392,437,395,381,402,331,414,287,432,252,448,238,469,231,466,235,451,243,436,255,419,289,407,332,400,381,397,437,401,561,412,694,423,828,427,953,425,1009,418,1059,406,1102,389,1138,379,1148,367,1155"/>
+<area shape="rect" id="Node000007" href="$classNuvotonCanFd.html" title="Driver class for the CAN FD peripheral on Nuvoton MCUs." alt="" coords="612,213,729,241"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="544,225,613,225,609,229,547,229"/>
+<area shape="rect" id="Node000010" href="$classNuvotonCrc.html" title="Driver class for the CRC peripheral on Nuvoton MCUs." alt="" coords="450,265,548,293"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="361,1257,374,1249,384,1239,402,1203,414,1157,421,1105,423,1046,418,914,406,773,395,631,390,499,393,440,400,387,413,342,432,304,451,290,448,295,436,307,418,343,405,388,398,441,395,499,400,631,412,772,424,914,429,1046,426,1105,420,1158,407,1204,389,1242,378,1253,365,1260"/>
+<area shape="rect" id="Node000012" href="$classDmaChannel1.html" title=" " alt="" coords="442,1253,556,1281"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="367,1305,453,1280,449,1284,371,1309"/>
+<area shape="rect" id="Node000013" href="$classDmaChannel10.html" title=" " alt="" coords="438,1305,560,1333"/>
+<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="368,1317,440,1318,436,1321,371,1321"/>
+<area shape="rect" id="Node000014" href="$classDmaChannel11.html" title=" " alt="" coords="438,1357,560,1385"/>
+<area shape="poly" id="edge14_Node000011_Node000014" title=" " alt="" coords="368,1329,453,1355,449,1358,370,1334"/>
+<area shape="rect" id="Node000015" href="$classDmaChannel12.html" title=" " alt="" coords="438,1409,560,1437"/>
+<area shape="poly" id="edge15_Node000011_Node000015" title=" " alt="" coords="367,1332,388,1344,403,1357,412,1370,422,1382,436,1394,459,1408,454,1410,433,1399,418,1386,408,1373,399,1361,385,1348,369,1337"/>
+<area shape="rect" id="Node000016" href="$classDmaChannel13.html" title=" " alt="" coords="438,1461,560,1489"/>
+<area shape="poly" id="edge16_Node000011_Node000016" title=" " alt="" coords="367,1330,388,1344,406,1371,413,1397,419,1422,436,1447,455,1460,450,1462,432,1450,414,1424,408,1398,401,1373,384,1348,369,1335"/>
+<area shape="rect" id="Node000017" href="$classDmaChannel14.html" title=" " alt="" coords="438,1513,560,1541"/>
+<area shape="poly" id="edge17_Node000011_Node000017" title=" " alt="" coords="367,1329,388,1344,402,1365,410,1385,413,1423,416,1461,423,1480,436,1499,453,1512,448,1514,432,1502,418,1482,410,1462,407,1424,404,1386,398,1367,384,1348,369,1334"/>
+<area shape="rect" id="Node000018" href="$classDmaChannel15.html" title=" " alt="" coords="438,1565,560,1593"/>
+<area shape="poly" id="edge18_Node000011_Node000018" title=" " alt="" coords="368,1329,388,1344,405,1372,413,1398,414,1424,412,1450,411,1475,412,1500,420,1525,436,1551,452,1564,447,1565,432,1554,415,1527,407,1501,405,1475,407,1449,409,1424,408,1399,401,1374,384,1348,369,1334"/>
+<area shape="rect" id="Node000019" href="$classDmaChannel16.html" title=" " alt="" coords="438,1617,560,1645"/>
+<area shape="poly" id="edge19_Node000011_Node000019" title=" " alt="" coords="367,1328,388,1344,408,1379,416,1412,416,1444,412,1476,408,1507,409,1538,417,1570,436,1603,452,1616,447,1618,432,1606,412,1572,403,1539,403,1507,407,1475,411,1444,411,1413,403,1381,384,1348,369,1334"/>
+<area shape="rect" id="Node000020" href="$classDmaChannel17.html" title=" " alt="" coords="438,1669,560,1697"/>
+<area shape="poly" id="edge20_Node000011_Node000020" title=" " alt="" coords="367,1328,388,1344,411,1386,420,1426,418,1464,412,1502,406,1540,405,1577,414,1615,436,1655,451,1668,446,1669,432,1658,409,1617,400,1577,401,1539,407,1501,413,1464,414,1426,406,1388,384,1348,369,1333"/>
+<area shape="rect" id="Node000021" href="$classDmaChannel18.html" title=" " alt="" coords="438,1721,560,1749"/>
+<area shape="poly" id="edge21_Node000011_Node000021" title=" " alt="" coords="367,1328,388,1344,404,1369,415,1393,423,1439,420,1484,412,1528,404,1572,401,1616,410,1660,421,1683,436,1707,451,1720,446,1721,432,1710,416,1686,405,1662,396,1616,399,1571,407,1527,415,1484,418,1440,409,1395,399,1371,384,1348,369,1333"/>
+<area shape="rect" id="Node000022" href="$classDmaChannel19.html" title=" " alt="" coords="438,1773,560,1801"/>
+<area shape="poly" id="edge22_Node000011_Node000022" title=" " alt="" coords="367,1328,388,1344,406,1372,418,1400,424,1427,427,1453,423,1504,412,1554,401,1604,398,1654,400,1680,407,1705,419,1732,436,1759,451,1772,446,1773,432,1762,414,1734,402,1707,395,1680,392,1654,396,1603,407,1553,417,1504,421,1453,419,1428,412,1402,401,1375,384,1348,369,1333"/>
+<area shape="rect" id="Node000023" href="$classDmaChannel2.html" title=" " alt="" coords="442,1825,556,1853"/>
+<area shape="poly" id="edge23_Node000011_Node000023" title=" " alt="" coords="367,1328,388,1344,408,1376,421,1407,428,1437,430,1467,425,1524,412,1581,399,1636,394,1693,397,1721,404,1750,417,1780,436,1811,451,1824,446,1825,432,1814,412,1783,399,1752,392,1722,389,1693,394,1636,407,1579,419,1524,425,1467,422,1438,416,1409,403,1378,384,1348,369,1333"/>
+<area shape="rect" id="Node000024" href="$classDmaChannel20.html" title=" " alt="" coords="438,1877,560,1905"/>
+<area shape="poly" id="edge24_Node000011_Node000024" title=" " alt="" coords="367,1328,388,1344,410,1380,424,1414,431,1448,434,1480,427,1544,412,1607,397,1669,391,1731,393,1763,401,1796,415,1829,436,1863,451,1876,445,1877,432,1866,410,1831,396,1797,388,1764,385,1731,392,1668,406,1605,421,1543,428,1480,426,1448,419,1416,405,1382,384,1348,369,1333"/>
+<area shape="rect" id="Node000025" href="$classDmaChannel21.html" title=" " alt="" coords="438,1929,560,1957"/>
+<area shape="poly" id="edge25_Node000011_Node000025" title=" " alt="" coords="367,1328,388,1344,401,1367,409,1396,417,1464,416,1545,412,1632,408,1718,408,1798,416,1866,425,1893,436,1915,451,1928,445,1929,432,1918,420,1895,411,1867,403,1799,403,1718,407,1632,411,1545,411,1465,404,1397,396,1369,384,1348,369,1333"/>
+<area shape="rect" id="Node000026" href="$classDmaChannel22.html" title=" " alt="" coords="438,1981,560,2009"/>
+<area shape="poly" id="edge26_Node000011_Node000026" title=" " alt="" coords="367,1328,388,1344,401,1369,410,1400,418,1475,418,1563,412,1658,407,1752,406,1840,415,1914,424,1943,436,1967,451,1981,445,1981,432,1970,419,1945,410,1915,401,1840,402,1752,407,1658,412,1563,413,1476,405,1401,397,1371,384,1347,369,1333"/>
+<area shape="rect" id="Node000027" href="$classDmaChannel23.html" title=" " alt="" coords="438,2033,560,2061"/>
+<area shape="poly" id="edge27_Node000011_Node000027" title=" " alt="" coords="367,1328,388,1344,402,1371,412,1405,420,1486,419,1582,412,1684,406,1786,405,1881,413,1961,423,1993,436,2019,451,2033,445,2033,432,2022,418,1995,408,1962,399,1881,400,1786,407,1684,413,1581,415,1486,407,1406,397,1373,384,1347,369,1333"/>
+<area shape="rect" id="Node000028" href="$classDmaChannel24.html" title=" " alt="" coords="438,2085,560,2113"/>
+<area shape="poly" id="edge28_Node000011_Node000028" title=" " alt="" coords="367,1328,388,1344,403,1374,413,1409,419,1451,422,1497,420,1600,412,1710,405,1820,403,1922,406,1968,412,2008,422,2043,436,2071,451,2085,445,2085,432,2074,417,2045,406,2009,400,1968,397,1922,399,1820,407,1710,414,1600,417,1497,414,1451,408,1411,398,1376,384,1347,369,1333"/>
+<area shape="rect" id="Node000029" href="$classDmaChannel25.html" title=" " alt="" coords="438,2137,560,2165"/>
+<area shape="poly" id="edge29_Node000011_Node000029" title=" " alt="" coords="367,1328,388,1344,404,1376,415,1414,421,1459,424,1508,421,1618,412,1736,403,1854,401,1963,404,2012,410,2056,421,2093,436,2123,451,2137,445,2137,432,2126,416,2095,405,2057,398,2013,396,1963,398,1854,407,1736,415,1618,418,1508,416,1459,410,1415,399,1378,384,1347,369,1333"/>
+<area shape="rect" id="Node000030" href="$classDmaChannel26.html" title=" " alt="" coords="438,2189,560,2217"/>
+<area shape="poly" id="edge30_Node000011_Node000030" title=" " alt="" coords="367,1328,388,1344,405,1378,416,1419,423,1466,425,1519,422,1636,412,1762,402,1888,399,2004,402,2057,409,2103,420,2143,436,2175,451,2189,445,2189,432,2178,415,2145,403,2104,397,2057,394,2005,397,1887,407,1762,416,1636,420,1519,418,1467,411,1420,400,1380,384,1347,369,1333"/>
+<area shape="rect" id="Node000031" href="$classDmaChannel27.html" title=" " alt="" coords="438,2241,560,2269"/>
+<area shape="poly" id="edge31_Node000011_Node000031" title=" " alt="" coords="367,1328,388,1344,406,1380,418,1423,425,1474,427,1530,423,1654,412,1788,401,1922,397,2046,400,2101,407,2151,419,2193,436,2227,451,2241,445,2241,432,2230,414,2195,402,2152,395,2102,392,2046,396,1921,407,1788,417,1654,422,1530,419,1474,413,1424,401,1382,384,1347,369,1333"/>
+<area shape="rect" id="Node000032" href="$classDmaChannel28.html" title=" " alt="" coords="438,2293,560,2321"/>
+<area shape="poly" id="edge32_Node000011_Node000032" title=" " alt="" coords="367,1328,388,1344,407,1382,420,1428,426,1481,429,1541,424,1673,412,1814,400,1956,395,2087,398,2146,405,2198,418,2243,436,2279,451,2293,445,2293,432,2282,413,2245,400,2199,393,2146,390,2087,395,1955,406,1814,418,1672,423,1541,421,1482,414,1429,402,1384,384,1347,369,1333"/>
+<area shape="rect" id="Node000033" href="$classDmaChannel29.html" title=" " alt="" coords="438,2345,560,2373"/>
+<area shape="poly" id="edge33_Node000011_Node000033" title=" " alt="" coords="367,1328,388,1344,408,1384,421,1433,428,1489,430,1552,425,1691,412,1840,399,1989,394,2128,396,2190,404,2245,417,2293,436,2331,451,2345,445,2345,432,2334,412,2295,399,2246,391,2190,388,2128,393,1989,406,1840,420,1690,425,1552,423,1489,416,1434,403,1386,384,1347,369,1333"/>
+<area shape="rect" id="Node000034" href="$classDmaChannel3.html" title=" " alt="" coords="442,317,556,345"/>
+<area shape="poly" id="edge34_Node000011_Node000034" title=" " alt="" coords="366,1307,384,1291,402,1255,414,1209,421,1157,423,1098,418,966,406,825,395,683,390,551,393,492,400,439,413,394,432,356,449,343,447,348,436,359,418,395,405,440,398,493,395,551,400,683,412,824,424,966,429,1098,426,1157,420,1210,407,1256,388,1294,370,1309"/>
+<area shape="rect" id="Node000035" href="$classDmaChannel30.html" title=" " alt="" coords="438,369,560,397"/>
+<area shape="poly" id="edge35_Node000011_Node000035" title=" " alt="" coords="366,1307,384,1291,401,1257,413,1214,419,1164,422,1109,417,984,407,851,396,717,392,593,395,537,402,487,414,443,432,408,449,395,447,400,436,411,419,445,407,488,400,537,397,593,401,717,412,850,423,984,427,1109,425,1165,418,1215,406,1258,388,1294,370,1309"/>
+<area shape="rect" id="Node000036" href="$classDmaChannel31.html" title=" " alt="" coords="438,421,560,449"/>
+<area shape="poly" id="edge36_Node000011_Node000036" title=" " alt="" coords="366,1306,384,1291,400,1259,411,1219,418,1172,420,1119,416,1002,407,877,397,751,394,634,397,581,403,534,415,493,432,460,449,447,447,452,436,463,420,495,409,535,402,582,399,634,402,751,412,876,422,1002,425,1119,423,1172,416,1220,405,1261,388,1294,370,1309"/>
+<area shape="rect" id="Node000037" href="$classDmaChannel32.html" title=" " alt="" coords="438,473,560,501"/>
+<area shape="poly" id="edge37_Node000011_Node000037" title=" " alt="" coords="366,1306,384,1291,399,1261,410,1223,416,1179,418,1130,415,1021,407,903,398,785,396,675,398,626,405,581,416,543,432,512,449,499,447,504,436,515,421,545,410,583,404,626,401,675,403,784,412,902,421,1020,424,1130,421,1180,415,1224,404,1263,388,1294,370,1309"/>
+<area shape="rect" id="Node000038" href="$classDmaChannel33.html" title=" " alt="" coords="438,525,560,553"/>
+<area shape="poly" id="edge38_Node000011_Node000038" title=" " alt="" coords="366,1306,384,1291,398,1263,408,1228,414,1187,417,1141,414,1039,407,929,399,819,397,716,400,670,406,629,417,593,432,564,449,551,447,556,436,567,422,595,412,630,406,671,403,716,405,818,412,928,420,1039,422,1141,419,1187,413,1229,403,1265,388,1294,370,1309"/>
+<area shape="rect" id="Node000039" href="$classDmaChannel34.html" title=" " alt="" coords="438,577,560,605"/>
+<area shape="poly" id="edge39_Node000011_Node000039" title=" " alt="" coords="366,1306,384,1291,397,1265,407,1232,415,1152,413,1057,407,955,400,852,399,757,408,676,418,643,432,616,449,603,447,608,436,619,423,645,413,677,405,758,406,852,412,954,419,1057,420,1152,412,1233,402,1267,388,1294,370,1309"/>
+<area shape="rect" id="Node000040" href="$classDmaChannel35.html" title=" " alt="" coords="438,629,560,657"/>
+<area shape="poly" id="edge40_Node000011_Node000040" title=" " alt="" coords="366,1306,384,1291,397,1267,405,1237,413,1163,412,1075,407,981,402,886,401,798,410,724,419,693,432,668,449,655,447,660,436,671,424,695,415,725,406,799,407,886,412,980,418,1075,418,1163,410,1238,401,1269,388,1294,370,1309"/>
+<area shape="rect" id="Node000041" href="$classDmaChannel36.html" title=" " alt="" coords="438,681,560,709"/>
+<area shape="poly" id="edge41_Node000011_Node000041" title=" " alt="" coords="366,1306,384,1291,396,1269,404,1242,411,1174,411,1093,407,1007,403,920,403,840,411,771,420,743,432,720,449,707,447,712,436,723,425,745,416,772,408,840,408,920,412,1007,416,1093,417,1174,409,1243,401,1271,388,1294,370,1309"/>
+<area shape="rect" id="Node000042" href="$classDmaChannel37.html" title=" " alt="" coords="438,733,560,761"/>
+<area shape="poly" id="edge42_Node000011_Node000042" title=" " alt="" coords="366,1306,384,1291,405,1256,419,1223,426,1190,428,1158,421,1095,406,1033,392,971,385,907,388,874,396,841,410,807,432,772,449,759,447,764,436,776,415,810,401,843,393,875,391,907,397,970,412,1032,427,1094,434,1158,431,1191,424,1224,410,1259,388,1294,370,1309"/>
+<area shape="rect" id="Node000043" href="$classDmaChannel38.html" title=" " alt="" coords="438,785,560,813"/>
+<area shape="poly" id="edge43_Node000011_Node000043" title=" " alt="" coords="366,1306,384,1291,403,1260,416,1230,422,1200,425,1172,419,1115,407,1059,394,1003,389,946,392,916,399,886,412,856,432,824,450,811,447,816,436,828,417,858,404,888,397,917,394,946,399,1002,412,1058,425,1114,430,1171,428,1201,421,1231,408,1262,388,1294,370,1309"/>
+<area shape="rect" id="Node000044" href="$classDmaChannel39.html" title=" " alt="" coords="438,837,560,865"/>
+<area shape="poly" id="edge44_Node000011_Node000044" title=" " alt="" coords="366,1306,384,1291,401,1263,412,1237,419,1211,421,1185,417,1135,407,1085,396,1035,392,984,395,958,402,931,414,904,432,876,450,863,447,868,436,880,419,907,407,933,400,959,398,984,401,1034,412,1084,423,1134,427,1185,424,1212,418,1238,406,1266,388,1294,370,1309"/>
+<area shape="rect" id="Node000045" href="$classDmaChannel4.html" title=" " alt="" coords="442,889,556,917"/>
+<area shape="poly" id="edge45_Node000011_Node000045" title=" " alt="" coords="366,1306,384,1291,399,1267,409,1244,418,1199,415,1155,407,1111,399,1067,396,1022,405,976,416,952,432,928,450,915,447,920,436,932,421,955,410,978,401,1023,404,1067,412,1110,420,1154,423,1199,415,1245,404,1270,388,1294,370,1309"/>
+<area shape="rect" id="Node000046" href="$classDmaChannel40.html" title=" " alt="" coords="438,941,560,969"/>
+<area shape="poly" id="edge46_Node000011_Node000046" title=" " alt="" coords="366,1306,384,1291,406,1251,414,1212,413,1174,407,1137,401,1099,400,1061,409,1021,432,980,450,967,447,972,436,984,414,1023,405,1061,406,1099,412,1136,418,1174,420,1213,411,1253,388,1294,370,1309"/>
+<area shape="rect" id="Node000047" href="$classDmaChannel5.html" title=" " alt="" coords="442,993,556,1021"/>
+<area shape="poly" id="edge47_Node000011_Node000047" title=" " alt="" coords="366,1306,384,1291,403,1258,411,1226,411,1194,407,1163,403,1131,403,1099,412,1066,432,1032,451,1019,448,1024,436,1036,417,1068,409,1100,408,1131,412,1162,416,1194,416,1226,408,1260,388,1294,370,1309"/>
+<area shape="rect" id="Node000048" href="$classDmaChannel6.html" title=" " alt="" coords="442,1045,556,1073"/>
+<area shape="poly" id="edge48_Node000011_Node000048" title=" " alt="" coords="366,1305,384,1291,401,1264,408,1239,409,1214,407,1189,405,1164,407,1138,415,1111,432,1084,451,1071,448,1076,436,1088,420,1114,412,1139,411,1164,412,1189,414,1214,413,1240,405,1267,388,1294,371,1308"/>
+<area shape="rect" id="Node000049" href="$classDmaChannel7.html" title=" " alt="" coords="442,1097,556,1125"/>
+<area shape="poly" id="edge49_Node000011_Node000049" title=" " alt="" coords="366,1305,384,1291,398,1271,404,1252,407,1215,410,1176,418,1156,432,1136,452,1123,449,1128,436,1140,423,1159,416,1177,413,1215,410,1254,402,1274,388,1294,370,1308"/>
+<area shape="rect" id="Node000050" href="$classDmaChannel8.html" title=" " alt="" coords="442,1149,556,1177"/>
+<area shape="poly" id="edge50_Node000011_Node000050" title=" " alt="" coords="366,1304,384,1291,401,1265,408,1240,414,1214,432,1188,454,1175,451,1180,436,1192,419,1217,413,1242,406,1267,388,1294,370,1307"/>
+<area shape="rect" id="Node000051" href="$classDmaChannel9.html" title=" " alt="" coords="442,1201,556,1229"/>
+<area shape="poly" id="edge51_Node000011_Node000051" title=" " alt="" coords="366,1302,385,1290,399,1278,408,1265,418,1253,433,1240,458,1227,455,1232,436,1244,422,1256,412,1269,403,1281,388,1295,370,1305"/>
+<area shape="rect" id="Node000053" href="$classNuvotonI2c.html" title="Driver class for the I2C peripheral on Nuvoton MCUs operating in master mode." alt="" coords="451,2397,547,2425"/>
+<area shape="poly" id="edge53_Node000052_Node000053" title=" " alt="" coords="362,1377,377,1385,389,1396,408,1436,421,1485,428,1541,430,1604,425,1743,412,1892,399,2041,394,2180,396,2242,404,2297,417,2345,436,2383,454,2399,448,2399,432,2386,412,2347,399,2298,391,2242,388,2180,393,2041,406,1892,420,1742,425,1604,423,1541,416,1486,403,1438,384,1399,374,1389,364,1382"/>
+<area shape="rect" id="Node000055" href="$classNuvotonI2sInSpi.html" title="Driver class for running I2S protocols over SPI hardware blocks on Nuvoton MCUs." alt="" coords="435,2449,563,2477"/>
+<area shape="poly" id="edge55_Node000054_Node000055" title=" " alt="" coords="362,1429,377,1437,389,1448,408,1488,421,1537,428,1593,430,1656,425,1795,412,1944,399,2093,394,2232,396,2294,404,2349,417,2397,436,2435,451,2449,445,2449,432,2438,412,2399,399,2350,391,2294,388,2232,393,2093,406,1944,420,1794,425,1656,423,1593,416,1538,403,1490,384,1451,374,1441,364,1434"/>
+<area shape="rect" id="Node000058" href="$classNuvotonQuadspi.html" title="Driver class for the Quad SPI (QSPI) peripheral on Nuvoton MCUs." alt="" coords="434,2501,564,2529"/>
+<area shape="poly" id="edge59_Node000057_Node000058" title=" " alt="" coords="378,1543,389,1552,407,1590,420,1636,426,1689,429,1749,424,1881,412,2022,400,2164,395,2295,398,2354,405,2406,418,2451,436,2487,451,2502,445,2501,432,2490,413,2453,400,2407,393,2354,390,2295,395,2163,406,2022,418,1880,423,1749,421,1690,414,1637,402,1592,384,1555,379,1548"/>
+<area shape="rect" id="Node000060" href="$classNuvotonSdh.html" title="Driver class for the Secure Digital Host (SDH) peripheral on Nuvoton MCUs." alt="" coords="449,2605,549,2633"/>
+<area shape="poly" id="edge61_Node000059_Node000060" title=" " alt="" coords="331,1658,345,1860,367,2155,381,2304,398,2436,416,2536,426,2570,436,2591,451,2606,446,2604,432,2594,421,2572,411,2537,392,2437,376,2305,361,2156,339,1861,330,1664"/>
+<area shape="rect" id="Node000064" href="$classNuvotonSpi.html" title="Driver class for the SPI peripheral on Nuvoton MCUs." alt="" coords="451,5,547,33"/>
+<area shape="poly" id="edge63_Node000063_Node000064" title=" " alt="" coords="361,945,374,937,384,927,401,893,413,850,419,800,422,745,417,620,407,487,396,353,392,229,395,173,402,123,414,79,432,44,452,29,449,34,436,47,419,81,407,124,400,173,397,229,401,353,412,486,423,620,427,745,425,801,418,851,406,894,389,930,378,941,365,948"/>
+<area shape="rect" id="Node000066" href="$classNuvotonTmr.html" title="Driver class for the basic Timer (TMR) peripheral on Nuvoton MCUs." alt="" coords="448,57,550,85"/>
+<area shape="poly" id="edge65_Node000065_Node000066" title=" " alt="" coords="369,993,384,979,401,945,413,902,419,852,422,797,417,672,407,539,396,405,392,281,395,225,402,175,414,131,432,96,449,83,447,88,436,99,419,133,407,176,400,225,397,281,401,405,412,538,423,672,427,797,425,853,418,903,406,946,388,982,373,996"/>
+<area shape="rect" id="Node000068" href="$classNuvotonUart.html" title="Driver class for the UART peripheral on Nuvoton MCUs." alt="" coords="447,109,551,137"/>
+<area shape="poly" id="edge67_Node000067_Node000068" title=" " alt="" coords="365,1047,384,1031,401,997,413,954,419,904,422,849,417,724,407,591,396,457,392,333,395,277,402,227,414,183,432,148,449,135,447,140,436,151,419,185,407,228,400,277,397,333,401,457,412,590,423,724,427,849,425,905,418,955,406,998,388,1034,369,1050"/>
+<area shape="rect" id="Node000070" href="$classNuvotonWdt.html" title="Nuvoton&#45;specific Watchdog Timer driver class." alt="" coords="448,2553,550,2581"/>
+<area shape="poly" id="edge69_Node000069_Node000070" title=" " alt="" coords="382,1599,389,1604,407,1642,420,1688,426,1741,429,1801,424,1933,412,2074,400,2216,395,2347,398,2406,405,2458,418,2503,436,2539,450,2554,445,2552,432,2542,413,2505,400,2459,393,2406,390,2347,395,2215,406,2074,418,1932,423,1801,421,1742,414,1689,402,1644,384,1607,383,1604"/>
+<area shape="poly" id="edge71_Node000061_Node000059" title=" " alt="" coords="185,1500,222,1552,245,1579,271,1602,294,1617,290,1620,267,1607,241,1582,218,1555,186,1505"/>
+</map>

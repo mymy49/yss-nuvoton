@@ -1,0 +1,5 @@
+<map id="usb_class/NuvotonDualCdc.h" name="usb_class/NuvotonDualCdc.h">
+<area shape="rect" id="Node000001" title="USB Dual CDC driver class header file for Nuvoton MCUs." alt="" coords="5,5,215,33"/>
+<area shape="rect" id="Node000002" href="$UsbClass__NuvotonDualCdc_8cpp.html" title="USB Dual CDC virtual COM port driver implementation for Nuvoton target." alt="" coords="28,81,192,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,47,112,81,108,79,108,51"/>
+</map>

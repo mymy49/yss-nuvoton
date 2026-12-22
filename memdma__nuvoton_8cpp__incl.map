@@ -1,0 +1,7 @@
+<map id="instance/memdma_nuvoton.cpp" name="instance/memdma_nuvoton.cpp">
+<area shape="rect" id="Node000001" title="DMA&#45;based memory operations initialization for Nuvoton target." alt="" coords="5,5,236,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="49,81,104,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,32,94,69,90,66,110,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="128,81,201,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="130,31,152,68,146,67,127,36"/>
+</map>

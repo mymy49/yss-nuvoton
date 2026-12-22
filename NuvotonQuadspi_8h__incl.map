@@ -1,0 +1,13 @@
+<map id="drv/NuvotonQuadspi.h" name="drv/NuvotonQuadspi.h">
+<area shape="rect" id="Node000001" title="Quad SPI (QSPI) driver class header file for Nuvoton MCUs." alt="" coords="47,5,214,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,117,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,36,86,71,82,68,120,31"/>
+<area shape="rect" id="Node000003" href="$NuvotonDma_8h.html" title="DMA (Direct Memory Access) driver class header file for Nuvoton MCUs." alt="" coords="141,81,261,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="144,31,181,70,175,70,142,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="52,157,132,184"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="184,108,125,150,122,145,179,110"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="156,157,246,184"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="203,107,203,142,199,140,199,111"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="270,157,391,184"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="225,107,297,149,292,149,223,112"/>
+</map>

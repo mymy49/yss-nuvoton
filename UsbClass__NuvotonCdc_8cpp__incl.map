@@ -1,0 +1,11 @@
+<map id="usb_class/UsbClass_NuvotonCdc.cpp" name="usb_class/UsbClass_NuvotonCdc.cpp">
+<area shape="rect" id="Node000001" title="USB CDC virtual COM port driver implementation for Nuvoton target." alt="" coords="170,5,318,50"/>
+<area shape="rect" id="Node000002" href="$NuvotonCdc_8h.html" title="USB CDC driver class header file for Nuvoton MCUs." alt="" coords="5,98,185,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,52,133,93,130,88,207,49"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$string_8h.html" title=" " alt="" coords="209,98,280,126"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="246,48,247,84,242,81,243,53"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="304,98,395,126"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="273,48,324,88,318,88,271,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="33,174,157,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,124,98,159,92,157,93,128"/>
+</map>

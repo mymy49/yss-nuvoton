@@ -1,0 +1,11 @@
+<map id="NuvotonEmac" name="NuvotonEmac">
+<area shape="rect" id="Node000001" title=" " alt="" coords="87,205,199,233"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classEthernet.html" title=" " alt="" coords="64,128,140,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,168,139,205,133,205,115,172"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$structEthernet_1_1DmaDesc.html" title=" " alt="" coords="5,5,153,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="86,46,102,128,97,128,83,51"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="174,128,218,156"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="181,168,154,207,150,203,176,170"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="177,5,240,33"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="207,47,200,129,195,127,204,51"/>
+</map>

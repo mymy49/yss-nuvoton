@@ -1,0 +1,7 @@
+<map id="instance.h" name="instance.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="144,5,232,33"/>
+<area shape="rect" id="Node000002" href="$instance__dma__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton DMA peripheral." alt="" coords="5,81,177,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="163,42,118,83,115,78,159,44"/>
+<area shape="rect" id="Node000003" href="$instance__gpio__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton GPIO peripheral." alt="" coords="200,81,371,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,41,262,80,257,80,215,46"/>
+</map>

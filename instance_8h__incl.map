@@ -1,0 +1,35 @@
+<map id="instance.h" name="instance.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="360,5,448,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,93,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,32,109,83,107,78,360,27"/>
+<area shape="rect" id="Node000003" href="$NuvotonClock_8h.html" title="Clock controller driver class header file for Nuvoton MCUs." alt="" coords="248,157,397,184"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="399,32,339,145,335,141,394,35"/>
+<area shape="rect" id="Node000006" href="$NuvotonFlash_8h.html" title="Flash Memory Controller driver class header file for Nuvoton MCUs." alt="" coords="116,81,264,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="363,35,244,78,242,73,368,32"/>
+<area shape="rect" id="Node000008" href="$NuvotonGpio_8h.html" title="GPIO (General Purpose Input/Output) driver class header file for Nuvoton MCUs." alt="" coords="701,157,845,184"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="444,31,504,52,569,79,619,106,724,151,719,151,617,111,567,83,502,57,444,36"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="631,81,718,109"/>
+<area shape="poly" id="edge13_Node000001_Node000011" title=" " alt="" coords="448,30,618,77,613,78,448,35"/>
+<area shape="rect" id="Node000012" href="$NuvotonQuadspi_8h.html" title="Quad SPI (QSPI) driver class header file for Nuvoton MCUs." alt="" coords="390,81,556,109"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="417,31,453,70,448,69,415,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="303,232,392,260"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="328,183,341,219,336,216,325,187"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="441,232,521,260"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="351,182,442,226,436,226,350,187"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="167,111,151,127,133,145,124,164,124,174,128,183,153,200,193,214,290,236,285,237,192,219,150,204,124,186,119,175,118,163,128,142,147,123,171,107"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="138,157,224,184"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="190,107,187,143,182,140,187,111"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="704,184,408,237,407,232,698,184"/>
+<area shape="poly" id="edge11_Node000008_Node000005" title=" " alt="" coords="723,185,537,234,536,228,718,185"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="711,232,835,260"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="775,183,775,218,771,215,771,187"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="556,232,678,260"/>
+<area shape="poly" id="edge12_Node000008_Node000010" title=" " alt="" coords="748,184,659,228,658,223,743,185"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="565,157,677,184"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="500,107,584,150,579,150,499,112"/>
+<area shape="rect" id="Node000014" href="$NuvotonDma_8h.html" title="DMA (Direct Memory Access) driver class header file for Nuvoton MCUs." alt="" coords="421,157,541,184"/>
+<area shape="poly" id="edge16_Node000012_Node000014" title=" " alt="" coords="476,107,480,142,476,140,473,111"/>
+<area shape="poly" id="edge18_Node000014_Node000004" title=" " alt="" coords="460,184,385,227,383,222,455,186"/>
+<area shape="poly" id="edge17_Node000014_Node000005" title=" " alt="" coords="483,183,483,218,479,215,479,187"/>
+<area shape="poly" id="edge19_Node000014_Node000010" title=" " alt="" coords="506,182,582,225,577,224,505,187"/>
+</map>

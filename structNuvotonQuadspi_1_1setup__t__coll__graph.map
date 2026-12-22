@@ -1,0 +1,5 @@
+<map id="NuvotonQuadspi::setup_t" name="NuvotonQuadspi::setup_t">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,128,191,156"/>
+<area shape="rect" id="Node000002" href="$structDma_1_1dmaInfo__t.html" title="Structure containing configuration settings for a DMA transfer." alt="" coords="35,5,161,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,47,101,128,95,127,96,50"/>
+</map>

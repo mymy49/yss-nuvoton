@@ -1,0 +1,12 @@
+<map id="NuvotonSdh" name="NuvotonSdh">
+<area shape="rect" id="Node000001" title="Driver class for the Secure Digital Host (SDH) peripheral on Nuvoton MCUs." alt="" coords="27,232,127,260"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classSdmmc.html" title=" " alt="" coords="42,157,112,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,198,79,233,74,231,75,202"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="5,81,50,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="45,119,71,156,66,157,44,124"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="46,5,108,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="59,49,39,82,34,79,60,44"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMassStorage.html" title=" " alt="" coords="74,81,179,109"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="94,43,120,80,115,81,94,49"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="110,120,88,158,83,155,107,124"/>
+</map>

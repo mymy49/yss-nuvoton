@@ -1,0 +1,9 @@
+<map id="drv/NuvotonQuadspi.h" name="drv/NuvotonQuadspi.h">
+<area shape="rect" id="Node000001" title="Quad SPI (QSPI) driver class header file for Nuvoton MCUs." alt="" coords="105,5,272,33"/>
+<area shape="rect" id="Node000002" href="$instance_8h.html" title=" " alt="" coords="144,81,232,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,47,191,82,186,80,187,51"/>
+<area shape="rect" id="Node000003" href="$instance__dma__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton DMA peripheral." alt="" coords="5,157,177,201"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="163,118,118,158,115,154,159,120"/>
+<area shape="rect" id="Node000004" href="$instance__gpio__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton GPIO peripheral." alt="" coords="200,157,371,201"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="217,117,262,156,257,156,215,122"/>
+</map>

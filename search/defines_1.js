@@ -1,0 +1,10 @@
+var searchData=
+[
+  ['bpwm0_5fenable_0',['BPWM0_ENABLE',['../config__m251_8h.html#ab88cd4100797f000f86133ee715b9b15',1,'BPWM0_ENABLE:&#160;config_m251.h'],['../config__m433_8h.html#ab88cd4100797f000f86133ee715b9b15',1,'BPWM0_ENABLE:&#160;config_m433.h'],['../config__m483_8h.html#ab88cd4100797f000f86133ee715b9b15',1,'BPWM0_ENABLE:&#160;config_m483.h']]],
+  ['bpwm1_5fenable_1',['BPWM1_ENABLE',['../config__m251_8h.html#a9ad7c222c6c50ef01535f28ac0fc2db0',1,'BPWM1_ENABLE:&#160;config_m251.h'],['../config__m433_8h.html#a9ad7c222c6c50ef01535f28ac0fc2db0',1,'BPWM1_ENABLE:&#160;config_m433.h'],['../config__m483_8h.html#a9ad7c222c6c50ef01535f28ac0fc2db0',1,'BPWM1_ENABLE:&#160;config_m483.h']]],
+  ['buff_5flen_2',['BUFF_LEN',['../UsbClass__NuvotonAudio10_8cpp.html#a6ac7d11a56af31a55035980e2fed464a',1,'UsbClass_NuvotonAudio10.cpp']]],
+  ['bulk_5fin_5fep_5fnum_3',['BULK_IN_EP_NUM',['../UsbClass__NuvotonAudio10_8cpp.html#a795e2230d5b7ea2cf38de20518854ae4',1,'BULK_IN_EP_NUM:&#160;UsbClass_NuvotonAudio10.cpp'],['../UsbClass__NuvotonCdc_8cpp.html#a795e2230d5b7ea2cf38de20518854ae4',1,'BULK_IN_EP_NUM:&#160;UsbClass_NuvotonCdc.cpp'],['../UsbClass__NuvotonDualCdc_8cpp.html#a795e2230d5b7ea2cf38de20518854ae4',1,'BULK_IN_EP_NUM:&#160;UsbClass_NuvotonDualCdc.cpp']]],
+  ['bulk_5fin_5fep_5fnum_5f1_4',['BULK_IN_EP_NUM_1',['../UsbClass__NuvotonDualCdc_8cpp.html#a59e50dd1f2d34d919d676d74334195ef',1,'UsbClass_NuvotonDualCdc.cpp']]],
+  ['bulk_5fout_5fep_5fnum_5',['BULK_OUT_EP_NUM',['../UsbClass__NuvotonAudio10_8cpp.html#a45fe4bc02a97aa72d0fe7fa7cdd6669f',1,'BULK_OUT_EP_NUM:&#160;UsbClass_NuvotonAudio10.cpp'],['../UsbClass__NuvotonCdc_8cpp.html#a45fe4bc02a97aa72d0fe7fa7cdd6669f',1,'BULK_OUT_EP_NUM:&#160;UsbClass_NuvotonCdc.cpp'],['../UsbClass__NuvotonDualCdc_8cpp.html#a45fe4bc02a97aa72d0fe7fa7cdd6669f',1,'BULK_OUT_EP_NUM:&#160;UsbClass_NuvotonDualCdc.cpp']]],
+  ['bulk_5fout_5fep_5fnum_5f1_6',['BULK_OUT_EP_NUM_1',['../UsbClass__NuvotonDualCdc_8cpp.html#abec0ad27341d786dcb6286fee8e98c0e',1,'UsbClass_NuvotonDualCdc.cpp']]]
+];

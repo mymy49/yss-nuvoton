@@ -1,0 +1,12 @@
+<map id="NuvotonI2sInSpi" name="NuvotonI2sInSpi">
+<area shape="rect" id="Node000001" title="Driver class for running I2S protocols over SPI hardware blocks on Nuvoton MCUs." alt="" coords="5,337,133,365"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classI2s.html" title=" " alt="" coords="49,260,89,288"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="71,301,72,337,66,336,67,305"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="42,82,86,110"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="67,124,71,260,66,260,62,127"/>
+<area shape="rect" id="Node000005" href="$classDma.html" title="Base DMA class providing driver functions for DMA/PDMA channels on Nuvoton MCUs." alt="" coords="86,159,138,187"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="80,120,106,159,101,160,80,126"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="32,5,95,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="64,46,66,82,61,82,63,51"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="102,199,77,261,72,258,99,203"/>
+</map>

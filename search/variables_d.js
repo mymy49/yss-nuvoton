@@ -1,0 +1,24 @@
+var searchData=
+[
+  ['rcvbuf_0',['rcvBuf',['https://mymy49.github.io/yss/structUart_1_1config__t.html#ad0455f3fe7a1eb47cc293bab0b3f8b5d',1,'Uart::config_t']]],
+  ['rcvbufsize_1',['rcvBufSize',['https://mymy49.github.io/yss/structUart_1_1config__t.html#a16830a0a39863eb48b684f0f84961335',1,'Uart::config_t']]],
+  ['res_5fbit12_2',['RES_BIT12',['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4add96eb81325c7f8863447df3e1f3ad7e',1,'Adc']]],
+  ['res_5fbit13_3',['RES_BIT13',['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4a609c39ee08e18ef7523f38115712aa35',1,'Adc']]],
+  ['res_5fbit14_4',['RES_BIT14',['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4abdabeccfbc557c27e525e39b0c9dcbfe',1,'Adc']]],
+  ['res_5fbit15_5',['RES_BIT15',['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4a50831f2dd1744432be470da2d0bbf8a2',1,'Adc']]],
+  ['res_5fbit16_6',['RES_BIT16',['https://mymy49.github.io/yss/classAdc.html#a64f9266458a77e9baadcade50b5756e4a75891d063c5ced95e0219897a11698fc',1,'Adc']]],
+  ['reserved_7',['Reserved',['https://mymy49.github.io/yss/structUsbClass_1_1devQualifier__t.html#ae0a85ae3f0e29ae557b82b81a153eab6',1,'UsbClass::devQualifier_t']]],
+  ['resetfunc_8',['resetFunc',['https://mymy49.github.io/yss/structDrv_1_1setup__t.html#aedae2f4acead3f766dce5df2e84b8e57',1,'Drv::setup_t']]],
+  ['response_5fno_5fr_9',['RESPONSE_NO_R',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5af20f39e0c21a0192b7ad3fc960c6a4a6',1,'Sdmmc']]],
+  ['response_5fr1_10',['RESPONSE_R1',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5acb55d5aea0d0ba5e19a432144ede22f3',1,'Sdmmc']]],
+  ['response_5fr1b_11',['RESPONSE_R1b',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5a800e54e2781d36e3cdb410247031e992',1,'Sdmmc']]],
+  ['response_5fr2_12',['RESPONSE_R2',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5a8079ac567af3a7045d87e5f85af5a1a1',1,'Sdmmc']]],
+  ['response_5fr3_13',['RESPONSE_R3',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5a198cab62d1ea9bc7001a29c4af7f2eb6',1,'Sdmmc']]],
+  ['response_5fr6_14',['RESPONSE_R6',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5a4c54e77dc8f20b4c274446e73e1590a0',1,'Sdmmc']]],
+  ['response_5fr7_15',['RESPONSE_R7',['https://mymy49.github.io/yss/classSdmmc.html#a26d638103a01731198de535c7a257cd5afae52ba04245c4fb2d16e30106028517',1,'Sdmmc']]],
+  ['result_16',['result',['https://mymy49.github.io/yss/structAdc_1_1channel__t.html#afa3e56694bdc9d164d0704611c8c2301',1,'Adc::channel_t']]],
+  ['rising_17',['RISING',['https://mymy49.github.io/yss/classExti.html#af98c5abcf4e52a61a162734114bd873fade0d4f7a265220a832391c2a0b8a7f16',1,'Exti']]],
+  ['rxdescriptorcount_18',['rxDescriptorCount',['https://mymy49.github.io/yss/structEthernet_1_1config__t.html#abe1f711ea95bf11fd32151bbb6442be3',1,'Ethernet::config_t']]],
+  ['rxdma_19',['rxDma',['https://mymy49.github.io/yss/structSai_1_1Config.html#a0cf35a682e57e64adaacda8d7c69f802',1,'Sai::Config']]],
+  ['rxdmainfo_20',['rxDmaInfo',['https://mymy49.github.io/yss/structSai_1_1Config.html#a79b02ac561a178d949e6e84f63dd6cad',1,'Sai::Config::rxDmaInfo'],['../structNuvotonI2sInSpi_1_1setup__t.html#ac60019b4eb95cfcb764e789fcda7d837',1,'NuvotonI2sInSpi::setup_t::rxDmaInfo'],['../structNuvotonQuadspi_1_1setup__t.html#abad5e351fea96cf71b25eed129bf0912',1,'NuvotonQuadspi::setup_t::rxDmaInfo'],['../structNuvotonSpi_1_1setup__t.html#a2747e790ccd7b802add1de0e5ae173e5',1,'NuvotonSpi::setup_t::rxDmaInfo']]]
+];

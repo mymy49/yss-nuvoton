@@ -1,0 +1,9 @@
+<map id="NuvotonTmr" name="NuvotonTmr">
+<area shape="rect" id="Node000001" title="Driver class for the basic Timer (TMR) peripheral on Nuvoton MCUs." alt="" coords="5,232,108,260"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classTimer.html" title=" " alt="" coords="27,157,86,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,198,59,233,54,231,55,202"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="34,81,79,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="57,122,59,157,54,156,56,127"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="25,5,88,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="57,46,59,81,54,80,56,51"/>
+</map>

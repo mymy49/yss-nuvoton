@@ -1,0 +1,7 @@
+<map id="drv/NuvotonTmr.h" name="drv/NuvotonTmr.h">
+<area shape="rect" id="Node000001" title="TMR (Timer) driver class header file for Nuvoton MCUs." alt="" coords="41,5,180,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,101,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,32,74,71,70,67,98,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="124,81,214,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="122,31,152,69,146,69,120,36"/>
+</map>

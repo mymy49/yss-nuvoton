@@ -1,0 +1,5 @@
+<map id="NuvotonI2sInSpi::setup_t" name="NuvotonI2sInSpi::setup_t">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,128,189,156"/>
+<area shape="rect" id="Node000002" href="$structDma_1_1dmaInfo__t.html" title="Structure containing configuration settings for a DMA transfer." alt="" coords="34,5,160,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,47,100,128,94,127,95,50"/>
+</map>

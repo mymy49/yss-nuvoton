@@ -1,0 +1,9 @@
+<map id="drv/NuvotonI2sInSpi.h" name="drv/NuvotonI2sInSpi.h">
+<area shape="rect" id="Node000001" title="I2S (Inter&#45;IC Sound) driver class header file using SPI hardware on Nuvoton MCUs." alt="" coords="111,5,275,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,130,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="173,33,104,76,101,71,168,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="154,81,232,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="195,32,195,67,191,64,191,35"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="256,81,346,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="213,31,272,72,266,72,211,36"/>
+</map>

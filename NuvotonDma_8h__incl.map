@@ -1,0 +1,9 @@
+<map id="drv/NuvotonDma.h" name="drv/NuvotonDma.h">
+<area shape="rect" id="Node000001" title="DMA (Direct Memory Access) driver class header file for Nuvoton MCUs." alt="" coords="83,5,227,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,86,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,33,79,74,76,70,133,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="110,81,200,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="157,32,157,67,152,64,153,36"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="224,81,345,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="179,31,251,73,246,74,177,36"/>
+</map>

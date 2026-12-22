@@ -1,0 +1,87 @@
+<map id="Dma" name="Dma">
+<area shape="rect" id="Node000001" title="Base DMA class providing driver functions for DMA/PDMA channels on Nuvoton MCUs." alt="" coords="208,1020,260,1048"/>
+<area shape="rect" id="Node000004" href="$classDmaChannel1.html" title=" " alt="" coords="312,5,426,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,1004,238,801,249,497,259,344,271,208,287,103,296,67,306,44,323,31,320,36,310,47,301,69,292,104,276,208,264,344,255,498,243,801,239,1005"/>
+<area shape="rect" id="Node000005" href="$classDmaChannel10.html" title=" " alt="" coords="308,57,430,85"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="233,1004,238,810,251,523,260,378,272,250,287,152,296,118,306,96,323,83,320,88,310,99,301,120,293,153,278,251,265,379,256,523,244,810,239,1005"/>
+<area shape="rect" id="Node000006" href="$classDmaChannel11.html" title=" " alt="" coords="308,109,430,137"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="234,1004,239,819,252,549,262,413,274,293,288,200,297,169,306,148,323,135,320,140,310,151,302,170,294,202,279,293,267,413,257,549,245,819,239,1005"/>
+<area shape="rect" id="Node000007" href="$classDmaChannel12.html" title=" " alt="" coords="308,161,430,189"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="234,1004,240,829,253,575,275,335,289,249,297,219,306,200,323,187,320,192,310,203,302,221,294,250,280,336,259,576,245,829,239,1005"/>
+<area shape="rect" id="Node000008" href="$classDmaChannel13.html" title=" " alt="" coords="308,213,430,241"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="234,1004,241,839,255,602,276,378,290,298,298,270,306,252,323,239,321,244,310,255,303,272,295,299,282,379,260,602,246,839,239,1005"/>
+<area shape="rect" id="Node000009" href="$classDmaChannel14.html" title=" " alt="" coords="308,265,430,293"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="234,1004,242,849,256,628,278,421,291,346,306,304,323,291,321,296,311,307,296,348,283,421,262,628,247,849,239,1005"/>
+<area shape="rect" id="Node000010" href="$classDmaChannel15.html" title=" " alt="" coords="308,317,430,345"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="232,1004,232,869,240,677,248,578,262,486,281,410,292,380,306,356,323,343,321,348,310,360,297,382,286,412,267,487,254,578,245,677,238,869,238,1005"/>
+<area shape="rect" id="Node000011" href="$classDmaChannel16.html" title=" " alt="" coords="308,369,430,397"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="233,1004,234,878,242,701,251,611,264,527,282,458,293,430,306,408,323,395,321,400,310,412,298,432,287,459,270,528,257,611,248,702,239,878,238,1004"/>
+<area shape="rect" id="Node000012" href="$classDmaChannel17.html" title=" " alt="" coords="308,421,430,449"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="233,1004,235,888,245,727,254,644,267,568,284,505,306,460,323,447,321,452,310,463,289,507,272,569,260,645,251,727,241,888,238,1005"/>
+<area shape="rect" id="Node000013" href="$classDmaChannel18.html" title=" " alt="" coords="308,473,430,501"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="233,1004,237,897,248,751,258,677,270,609,286,552,306,512,323,499,321,504,310,515,291,554,275,610,263,678,254,752,243,897,239,1005"/>
+<area shape="rect" id="Node000014" href="$classDmaChannel19.html" title=" " alt="" coords="308,525,430,553"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="234,1004,239,907,251,776,273,650,288,600,306,564,324,551,321,556,310,567,293,602,278,651,257,777,244,907,239,1005"/>
+<area shape="rect" id="Node000015" href="$classDmaChannel2.html" title=" " alt="" coords="312,577,426,605"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="234,1004,241,917,254,802,275,691,289,647,306,616,324,603,321,608,310,620,294,649,281,693,260,803,246,917,240,1005"/>
+<area shape="rect" id="Node000016" href="$classDmaChannel20.html" title=" " alt="" coords="308,629,430,657"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="235,1004,243,927,258,827,278,733,291,695,306,668,324,655,321,660,310,672,296,697,283,734,263,828,249,927,241,1005"/>
+<area shape="rect" id="Node000017" href="$classDmaChannel21.html" title=" " alt="" coords="308,681,430,709"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="236,1004,261,853,281,774,293,742,306,720,324,707,322,712,310,724,298,745,286,775,266,854,242,1005"/>
+<area shape="rect" id="Node000018" href="$classDmaChannel22.html" title=" " alt="" coords="308,733,430,761"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="233,1004,237,955,249,894,270,830,286,800,306,772,325,759,322,764,310,776,291,802,275,832,254,895,243,956,239,1005"/>
+<area shape="rect" id="Node000019" href="$classDmaChannel23.html" title=" " alt="" coords="308,785,430,813"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="236,1005,243,965,255,917,276,868,306,824,326,811,323,816,310,828,281,871,260,919,248,966,241,1006"/>
+<area shape="rect" id="Node000020" href="$classDmaChannel24.html" title=" " alt="" coords="308,837,430,865"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="240,1004,263,941,282,906,307,876,327,863,324,868,310,880,286,909,268,943,245,1006"/>
+<area shape="rect" id="Node000021" href="$classDmaChannel25.html" title=" " alt="" coords="308,889,430,917"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="247,1005,272,966,307,928,329,915,326,920,310,932,276,969,252,1007"/>
+<area shape="rect" id="Node000022" href="$classDmaChannel26.html" title=" " alt="" coords="308,941,430,969"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="263,1009,307,980,334,967,331,972,310,984,267,1012"/>
+<area shape="rect" id="Node000023" href="$classDmaChannel27.html" title=" " alt="" coords="308,993,430,1021"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="274,1024,310,1017,306,1021,278,1028"/>
+<area shape="rect" id="Node000024" href="$classDmaChannel28.html" title=" " alt="" coords="308,1045,430,1073"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="275,1039,310,1046,306,1049,277,1044"/>
+<area shape="rect" id="Node000025" href="$classDmaChannel29.html" title=" " alt="" coords="308,1097,430,1125"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="265,1055,310,1082,335,1096,330,1098,307,1087,267,1060"/>
+<area shape="rect" id="Node000026" href="$classDmaChannel3.html" title=" " alt="" coords="312,1149,426,1177"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="249,1059,277,1098,310,1134,330,1148,325,1150,307,1139,272,1101,250,1064"/>
+<area shape="rect" id="Node000027" href="$classDmaChannel30.html" title=" " alt="" coords="308,1201,430,1229"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="243,1060,268,1124,286,1157,310,1187,328,1200,323,1202,307,1190,282,1160,263,1126,243,1066"/>
+<area shape="rect" id="Node000028" href="$classDmaChannel31.html" title=" " alt="" coords="308,1253,430,1281"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="239,1060,248,1101,261,1148,281,1196,310,1239,327,1252,322,1254,306,1242,276,1199,256,1150,243,1103,238,1066"/>
+<area shape="rect" id="Node000029" href="$classDmaChannel32.html" title=" " alt="" coords="308,1305,430,1333"/>
+<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="236,1061,243,1111,254,1172,275,1235,291,1264,310,1291,326,1304,321,1306,306,1294,286,1267,271,1237,249,1173,238,1112,236,1066"/>
+<area shape="rect" id="Node000030" href="$classDmaChannel33.html" title=" " alt="" coords="308,1357,430,1385"/>
+<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="239,1061,266,1213,286,1291,298,1322,310,1343,326,1356,320,1357,306,1346,293,1324,281,1293,261,1214,239,1066"/>
+<area shape="rect" id="Node000031" href="$classDmaChannel34.html" title=" " alt="" coords="308,1409,430,1437"/>
+<area shape="poly" id="edge30_Node000001_Node000031" title=" " alt="" coords="238,1060,249,1140,263,1239,283,1333,296,1369,310,1395,325,1408,320,1409,306,1398,291,1372,278,1334,258,1240,243,1141,238,1066"/>
+<area shape="rect" id="Node000032" href="$classDmaChannel35.html" title=" " alt="" coords="308,1461,430,1489"/>
+<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="237,1061,247,1150,260,1264,281,1374,294,1417,310,1447,325,1460,320,1461,306,1450,290,1419,275,1375,254,1265,241,1151,237,1066"/>
+<area shape="rect" id="Node000033" href="$classDmaChannel36.html" title=" " alt="" coords="308,1513,430,1541"/>
+<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="237,1061,244,1160,257,1290,278,1415,293,1465,310,1499,325,1512,320,1513,306,1502,288,1467,273,1416,251,1290,239,1161,236,1066"/>
+<area shape="rect" id="Node000034" href="$classDmaChannel37.html" title=" " alt="" coords="308,1565,430,1593"/>
+<area shape="poly" id="edge33_Node000001_Node000034" title=" " alt="" coords="236,1061,243,1170,254,1315,263,1389,275,1456,291,1512,310,1551,325,1564,319,1565,306,1554,286,1514,270,1457,258,1390,248,1316,237,1170,236,1066"/>
+<area shape="rect" id="Node000035" href="$classDmaChannel38.html" title=" " alt="" coords="308,1617,430,1645"/>
+<area shape="poly" id="edge34_Node000001_Node000035" title=" " alt="" coords="236,1060,241,1179,251,1340,260,1422,272,1497,289,1560,310,1603,325,1616,319,1617,306,1606,284,1561,267,1498,254,1423,245,1340,235,1179,235,1066"/>
+<area shape="rect" id="Node000036" href="$classDmaChannel39.html" title=" " alt="" coords="308,1669,430,1697"/>
+<area shape="poly" id="edge35_Node000001_Node000036" title=" " alt="" coords="236,1061,239,1189,248,1365,257,1455,270,1538,287,1607,298,1634,310,1655,325,1668,319,1669,306,1658,294,1636,282,1609,265,1539,251,1456,243,1366,234,1189,235,1066"/>
+<area shape="rect" id="Node000037" href="$classDmaChannel4.html" title=" " alt="" coords="312,1721,426,1749"/>
+<area shape="poly" id="edge36_Node000001_Node000037" title=" " alt="" coords="235,1061,238,1198,245,1390,254,1488,267,1579,286,1655,297,1684,310,1707,324,1721,319,1721,306,1710,293,1686,281,1656,262,1580,248,1489,240,1390,232,1198,235,1066"/>
+<area shape="rect" id="Node000038" href="$classDmaChannel40.html" title=" " alt="" coords="308,1773,430,1801"/>
+<area shape="poly" id="edge37_Node000001_Node000038" title=" " alt="" coords="237,1061,247,1218,262,1438,283,1645,296,1719,311,1759,324,1773,319,1773,306,1762,291,1720,278,1646,256,1439,242,1219,236,1066"/>
+<area shape="rect" id="Node000039" href="$classDmaChannel5.html" title=" " alt="" coords="312,1825,426,1853"/>
+<area shape="poly" id="edge38_Node000001_Node000039" title=" " alt="" coords="237,1061,246,1228,260,1465,282,1688,295,1767,311,1811,324,1825,319,1825,306,1814,290,1769,276,1689,255,1465,241,1228,236,1066"/>
+<area shape="rect" id="Node000040" href="$classDmaChannel6.html" title=" " alt="" coords="312,1877,426,1905"/>
+<area shape="poly" id="edge39_Node000001_Node000040" title=" " alt="" coords="237,1061,245,1238,259,1491,280,1731,294,1816,302,1845,310,1863,324,1877,319,1877,306,1866,297,1847,289,1817,275,1731,254,1492,240,1238,236,1066"/>
+<area shape="rect" id="Node000041" href="$classDmaChannel7.html" title=" " alt="" coords="312,1929,426,1957"/>
+<area shape="poly" id="edge40_Node000001_Node000041" title=" " alt="" coords="237,1061,245,1248,257,1518,267,1653,279,1773,294,1865,302,1896,310,1915,324,1929,319,1929,306,1918,297,1898,288,1866,274,1774,262,1654,252,1518,239,1248,236,1066"/>
+<area shape="rect" id="Node000042" href="$classDmaChannel8.html" title=" " alt="" coords="312,1981,426,2009"/>
+<area shape="poly" id="edge41_Node000001_Node000042" title=" " alt="" coords="236,1061,244,1257,256,1544,265,1688,278,1816,293,1913,301,1947,310,1967,324,1981,319,1980,306,1970,296,1948,287,1915,272,1817,260,1689,251,1544,238,1258,236,1066"/>
+<area shape="rect" id="Node000043" href="$classDmaChannel9.html" title=" " alt="" coords="312,2033,426,2061"/>
+<area shape="poly" id="edge42_Node000001_Node000043" title=" " alt="" coords="236,1061,243,1267,255,1570,264,1723,276,1859,292,1962,301,1997,310,2019,324,2034,319,2032,306,2022,296,1999,287,1963,271,1859,259,1724,249,1570,238,1267,235,1066"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="116,1020,160,1048"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,1032,210,1032,206,1036,177,1036"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="5,1020,68,1048"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,1032,118,1032,114,1036,85,1036"/>
+</map>

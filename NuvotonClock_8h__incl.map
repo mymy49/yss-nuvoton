@@ -1,0 +1,7 @@
+<map id="drv/NuvotonClock.h" name="drv/NuvotonClock.h">
+<area shape="rect" id="Node000001" title="Clock controller driver class header file for Nuvoton MCUs." alt="" coords="30,5,179,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,95,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,32,71,70,67,67,93,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="119,81,200,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,31,143,68,138,68,113,36"/>
+</map>

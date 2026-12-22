@@ -1,0 +1,7 @@
+<map id="drv/NuvotonCanFd.h" name="drv/NuvotonCanFd.h">
+<area shape="rect" id="Node000001" title="CAN FD (Controller Area Network Flexible Data&#45;Rate) driver class header file for Nuvoton MCUs." alt="" coords="36,5,191,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,105,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,32,77,71,73,67,101,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="129,81,218,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,31,156,69,151,69,123,36"/>
+</map>

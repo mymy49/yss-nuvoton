@@ -1,0 +1,7 @@
+<map id="drv/NuvotonI2c.h" name="drv/NuvotonI2c.h">
+<area shape="rect" id="Node000001" title="I2C (Inter&#45;Integrated Circuit) driver class header file for Nuvoton MCUs." alt="" coords="31,5,164,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,83,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,32,64,70,60,67,86,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="107,81,197,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="108,31,136,68,131,68,106,36"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classUsbClass.html" title=" " alt="" coords="5,57,87,85"/>
+<area shape="rect" id="Node000001" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classAudio10.html" title=" " alt="" coords="135,5,210,33"/>
+<area shape="poly" id="edge73_Node000000_Node000001" title=" " alt="" coords="94,49,139,32,135,35,97,53"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCdc.html" title=" " alt="" coords="150,57,195,85"/>
+<area shape="poly" id="edge75_Node000000_Node000003" title=" " alt="" coords="102,69,152,70,147,72,103,74"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDualCdc.html" title=" " alt="" coords="135,109,210,137"/>
+<area shape="poly" id="edge77_Node000000_Node000005" title=" " alt="" coords="96,89,139,108,134,109,95,94"/>
+<area shape="rect" id="Node000002" href="$classNuvotonAudio10.html" title="Driver class for USB Audio Class 1.0 devices on Nuvoton MCUs." alt="" coords="258,5,388,33"/>
+<area shape="poly" id="edge74_Node000001_Node000002" title=" " alt="" coords="224,17,261,18,256,20,226,22"/>
+<area shape="rect" id="Node000004" href="$classNuvotonCdc.html" title="Driver class for USB CDC (Communications Device Class) virtual COM ports on Nuvoton MCUs." alt="" coords="273,57,373,85"/>
+<area shape="poly" id="edge76_Node000003_Node000004" title=" " alt="" coords="211,69,275,71,270,72,211,74"/>
+<area shape="rect" id="Node000006" href="$classNuvotonDualCdc.html" title="Driver class for USB Dual CDC (two virtual COM ports) on Nuvoton MCUs." alt="" coords="258,109,388,137"/>
+<area shape="poly" id="edge78_Node000005_Node000006" title=" " alt="" coords="225,121,260,123,255,123,225,126"/>
+</map>

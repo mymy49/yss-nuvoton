@@ -1,0 +1,9 @@
+<map id="DmaChannel17" name="DmaChannel17">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,232,127,260"/>
+<area shape="rect" id="Node000002" href="$classDma.html" title="Base DMA class providing driver functions for DMA/PDMA channels on Nuvoton MCUs." alt="" coords="40,157,92,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,198,69,233,63,231,64,202"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="44,81,88,109"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="67,122,69,157,63,156,65,127"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="35,5,97,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="67,46,69,81,63,80,65,51"/>
+</map>

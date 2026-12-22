@@ -1,0 +1,9 @@
+<map id="drv/NuvotonBpwm.h" name="drv/NuvotonBpwm.h">
+<area shape="rect" id="Node000001" title="BPWM (Basic Pulse Width Modulation) driver class header file for Nuvoton MCUs." alt="" coords="117,5,271,33"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,81,130,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="174,33,104,76,102,71,169,34"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="154,81,234,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="196,32,196,67,192,64,192,35"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="259,81,348,109"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="214,31,274,72,269,72,213,36"/>
+</map>

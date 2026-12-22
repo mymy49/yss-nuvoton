@@ -1,0 +1,17 @@
+<map id="NuvotonCdc" name="NuvotonCdc">
+<area shape="rect" id="Node000001" title="Driver class for USB CDC (Communications Device Class) virtual COM ports on Nuvoton MCUs." alt="" coords="113,438,214,465"/>
+<area shape="rect" id="Node000002" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCdc.html" title=" " alt="" coords="141,361,186,388"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,402,166,439,161,436,161,406"/>
+<area shape="rect" id="Node000003" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classUsbClass.html" title=" " alt="" coords="5,260,87,288"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="74,295,150,359,145,361,72,300"/>
+<area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classUsbd.html" title=" " alt="" coords="19,159,73,187"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="46,200,49,260,43,259,46,205"/>
+<area shape="rect" id="Node000005" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classDrv.html" title=" " alt="" coords="24,82,68,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="46,123,49,159,43,159,46,128"/>
+<area shape="rect" id="Node000006" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classMutex.html" title=" " alt="" coords="15,5,77,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="46,46,49,82,43,82,46,51"/>
+<area shape="rect" id="Node000007" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$structCdc_1_1config__t.html" title=" " alt="" coords="111,260,216,288"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="165,301,166,361,161,359,162,305"/>
+<area shape="rect" id="Node000008" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$structCdc_1_1lineCoding__t.html" title=" " alt="" coords="240,260,374,288"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="284,297,233,339,188,364,185,360,230,334,279,300"/>
+</map>
