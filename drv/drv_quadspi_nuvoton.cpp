@@ -311,31 +311,39 @@ error_t NuvotonQuadspi::transmit(const dataform_t &dataform, uint32_t data)
 
 /**
  * @details Executes a PDMA-driven block transfer for `size` elements in `data`:
- *          1. On Cortex-A35 (`YSS__CORE_CA35_H_GENERIC`), cleans and invalidates the D-Cache for
- *             `[data, data + size)` prior to DMA.
+ *          1. On Cortex-A35 (`YSS__CORE_CA35_H_GENERIC`), computes `byteSize` from `size` and
+ *             `dataform.dataWidth` (1, 2, or 4 bytes per element) and cleans/invalidates D-Cache
+ *             over `[data, data + byteSize)` prior to DMA.
  *          2. Updates the QSPI format via `updateForm()` if `mLastForm != &dataform`.
  *          3. Dispatches one of three PDMA paths based on `mTxFlag` and `mRxFlag`:
  *             - TX-only: prepares `mTxDma`, enables `TXPDMAEN`, and waits for `mTxDma->isComplete()`.
  *             - RX-only: prepares `mRxDma`, enables `RXPDMAEN`, sets `QSPI_CTL_RXONLY_Msk` to clock
  *               in data without TX writes, waits for `mRxDma->isComplete()`, and clears `RXONLY`.
- *             - Full-duplex (TX+RX): prepares both `mTxDma` and `mRxDma`, enables both `TXPDMAEN`
- *               and `RXPDMAEN`, and waits until both channels complete.
+ *             - Full-duplex (TX+RX): prepares `mRxDma` and `mTxDma`, enables both `TXPDMAEN`
+ *               and `RXPDMAEN`, and waits until both channels complete (clock driven by TX PDMA).
  *          4. Waits for `QSPI_STATUS_BUSY_Msk` to clear, flushes the RX FIFO, disables `PDMACTL`,
- *             and invalidates the D-Cache on Cortex-A35 so CPU reads see received DMA data.
+ *             and on Cortex-A35 invalidates `[data, data + byteSize)` when `mRxFlag` is set so
+ *             subsequent CPU reads fetch the received DMA data.
  * @see NuvotonQuadspi::updateForm()
  * @see Drv::cleanInvalidateDCache()
  * @see Drv::invalidateDCache()
  * @todo None.
- * @bug In the full-duplex (`else`) branch, `QSPI_CTL_RXONLY_Msk` is set and never cleared, which
- *      may interfere with TX-driven full-duplex transfers or subsequent operations. Also, `size`
- *      passed to `cleanInvalidateDCache()`/`invalidateDCache()` assumes 8-bit elements; for 16-bit
- *      or 32-bit `dataWidth`, byte length is `size * 2` or `size * 4`.
+ * @bug None.
  */
 error_t NuvotonQuadspi::transfer(const dataform_t &dataform, void *data, uint32_t size)
 {
 #if defined(YSS__CORE_CA35_H_GENERIC)
+	// Convert element count to byte length matching PDMA transfer width for D-Cache maintenance
+	uint32_t byteSize;
+	if (dataform.dataWidth == Quadspi::DATA_WIDTH_8BIT)
+		byteSize = size;
+	else if (dataform.dataWidth <= Quadspi::DATA_WIDTH_16BIT)
+		byteSize = size * 2;
+	else
+		byteSize = size * 4;
+
 	// Clean and invalidate D-Cache before DMA so dirty lines are flushed and stale lines are evicted
-	cleanInvalidateDCache(data, size);
+	cleanInvalidateDCache(data, byteSize);
 #endif
 
 	// Reconfigure QSPI hardware format if a different dataform is requested
@@ -374,15 +382,13 @@ error_t NuvotonQuadspi::transfer(const dataform_t &dataform, void *data, uint32_
 	}
 	else
 	{
-		// Full-duplex (simultaneous TX and RX) PDMA transfer path
-		mTxDma->ready(mTxDmaInfo, data, size);
+		// Full-duplex: TX PDMA drives the clock; do NOT set QSPI_CTL_RXONLY_Msk
 		mRxDma->ready(mRxDmaInfo, data, size);
+		mTxDma->ready(mTxDmaInfo, data, size);
 
 		mDev->PDMACTL = QSPI_PDMACTL_TXPDMAEN_Msk | QSPI_PDMACTL_RXPDMAEN_Msk;
 		__DSB();
 		__ISB();
-
-		mDev->CTL |= QSPI_CTL_RXONLY_Msk;
 
 		while(!mTxDma->isComplete() || !mRxDma->isComplete())
 			thread::yield();
@@ -391,15 +397,15 @@ error_t NuvotonQuadspi::transfer(const dataform_t &dataform, void *data, uint32_
 	// Wait until the QSPI shift register finishes the final clock cycles
 	while(mDev->STATUS & QSPI_STATUS_BUSY_Msk)
 		thread::yield();
-	
-	// Flush any residual RX FIFO data and disable PDMA triggers
+
 	setFieldData(mDev->FIFOCTL, QSPI_FIFOCTL_RXFBCLR_Msk, 1, QSPI_FIFOCTL_RXFBCLR_Pos);
 
 	mDev->PDMACTL = 0;
 
 #if defined(YSS__CORE_CA35_H_GENERIC)
-	// Invalidate D-Cache after DMA so subsequent CPU reads fetch freshly received memory contents
-	invalidateDCache(data, size);
+	// Invalidate D-Cache after RX DMA so subsequent CPU reads fetch freshly received contents
+	if (mRxFlag)
+		invalidateDCache(data, byteSize);
 #endif
 
 	return error_t::ERROR_NONE;
