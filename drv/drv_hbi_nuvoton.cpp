@@ -10,7 +10,7 @@
 #include <yss.h>
 #include <stdint.h>
 #include <drv/peripheral.h>
-#include <targets/nuvoton/NuvotonHbi.h>
+#include <drv/NuvotonHbi.h>
 #include <yss/scheduler.h>
 #include <yss/reg.h>
 #include <yss/debug.h>

@@ -13,7 +13,7 @@
 
 #if defined(__M46x_SUBFAMILY)
 
-#include <targets/nuvoton/NuvotonHbi.h>
+#include <drv/NuvotonHbi.h>
 #include <config.h>
 #include <yss.h>
 

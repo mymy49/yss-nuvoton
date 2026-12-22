@@ -11,7 +11,7 @@
 
 #include <yss.h>
 #include <stdint.h>
-#include <targets/nuvoton/NuvotonI2sInSpi.h>
+#include <drv/NuvotonI2sInSpi.h>
 #include <yss/scheduler.h>
 #include <yss/reg.h>
 

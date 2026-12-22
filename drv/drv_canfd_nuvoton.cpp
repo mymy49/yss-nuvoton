@@ -11,7 +11,7 @@
 
 #include <yss.h>
 #include <drv/peripheral.h>
-#include <targets/nuvoton/NuvotonCanFd.h>
+#include <drv/NuvotonCanFd.h>
 #include <yss/scheduler.h>
 #include <yss/reg.h>
 #include <yss/debug.h>

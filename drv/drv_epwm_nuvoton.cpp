@@ -9,7 +9,7 @@
 
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY)
 
-#include <targets/nuvoton/NuvotonEpwm.h>
+#include <drv/NuvotonEpwm.h>
 #include <yss/reg.h>
 
 #pragma GCC optimize("O1")

@@ -7,7 +7,7 @@
 
 #if defined(__MA35H0_FAMILY)
 
-#include <targets/nuvoton/NuvotonClock.h>
+#include <drv/NuvotonClock.h>
 #include <yss/reg.h>
 #include <drv/peripheral.h>
 
