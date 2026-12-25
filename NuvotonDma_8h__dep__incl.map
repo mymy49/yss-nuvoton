@@ -1,15 +1,17 @@
 <map id="drv/NuvotonDma.h" name="drv/NuvotonDma.h">
-<area shape="rect" id="Node000001" title="DMA (Direct Memory Access) driver class header file for Nuvoton MCUs." alt="" coords="451,5,595,33"/>
+<area shape="rect" id="Node000001" title="DMA (Direct Memory Access) driver class header file for Nuvoton MCUs." alt="" coords="532,5,676,33"/>
 <area shape="rect" id="Node000002" href="$NuvotonQuadspi_8h.html" title="Quad SPI (QSPI) driver class header file for Nuvoton MCUs." alt="" coords="105,81,272,109"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="446,39,249,83,248,78,450,35"/>
-<area shape="rect" id="Node000006" href="$NuvotonSpi_8h.html" title="SPI (Serial Peripheral Interface) driver class header file for Nuvoton MCUs." alt="" coords="295,81,428,109"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="478,41,391,83,389,78,483,39"/>
-<area shape="rect" id="Node000007" href="$NuvotonUart_8h.html" title="UART (Universal Asynchronous Receiver&#45;Transmitter) driver class header file for Nuvoton MCUs." alt="" coords="452,81,594,109"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="525,47,525,82,521,79,521,51"/>
-<area shape="rect" id="Node000008" href="$NuvotonUspi_8h.html" title=" " alt="" coords="617,81,760,109"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="567,37,662,80,656,81,566,42"/>
-<area shape="rect" id="Node000009" href="$NuvotonUuart_8h.html" title=" " alt="" coords="783,81,932,109"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="598,34,800,80,795,81,598,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="515,38,264,83,262,78,519,34"/>
+<area shape="rect" id="Node000006" href="$NuvotonSdh_8h.html" title="SDH (Secure Digital Host) driver class header file for Nuvoton MCUs." alt="" coords="296,81,433,109"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="544,39,408,83,406,78,549,37"/>
+<area shape="rect" id="Node000007" href="$NuvotonSpi_8h.html" title="SPI (Serial Peripheral Interface) driver class header file for Nuvoton MCUs." alt="" coords="458,81,591,109"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="581,43,540,83,537,78,576,45"/>
+<area shape="rect" id="Node000008" href="$NuvotonUart_8h.html" title="UART (Universal Asynchronous Receiver&#45;Transmitter) driver class header file for Nuvoton MCUs." alt="" coords="615,81,756,109"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="631,41,674,81,669,80,629,46"/>
+<area shape="rect" id="Node000009" href="$NuvotonUspi_8h.html" title=" " alt="" coords="780,81,922,109"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="663,35,810,80,804,81,663,40"/>
+<area shape="rect" id="Node000010" href="$NuvotonUuart_8h.html" title=" " alt="" coords="946,81,1095,109"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="692,33,948,80,943,81,692,39"/>
 <area shape="rect" id="Node000003" href="$instance_8h.html" title=" " alt="" coords="144,157,232,184"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="190,122,191,157,186,155,187,127"/>
 <area shape="rect" id="Node000004" href="$instance__dma__nuvoton_8cpp.html" title="Global driver instances initialization for Nuvoton DMA peripheral." alt="" coords="5,232,177,277"/>

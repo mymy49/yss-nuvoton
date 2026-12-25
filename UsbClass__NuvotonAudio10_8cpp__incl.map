@@ -1,13 +1,17 @@
 <map id="usb_class/UsbClass_NuvotonAudio10.cpp" name="usb_class/UsbClass_NuvotonAudio10.cpp">
-<area shape="rect" id="Node000001" title="USB Audio Class 1.0 driver implementation for Nuvoton target." alt="" coords="244,5,407,50"/>
+<area shape="rect" id="Node000001" title="USB Audio Class 1.0 driver implementation for Nuvoton target." alt="" coords="297,5,460,50"/>
 <area shape="rect" id="Node000002" href="$NuvotonAudio10_8h.html" title="USB Audio Class 1.0 driver class header file for Nuvoton MCUs." alt="" coords="5,98,214,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,52,159,95,157,90,270,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,52,168,96,166,91,309,49"/>
 <area shape="rect" id="Node000004" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$string_8h.html" title=" " alt="" coords="238,98,309,126"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="314,49,292,87,288,83,310,52"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="354,49,304,90,301,86,349,52"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="333,98,424,126"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="341,48,364,85,359,84,339,53"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="380,48,381,84,377,81,377,53"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="449,98,548,126"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="372,48,460,91,455,91,371,53"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="411,48,470,89,464,89,410,53"/>
+<area shape="rect" id="Node000007" href="$peripherals_8h.html" title="Nuvoton target hardware register and peripheral definition wrapper header." alt="" coords="573,98,704,126"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="448,48,585,93,580,93,448,53"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="33,174,186,201"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="111,124,112,159,107,157,108,128"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="595,174,682,201"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="641,124,641,160,637,156,637,128"/>
 </map>
