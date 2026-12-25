@@ -20,7 +20,6 @@
  * - `__MA35H0_FAMILY`:
  *   Dual-core Cortex-A35 (`YSS__CORE_CA35_H_GENERIC`), 2 cores, 40 DMA channels,
  *   dynamic DMA allocation, and GIC/DAIF interrupt macros.
- * - Unrecognized target: defines `ERROR_MCU_NOT_ABLE`.
  *
  * @note Included by `<drv/Drv.h>` and yss OS core headers via `<drv/mcu.h>`.
  *       Specify the target MCU family/part macro in compiler flags (e.g., `-D__M25x_FAMILY`).
@@ -62,10 +61,6 @@
 #define YSS__CORE_COUNT			2       ///< Dual-core MPU
 #define YSS__NUM_OF_DMA_CH		40      ///< 40 PDMA channels across PDMA controllers
 #define YSS__DMA_ALLOCATION             ///< Enable dynamic PDMA channel allocation
-
-#else
-
-#define ERROR_MCU_NOT_ABLE              ///< Defined when no supported target MCU macro is set
 
 #endif
 

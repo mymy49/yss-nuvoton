@@ -299,9 +299,9 @@ current_el_sp0_irq:
 	stp x0, x1, [sp, #-16]!
 	movz x1, #0x2000
 	movk x1, #0x5080, lsl #16
-	ldr w0, [x1, #0xc]
-	and w0, w0, #0x3FF
-	str w0, [x1, #0x10]
+	ldr w0, [x1, #0xc]      // Read raw GICC_IAR (CPUID[12:10] | INTID[9:0])
+	str w0, [x1, #0x10]     // Write raw GICC_IAR value to GICC_EOIR (required by GICv2 for SGI)
+	and w0, w0, #0x3FF      // Extract INTID[9:0] for interrupt dispatch
 	cbz w0, pendsv
 
 	stp x2, x3, [sp, #-16]!
