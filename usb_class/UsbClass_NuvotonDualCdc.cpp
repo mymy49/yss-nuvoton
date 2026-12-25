@@ -216,14 +216,6 @@ void NuvotonDualCdc::handleGetDeviceQualifierDescriptor(void)
 #define DESC_BOS            0x0Ful
 #define DESC_CAPABILITY     0x10ul
 
-/* USB Endpoint Type */
-#define EP_ISO              0x01
-#define EP_BULK             0x02
-#define EP_INT              0x03
-
-#define EP_INPUT            0x80
-#define EP_OUTPUT           0x00
-
 /* Define the interrupt In EP number */
 #define BULK_IN_EP_NUM      0x01
 #define BULK_OUT_EP_NUM     0x02
