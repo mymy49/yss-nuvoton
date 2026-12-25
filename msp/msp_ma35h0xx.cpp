@@ -17,6 +17,7 @@
 #include <config.h>
 #include <instance.h>
 #include <string.h>
+#include <yss/reg.h>
 
 extern "C" void reset_handler();
 

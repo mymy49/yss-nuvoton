@@ -1,6 +1,7 @@
 #include <drv/NuvotonEmac.h>
 #include <drv/peripherals.h>
 #include <util/Timeout.h>
+#include <yss/reg.h>
 
 #if defined(__MA35H0_FAMILY)
 

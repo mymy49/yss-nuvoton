@@ -32,7 +32,7 @@ extern NuvotonBpwm bpwm1;
 #endif
 
 #if defined(CANFD0)
-#include "NuvotonCanFd.h"
+#include "drv/NuvotonCanFd.h"
 extern NuvotonCanFd canfd0;
 #endif
 
@@ -53,12 +53,12 @@ extern NuvotonEadc eadc;
 #endif
 
 #if defined(EMAC0)
-#include "NuvotonEmac.h"
+#include "drv/NuvotonEmac.h"
 extern NuvotonEmac emac0;
 #endif
 
 #if defined(EMAC1)
-#include "NuvotonEmac.h"
+#include "drv/NuvotonEmac.h"
 extern NuvotonEmac emac1;
 #endif
 
@@ -256,7 +256,7 @@ extern NuvotonQuadspi qspi0;
 #endif
 
 #if defined(SDH0)
-#include "NuvotonSdh.h"
+#include "drv/NuvotonSdh.h"
 extern NuvotonSdh sdh0;
 #endif
 

@@ -9,7 +9,7 @@
 #define YSS_NUVOTON_DRV_SDH__H_
 
 #include <drv/Sdmmc.h>
-#include <drv/Dma.h>
+#include "NuvotonDma.h"
 #include <yss/error.h>
 
 /**

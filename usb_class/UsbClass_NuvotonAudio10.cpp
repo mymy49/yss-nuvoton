@@ -14,6 +14,7 @@
 #include <string.h>
 #include <drv/Usbd.h>
 #include <yss/debug.h>
+#include <drv/peripherals.h>
 
 #pragma GCC optimize("O1")
 
