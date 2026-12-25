@@ -393,9 +393,9 @@ $(function(){initNavTree('ARM64__Startup_8s_source.html','',''); });
 <div class="line"><a id="l00299" name="l00299"></a><span class="lineno">  299</span>    stp x0, x1, [sp, #-16]!</div>
 <div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    movz x1, #0x2000</div>
 <div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>    movk x1, #0x5080, lsl #16</div>
-<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    ldr w0, [x1, #0xc]</div>
-<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    and w0, w0, #0x3FF</div>
-<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    str w0, [x1, #0x10]</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    ldr w0, [x1, #0xc]      // Read raw GICC_IAR (CPUID[12:10] | INTID[9:0])</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>    str w0, [x1, #0x10]     // Write raw GICC_IAR value to GICC_EOIR (required by GICv2 for SGI)</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>    and w0, w0, #0x3FF      // Extract INTID[9:0] for interrupt dispatch</div>
 <div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>    cbz w0, pendsv</div>
 <div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span> </div>
 <div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    stp x2, x3, [sp, #-16]!</div>

@@ -89,7 +89,6 @@ var NAVTREEINDEX24 =
 "ma35h__pdma_8h.html":[10,0,2,28],
 "ma35h__pdma_8h_source.html":[10,0,2,28],
 "mcu_8h.html":[10,0,2,29],
-"mcu_8h.html#a5c648022b52b90f3373591bfcf039690":[10,0,2,29,0],
 "mcu_8h_source.html":[10,0,2,29],
 "memdma__nuvoton_8cpp.html":[10,0,3,25],
 "memdma__nuvoton_8cpp_source.html":[10,0,3,25],

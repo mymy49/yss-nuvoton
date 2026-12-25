@@ -29,7 +29,7 @@ var dir_587c94d866dbb2f408f78cf41f9b2f8d =
     [ "drv_uuart_nuvoton.cpp", "drv__uuart__nuvoton_8cpp.html", null ],
     [ "drv_wdt_nuvoton.cpp", "drv__wdt__nuvoton_8cpp.html", null ],
     [ "ma35h_pdma.h", "ma35h__pdma_8h.html", "ma35h__pdma_8h" ],
-    [ "mcu.h", "mcu_8h.html", "mcu_8h" ],
+    [ "mcu.h", "mcu_8h.html", null ],
     [ "NuvotonBpwm.h", "NuvotonBpwm_8h.html", "NuvotonBpwm_8h" ],
     [ "NuvotonCanFd.h", "NuvotonCanFd_8h.html", "NuvotonCanFd_8h" ],
     [ "NuvotonClock.h", "NuvotonClock_8h.html", "NuvotonClock_8h" ],

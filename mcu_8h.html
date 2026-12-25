@@ -110,44 +110,18 @@ $(function(){initNavTree('mcu_8h.html','',''); });
 </div>
 </div>
 <p><a href="mcu_8h_source.html">Go to the source code of this file.</a></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-define-members" class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:a5c648022b52b90f3373591bfcf039690" id="r_a5c648022b52b90f3373591bfcf039690"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c648022b52b90f3373591bfcf039690">ERROR_MCU_NOT_ABLE</a></td></tr>
-<tr class="memdesc:a5c648022b52b90f3373591bfcf039690"><td class="mdescLeft">&#160;</td><td class="mdescRight">Defined when no supported target MCU macro is set.  <br /></td></tr>
-</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Target MCU architecture selection, capability macros, and core interrupt abstractions. </p>
 <p>Defines yss OS architecture, DMA channel count, core count, and low-level interrupt controller macros based on the active Nuvoton MCU family macro defined in the project build configuration:</p><ul>
 <li><span class="tt">__M480_FAMILY</span> / <span class="tt">__M4xx_FAMILY</span> (<span class="tt">__M43x_SUBFAMILY</span>, <span class="tt">__M46x_SUBFAMILY</span>): Cortex-M4 (<span class="tt">YSS__CORE_CM3_CM4_CM7_H_GENERIC</span>), runtime timer &amp; dynamic DMA allocation (9 or 16 DMA channels, NVIC interrupt macros).</li>
 <li><span class="tt">__M25x_FAMILY</span> (<span class="tt">__M251KG6AE__</span>, <span class="tt">__M251LG6AE__</span>, <span class="tt">__M251FC2AE__</span>, <span class="tt">__M251ZD2AE__</span>): Cortex-M23 (<span class="tt">YSS__CORE_CM23_H_GENERIC</span>), runtime timer &amp; dynamic DMA allocation (5 or 8 DMA channels, NVIC interrupt macros).</li>
 <li><span class="tt">__MA35H0_FAMILY</span>: Dual-core Cortex-A35 (<span class="tt">YSS__CORE_CA35_H_GENERIC</span>), 2 cores, 40 DMA channels, dynamic DMA allocation, and GIC/DAIF interrupt macros.</li>
-<li>Unrecognized target: defines <span class="tt"><a class="el" href="#a5c648022b52b90f3373591bfcf039690" title="Defined when no supported target MCU macro is set.">ERROR_MCU_NOT_ABLE</a></span>.</li>
 </ul>
 <dl class="section note"><dt>Note</dt><dd>Included by <span class="tt">&lt;<a class="elRef" href="https://mymy49.github.io/yss/Drv_8h.html">drv/Drv.h</a>&gt;</span> and yss OS core headers via <span class="tt">&lt;<a class="el" href="mcu_8h.html" title="Target MCU architecture selection, capability macros, and core interrupt abstractions.">drv/mcu.h</a>&gt;</span>. Specify the target MCU family/part macro in compiler flags (e.g., <span class="tt">-D__M25x_FAMILY</span>). </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 
 <p class="definition">Definition in file <a class="el" href="mcu_8h_source.html">mcu.h</a>.</p>
-</div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
-<a id="a5c648022b52b90f3373591bfcf039690" name="a5c648022b52b90f3373591bfcf039690"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c648022b52b90f3373591bfcf039690">&#9670;&#160;</a></span>ERROR_MCU_NOT_ABLE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define ERROR_MCU_NOT_ABLE</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Defined when no supported target MCU macro is set. </p>
-
-<p class="definition">Definition at line <a class="el" href="mcu_8h_source.html#l00068">68</a> of file <a class="el" href="mcu_8h_source.html">mcu.h</a>.</p>
-
-</div>
-</div>
-</div><!-- contents -->
+</div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
 <div id="page-nav-resize-handle"></div>
