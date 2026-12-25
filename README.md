@@ -1,11 +1,11 @@
 # yss-nuvoton
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/mymy49/yss-nuvoton/blob/main/LICENSE)
 [![API Docs](https://img.shields.io/badge/Docs-Doxygen-blue.svg)](https://mymy49.github.io/yss-nuvoton/)
 [![Core RTOS](https://img.shields.io/badge/Core-yss%20OS-informational.svg)](https://mymy49.github.io/yss/)
-[![Platform](https://img.shields.io/badge/MCU-Nuvoton%20M25x%20%7C%20M4xx%20%7C%20MA35H0-orange.svg)]()
+![Platform](https://img.shields.io/badge/MCU-Nuvoton%20M25x%20%7C%20M4xx%20%7C%20MA35H0-orange.svg)
 
-**yss-nuvoton** is the official Nuvoton NuMicro MCU/MPU target port package for **yss OS**, providing concrete C++ peripheral drivers, MCU Support Packages (MSP), pre-configured global peripheral instances, USB device classes, and AArch64 startup/linker support across Nuvoton Cortex-M23, Cortex-M4, and Cortex-A35 families.
+**yss-nuvoton** is a companion Nuvoton NuMicro MCU/MPU target port package developed as part of the **yss OS** personal hobby project, providing concrete C++ peripheral drivers, MCU Support Packages (MSP), pre-configured global peripheral instances, USB device classes, and AArch64 startup/linker support across Nuvoton Cortex-M23, Cortex-M4, and Cortex-A35 families.
 
 ---
 
@@ -166,5 +166,6 @@ int main(void)
 
 ## License & Author
 
-- **License**: Released under the [MIT License](LICENSE).
+- **Note**: yss-nuvoton is maintained as part of the yss OS personal hobby project and is provided "as is" under the terms of the MIT License.
+- **License**: Released under the [MIT License](https://github.com/mymy49/yss-nuvoton/blob/main/LICENSE).
 - **Author**: Yoon-Ki Hong (`@author Yoon-Ki Hong`)
