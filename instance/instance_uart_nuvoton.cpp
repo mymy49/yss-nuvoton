@@ -16,6 +16,7 @@
 #include <instance.h>
 #include <config.h>
 #include <yss.h>
+#include <yss/reg.h>
 
 #pragma GCC optimize("O1")
 
