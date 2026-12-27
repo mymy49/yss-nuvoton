@@ -28,7 +28,7 @@
  *          and `mRxDma` to zero/`nullptr`.
  * @see NuvotonQuadspi::initialize()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 NuvotonQuadspi::NuvotonQuadspi(const Drv::setup_t drvSetup, const setup_t setup) : Quadspi(drvSetup)
 {
@@ -51,7 +51,7 @@ NuvotonQuadspi::NuvotonQuadspi(const Drv::setup_t drvSetup, const setup_t setup)
  * @see NuvotonQuadspi::setSpecification()
  * @see yss::allocateDma()
  * @todo Add support for QSPI slave mode (`MODE_SUB`).
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonQuadspi::initialize(config_t config)
 {
@@ -86,7 +86,7 @@ error_t NuvotonQuadspi::initialize(config_t config)
  *          `mClockMode`, re-enables `QSPI_CTL_SPIEN_Msk`, and caches `&spec` in `mLastSpec`.
  * @see NuvotonQuadspi::updateForm()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonQuadspi::setSpecification(const specification_t &spec)
 {
@@ -159,7 +159,7 @@ error_t NuvotonQuadspi::setSpecification(const specification_t &spec)
  * @see NuvotonQuadspi::transmit()
  * @see NuvotonQuadspi::transfer()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 void NuvotonQuadspi::updateForm(const dataform_t &dataform)
 {
@@ -283,7 +283,7 @@ void NuvotonQuadspi::updateForm(const dataform_t &dataform)
  * @see NuvotonQuadspi::updateForm()
  * @see NuvotonQuadspi::transfer()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonQuadspi::transmit(const dataform_t &dataform, uint32_t data)
 {
@@ -328,7 +328,7 @@ error_t NuvotonQuadspi::transmit(const dataform_t &dataform, uint32_t data)
  * @see Drv::cleanInvalidateDCache()
  * @see Drv::invalidateDCache()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonQuadspi::transfer(const dataform_t &dataform, void *data, uint32_t size)
 {
@@ -419,7 +419,7 @@ error_t NuvotonQuadspi::transfer(const dataform_t &dataform, void *data, uint32_
  * @see NuvotonQuadspi::updateForm()
  * @see NuvotonQuadspi::transmit()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonQuadspi::transfer(const dataform_t &dataform, uint32_t &data)
 {

@@ -12,10 +12,16 @@
 #include <yss.h>
 
 #if defined(EMAC0) && EMAC0_ENABLE
+/**
+ * @details Enables or disables the EMAC0 AXI clock gate in `CLK->SYSCLK0` under `clock.lock()`.
+ * @see Clock::enableSysclk0Clock()
+ * @todo None.
+ * @bug 없음.
+ */
 static void enableEmac0Clock(bool en)
 {
 	clock.lock();
-	clock.enableSystem0Clock(CLK_SYSCLK0_EMAC0EN_Pos, en);
+	clock.enableSysclk0Clock(CLK_SYSCLK0_EMAC0EN_Pos, en);
 	clock.unlock();
 }
 

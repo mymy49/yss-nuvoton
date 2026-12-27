@@ -138,19 +138,27 @@ Dma *gDmaChannel[YSS__NUM_OF_DMA_CH] = {
 #endif
 };
 
+/**
+ * @details Enables or disables the peripheral bus clocks for the PDMA controllers according to the
+ *          active Nuvoton MCU family. On MA35H0, acquires `clock.lock()` and gates `PDMA0` ~ `PDMA3`
+ *          clocks via `Clock::enableSysclk1Clock()`.
+ * @see Clock::enableSysclk1Clock()
+ * @todo None.
+ * @bug 없음.
+ */
 static void enableDma1Clock(bool en)
 {
-	// Mutex lock/unlock is not performed because interrupts are disabled internally within enableApb0Clock().
+	// On M25x/M4xx, mutex lock/unlock is omitted because interrupts are disabled inside enableAhb0Clock().
 
 #if defined(__M46x_SUBFAMILY)
 	clock.enableAhb0Clock(CLK_AHBCLK0_PDMA0CKEN_Pos, en);
 	clock.enableAhb0Clock(CLK_AHBCLK0_PDMA1CKEN_Pos, en);
 #elif defined(__MA35H0_FAMILY)
 	clock.lock();
-	clock.enableSystem1Clock(CLK_SYSCLK1_PDMA0EN_Pos, en);
-	clock.enableSystem1Clock(CLK_SYSCLK1_PDMA1EN_Pos, en);
-	clock.enableSystem1Clock(CLK_SYSCLK1_PDMA2EN_Pos, en);
-	clock.enableSystem1Clock(CLK_SYSCLK1_PDMA3EN_Pos, en);
+	clock.enableSysclk1Clock(CLK_SYSCLK1_PDMA0EN_Pos, en);
+	clock.enableSysclk1Clock(CLK_SYSCLK1_PDMA1EN_Pos, en);
+	clock.enableSysclk1Clock(CLK_SYSCLK1_PDMA2EN_Pos, en);
+	clock.enableSysclk1Clock(CLK_SYSCLK1_PDMA3EN_Pos, en);
 	clock.unlock();
 #elif defined(__M480_FAMILY) || defined(__M4xx_FAMILY) || defined(__M25x_FAMILY)
 	clock.enableAhb0Clock(CLK_AHBCLK_PDMACKEN_Pos, en);

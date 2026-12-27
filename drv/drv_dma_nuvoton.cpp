@@ -128,7 +128,7 @@ void Dma::trigger(void)
  * @see Dma::isComplete()
  * @see Dma::transferAsCircularMode()
  * @todo None.
- * @bug None.
+ * @bug 없음.
  */
 error_t Dma::ready(dmaInfo_t &dmaInfo, void *buf, int32_t count, bool signal)
 {

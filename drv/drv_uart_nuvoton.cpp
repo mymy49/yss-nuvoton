@@ -146,7 +146,7 @@ error_t NuvotonUart::changeBaudrate(int32_t baud)
  * @see NuvotonUart::transmit(int8_t data, uint32_t timeout)
  * @see Drv::cleanDCache()
  * @todo Implement timeout handling using the `timeout` parameter.
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonUart::transmit(void *src, int32_t  size, uint32_t timeout)
 {
@@ -201,7 +201,7 @@ error_t NuvotonUart::transmit(void *src, int32_t  size, uint32_t timeout)
  *          the byte has finished shifting out.
  * @see NuvotonUart::transmit(void *src, int32_t size, uint32_t timeout)
  * @todo Implement timeout handling using the `timeout` parameter.
- * @bug None.
+ * @bug 없음.
  */
 error_t NuvotonUart::transmit(int8_t data, uint32_t timeout)
 {
