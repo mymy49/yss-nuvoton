@@ -36,7 +36,7 @@
 <area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="1994,18,2192,21,2469,30,2788,48,2952,61,3112,78,3125,82,3120,82,3112,84,2951,67,2788,53,2469,35,2192,26,1994,23"/>
 <area shape="rect" id="Node000022" href="$msp__m4xx_8cpp.html" title="MCU Support Package (MSP) system/peripheral clock configuration for Nuvoton M4xx." alt="" coords="3344,90,3496,117"/>
 <area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="1994,19,2663,37,3050,54,3210,66,3332,78,3375,89,3370,89,3331,84,3210,71,3049,60,2663,42,1995,25"/>
-<area shape="rect" id="Node000023" href="$msp__ma35h0xx_8cpp.html" title=" " alt="" coords="3520,90,3704,117"/>
+<area shape="rect" id="Node000023" href="$msp__ma35h0xx_8cpp.html" title="MCU Support Package (MSP) MMU, system clock, DDR2 bring&#45;up, and multi&#45;core setup for Nuvoton MA35H0." alt="" coords="3520,90,3704,117"/>
 <area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="1994,19,2745,37,3186,55,3369,66,3508,78,3558,89,3553,89,3507,84,3369,71,3185,60,2745,43,1994,25"/>
 <area shape="rect" id="Node000024" href="$UsbClass__NuvotonAudio10_8cpp.html" title="USB Audio Class 1.0 driver implementation for Nuvoton target." alt="" coords="3728,81,3891,126"/>
 <area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="1995,19,2345,23,2842,33,3347,51,3557,63,3716,78,3730,83,3724,82,3716,84,3557,69,3346,56,2842,39,2345,28,1995,24"/>

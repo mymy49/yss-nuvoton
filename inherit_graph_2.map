@@ -12,7 +12,7 @@
 <area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="179,1265,213,1201,238,1167,267,1136,285,1124,306,1116,303,1120,288,1128,271,1140,242,1170,218,1204,184,1266"/>
 <area shape="rect" id="Node000005" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCan.html" title=" " alt="" coords="304,1149,351,1177"/>
 <area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="187,1267,223,1227,267,1188,306,1169,302,1173,271,1192,227,1231,192,1269"/>
-<area shape="rect" id="Node000008" href="$classClock.html" title="Clock controller driver class for managing internal/external oscillators, PLL, HCLK,..." alt="" coords="299,1201,356,1229"/>
+<area shape="rect" id="Node000008" href="$classClock.html" title="Clock controller driver class for managing oscillators, PLLs, system/bus clocks, and peripheral reset..." alt="" coords="299,1201,356,1229"/>
 <area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="202,1274,268,1239,300,1226,297,1230,270,1244,206,1277"/>
 <area shape="rect" id="Node000009" href="/home/runner/work/yss-nuvoton/yss-nuvoton/yss.tag$classCrc.html" title=" " alt="" coords="306,1253,349,1281"/>
 <area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="204,1286,308,1269,304,1273,208,1290"/>

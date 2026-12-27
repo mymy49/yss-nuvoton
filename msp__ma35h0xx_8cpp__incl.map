@@ -1,5 +1,5 @@
 <map id="msp/msp_ma35h0xx.cpp" name="msp/msp_ma35h0xx.cpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,190,33"/>
+<area shape="rect" id="Node000001" title="MCU Support Package (MSP) MMU, system clock, DDR2 bring&#45;up, and multi&#45;core setup for Nuvoton MA35H0." alt="" coords="5,5,190,33"/>
 <area shape="rect" id="Node000002" href="$peripherals_8h.html" title="Nuvoton target hardware register and peripheral definition wrapper header." alt="" coords="32,81,163,109"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,31,100,66,95,65,96,36"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="54,157,141,184"/>

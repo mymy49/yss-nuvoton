@@ -348,7 +348,7 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="msp__ma35h0xx_8cpp.html" target="_top" xlink:title=" ">
+<g id="a_Node000023"><a xlink:href="msp__ma35h0xx_8cpp.html" target="_top" xlink:title="MCU Support Package (MSP) MMU, system clock, DDR2 bring&#45;up, and multi&#45;core setup for Nuvoton MA35H0.">
 <polygon fill="white" stroke="#666666" points="2774,-153.38 2635.75,-153.38 2635.75,-132.62 2774,-132.62 2774,-153.38"/>
 <text xml:space="preserve" text-anchor="middle" x="2704.88" y="-139.88" font-family="Helvetica,sans-Serif" font-size="10.00">msp/msp_ma35h0xx.cpp</text>
 </a>

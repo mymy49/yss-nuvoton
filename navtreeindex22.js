@@ -1,5 +1,7 @@
 var NAVTREEINDEX22 =
 {
+"def__gpio__ma35h0_8h.html#a5493940768ba418914c90f893970bcfaad9b2bb983995b086f4f6bd11ca5bbc70":[10,0,2,3,0,1404],
+"def__gpio__ma35h0_8h.html#a5493940768ba418914c90f893970bcfaad9db456238943138a02dbc19a2e4b842":[10,0,2,3,0,1137],
 "def__gpio__ma35h0_8h.html#a5493940768ba418914c90f893970bcfaada0dbd4beaaf3952fb6f7afb98e1649b":[10,0,2,3,0,97],
 "def__gpio__ma35h0_8h.html#a5493940768ba418914c90f893970bcfaada25a6914196e95ddfde665ace15b77e":[10,0,2,3,0,1368],
 "def__gpio__ma35h0_8h.html#a5493940768ba418914c90f893970bcfaada5119d576b1b344a394d9e1eb7ebbe8":[10,0,2,3,0,385],
@@ -247,7 +249,5 @@ var NAVTREEINDEX22 =
 "drv__crc__nuvoton_8cpp_source.html":[10,0,2,8],
 "drv__dma__nuvoton_8cpp.html":[10,0,2,9],
 "drv__dma__nuvoton_8cpp_source.html":[10,0,2,9],
-"drv__eadc__nuvoton_8cpp.html":[10,0,2,10],
-"drv__eadc__nuvoton_8cpp_source.html":[10,0,2,10],
-"drv__emac__nuvoton_8cpp.html":[10,0,2,11]
+"drv__eadc__nuvoton_8cpp.html":[10,0,2,10]
 };

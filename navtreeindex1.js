@@ -1,5 +1,7 @@
 var NAVTREEINDEX1 =
 {
+"classDmaChannel25.html#a6a045b2092f49c1a2dab81784bed2354":[9,0,19,0],
+"classDmaChannel26.html":[9,0,20],
 "classDmaChannel26.html#aa84fe4dd37dcae98e5aabb8ae352fff2":[9,0,20,0],
 "classDmaChannel26.html#ae434ddc2f88804c4e499e00856caf2bf":[9,0,20,1],
 "classDmaChannel27.html":[9,0,21],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "config__m251_8h.html#a74f228c246818a1fbde9780d3f176932":[10,0,0,0,22],
 "config__m251_8h.html#a824cd3202258acafb56864e864131aae":[10,0,0,0,9],
 "config__m251_8h.html#a9ad7c222c6c50ef01535f28ac0fc2db0":[10,0,0,0,1],
-"config__m251_8h.html#aad6dc0bd404228a89bb749c7197ccd10":[10,0,0,0,11],
-"config__m251_8h.html#ab88cd4100797f000f86133ee715b9b15":[10,0,0,0,0],
-"config__m251_8h.html#ac304e738cd2c9c99e887bbd7bf1fd6b4":[10,0,0,0,12]
+"config__m251_8h.html#aad6dc0bd404228a89bb749c7197ccd10":[10,0,0,0,11]
 };

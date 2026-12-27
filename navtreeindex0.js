@@ -162,8 +162,10 @@ var NAVTREEINDEX0 =
 "bpwm_init_example-example.html":[11,0],
 "classClock.html":[9,0,0],
 "classClock.html#a211622f05ef6e0a4b4f66d1783ab676d":[9,0,0,2],
+"classClock.html#a29961f897a4c707b76621cfc8d7e7461":[9,0,0,4],
 "classClock.html#a612bc74fdc4505b73ffd463341a5f2a3":[9,0,0,0],
 "classClock.html#aa60cb99944afdc5faf4a7e7e70ec29e6":[9,0,0,1],
+"classClock.html#afb186138a267c5cfa5d72b2286024c24":[9,0,0,3],
 "classDma.html":[9,0,1],
 "classDma.html#a0623b90ea437ee5f133ef950d0bfda26":[9,0,1,29],
 "classDma.html#a146b5f0b1d8fcae2161db0460b21f02b":[9,0,1,24],
@@ -247,7 +249,5 @@ var NAVTREEINDEX0 =
 "classDmaChannel24.html#a0bce3de38f6a2e09b7149d60abc10bfc":[9,0,18,0],
 "classDmaChannel24.html#a40f0d236c23c6cb6c4589a6fcae64a77":[9,0,18,1],
 "classDmaChannel25.html":[9,0,19],
-"classDmaChannel25.html#a47200e7103f3fa6ef3f361cb7ed54c26":[9,0,19,1],
-"classDmaChannel25.html#a6a045b2092f49c1a2dab81784bed2354":[9,0,19,0],
-"classDmaChannel26.html":[9,0,20]
+"classDmaChannel25.html#a47200e7103f3fa6ef3f361cb7ed54c26":[9,0,19,1]
 };

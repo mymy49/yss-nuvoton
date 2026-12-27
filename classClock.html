@@ -100,7 +100,7 @@ $(function(){initNavTree('classClock.html','','classClock-members'); });
 </div><!--header-->
 <div class="contents">
 
-<p><a class="el" href="classClock.html" title="Clock controller driver class for managing internal/external oscillators, PLL, HCLK,...">Clock</a> controller driver class for managing internal/external oscillators, PLL, HCLK, and peripheral clocks.  
+<p><a class="el" href="classClock.html" title="Clock controller driver class for managing oscillators, PLLs, system/bus clocks, and peripheral reset...">Clock</a> controller driver class for managing oscillators, PLLs, system/bus clocks, and peripheral resets.  
  <a href="#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="NuvotonClock_8h_source.html">NuvotonClock.h</a>&gt;</code></p>
@@ -140,6 +140,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a00b2ff557451955a905ecdca2855389b inherit pub_methods_classMutex" id="r_a00b2ff557451955a905ecdca2855389b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="elRef" href="https://mymy49.github.io/yss/classMutex.html#a00b2ff557451955a905ecdca2855389b">Mutex</a> (void)</td></tr>
 <tr class="memitem:a5bc52244b9d8a4d287549b7d96fa5607 inherit pub_methods_classMutex" id="r_a5bc52244b9d8a4d287549b7d96fa5607"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="elRef" href="https://mymy49.github.io/yss/classMutex.html#a5bc52244b9d8a4d287549b7d96fa5607">initializeMutex</a> (void)</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pro-methods" class="groupheader"><a id="pro-methods" name="pro-methods"></a>
+Protected Member Functions</h2></td></tr>
+<tr class="memitem:a29961f897a4c707b76621cfc8d7e7461" id="r_a29961f897a4c707b76621cfc8d7e7461"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a> ()</td></tr>
+<tr class="memdesc:a29961f897a4c707b76621cfc8d7e7461"><td class="mdescLeft">&#160;</td><td class="mdescRight">PLL clock source enumeration.  <br /></td></tr>
+<tr class="memitem:afb186138a267c5cfa5d72b2286024c24" id="r_afb186138a267c5cfa5d72b2286024c24"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb186138a267c5cfa5d72b2286024c24">lockSecure</a> ()</td></tr>
+<tr class="memdesc:afb186138a267c5cfa5d72b2286024c24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-enables write protection on TrustZone Secure system/clock registers via <span class="tt">SYS-&gt;RLKTZS</span>.  <br /></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-inherited" class="groupheader"><a id="inherited" name="inherited"></a>
 Additional Inherited Members</h2></td></tr>
 <tr class="inherit_header pub_static_methods_classDrv"><td colspan="2" onclick="javascript:dynsection.toggleInherit('pub_static_methods_classDrv')"><span class="dynarrow"><span class="arrowhead closed"></span></span>Static Public Member Functions inherited from <a class="el"  href="https://mymy49.github.io/yss/classDrv.html">Drv</a></td></tr>
@@ -148,10 +155,28 @@ Additional Inherited Members</h2></td></tr>
 <tr class="memitem:ab59383183d3d04c8c9fdd3f5cdc3395f inherit pub_static_methods_classDrv" id="r_ab59383183d3d04c8c9fdd3f5cdc3395f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="elRef" href="https://mymy49.github.io/yss/classDrv.html#ab59383183d3d04c8c9fdd3f5cdc3395f">cleanInvalidateDCache</a> (void *addr, uint32_t size)</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="classClock.html" title="Clock controller driver class for managing internal/external oscillators, PLL, HCLK,...">Clock</a> controller driver class for managing internal/external oscillators, PLL, HCLK, and peripheral clocks. </p>
-<p>This class provides interface functions to configure internal/external oscillators (HXT, HIRC, MIRC, LIRC), configure the PLL, select the system HCLK source, and enable/disable clock gates for AHB and APB peripherals. It also includes functions to enter low-power modes (Idle, Power Down). </p>
+<div class="textblock"><p><a class="el" href="classClock.html" title="Clock controller driver class for managing oscillators, PLLs, system/bus clocks, and peripheral reset...">Clock</a> controller driver class for managing oscillators, PLLs, system/bus clocks, and peripheral resets. </p>
+<p>Inherits from <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classDrv.html">Drv</a></span> (in the <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/namespaceyss.html">yss</a></span> core submodule) and provides target-specific interfaces for Nuvoton M251, M4xx, and MA35H0 families. On MA35H0, it supports querying oscillator, PLL, and bus frequencies, configuring Advanced PLLs (DDR-PLL, EPLL), controlling SYSCLK/APB clock gates, selecting UART clock sources, managing DDR core clock gating, and asserting or releasing peripheral resets (<span class="tt">SYS_IPRST0</span> ~ <span class="tt">SYS_IPRST3</span>).</p>
+<div class="fragment"><div class="line"><span class="comment">// Example from bootloader/App/src/bsp.cpp (MA35H0)</span></div>
+<div class="line"><a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.lock();</div>
+<div class="line"><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> result = <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableEpll(); <span class="comment">// 500 MHz (SYSCLK0 = 250 MHz)</span></div>
+<div class="line"><span class="keywordflow">if</span> (result == error_t::ERROR_NONE)</div>
+<div class="line">    result = <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableDdrpll(Clock::PLL_MODE_INTEGER, 1, 50, 6); <span class="comment">// 200 MHz</span></div>
+<div class="line"><span class="keywordflow">if</span> (result == error_t::ERROR_NONE)</div>
+<div class="line">{</div>
+<div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableSysclk0Clock(CLK_SYSCLK0_DDR0CKEN_Pos);</div>
+<div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableSysclk0Clock(CLK_SYSCLK0_DDR6CKEN_Pos);</div>
+<div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableApb0Clock(CLK_APBCLK0_DDRPCKEN_Pos);</div>
+<div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableApb2Clock(CLK_APBCLK2_SSMCCEN_Pos);</div>
+<div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableDdrControllerCoreClockGating(<span class="keyword">false</span>);</div>
+<div class="line">}</div>
+<div class="line"><a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.unlock();</div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689c"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a></div><div class="ttdeci">error_t</div></div>
+<div class="ttc" id="ainstance_8h_html_ad81e30048cd2731dfc1fd15d25ccecab"><div class="ttname"><a href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a></div><div class="ttdeci">Clock clock</div></div>
+</div><!-- fragment --> <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-27 </dd></dl>
 
-<p class="definition">Definition at line <a class="el" href="NuvotonClock_8h_source.html#l00028">28</a> of file <a class="el" href="NuvotonClock_8h_source.html">NuvotonClock.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="NuvotonClock_8h_source.html#l00048">48</a> of file <a class="el" href="NuvotonClock_8h_source.html">NuvotonClock.h</a>.</p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
 <a id="a612bc74fdc4505b73ffd463341a5f2a3" name="a612bc74fdc4505b73ffd463341a5f2a3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a612bc74fdc4505b73ffd463341a5f2a3">&#9670;&#160;</a></span>getHircFrequency()</h2>
@@ -210,6 +235,88 @@ Additional Inherited Members</h2></td></tr>
 
 <p>Gets the frequency of the Low-speed Internal RC Oscillator (LIRC). </p>
 <dl class="section return"><dt>Returns</dt><dd>uint32_t LIRC frequency in Hz. </dd></dl>
+
+</div>
+</div>
+<a id="afb186138a267c5cfa5d72b2286024c24" name="afb186138a267c5cfa5d72b2286024c24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb186138a267c5cfa5d72b2286024c24">&#9670;&#160;</a></span>lockSecure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Clock::lockSecure </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Re-enables write protection on TrustZone Secure system/clock registers via <span class="tt">SYS-&gt;RLKTZS</span>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">None.</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>None. </dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-27 </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>None. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Writes <span class="tt">0x00</span> to <span class="tt">SYS-&gt;RLKTZS</span>. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>CPU must be executing in Secure state. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Write protection on TZS registers is enabled. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated</a></b></dt><dd>None. </dd></dl>
+
+</div>
+</div>
+<a id="a29961f897a4c707b76621cfc8d7e7461" name="a29961f897a4c707b76621cfc8d7e7461"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29961f897a4c707b76621cfc8d7e7461">&#9670;&#160;</a></span>unlockSecure()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void Clock::unlockSecure </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>PLL clock source enumeration. </p>
+<p>Unlocks write-protected TrustZone Secure system/clock registers via <span class="tt">SYS-&gt;RLKTZS</span>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">None.</td><td></td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>None. </dd></dl>
+<dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
+<dl class="section date"><dt>Date</dt><dd>2026-12-27 </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Any intervening write to another address during the <span class="tt">0x59</span> -&gt; <span class="tt">0x16</span> -&gt; <span class="tt">0x88</span> sequence aborts unlock; disable interrupts if needed. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Applies only to TZS-attributed registers accessible from Secure state. </dd></dl>
+<dl class="section pre"><dt>Precondition</dt><dd>CPU must be executing in Secure state. </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Write protection on TZS registers is disabled until <span class="tt"><a class="el" href="#afb186138a267c5cfa5d72b2286024c24" title="Re-enables write protection on TrustZone Secure system/clock registers via SYS-&gt;RLKTZS.">lockSecure()</a></span> is called. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated</a></b></dt><dd>None. </dd></dl>
 
 </div>
 </div>

@@ -299,7 +299,7 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>Allocates two independent DMA channels (<span class="tt">mTxDma</span> and <span class="tt">mRxDma</span>) and binds their peripheral request sources. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>The QSPI peripheral clock must be enabled via <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classDrv.html#a192e68abd17478eb7fef1556990633a0">enableClock()</a></span> and DMA subsystem must be initialized. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>FIFO thresholds, PDMA reset, and both TX/RX DMA channels are configured and ready for transfers. </dd></dl>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000001">Deprecated</a></b></dt><dd>None. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000003">Deprecated</a></b></dt><dd>None. </dd></dl>
 
 <p>Implements <a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#af3051efbefb80d452f354669683b383f">Quadspi</a>.</p>
 
@@ -359,7 +359,7 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>Caches the <span class="tt">spec</span> pointer in <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a95048c2f0698e53bfd88ab8bcf250478">mLastSpec</a></span> to skip redundant register reconfiguration when the same specification is reused. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a2f769259edb1305b074423e1fef1d02a" title="Initializes the Nuvoton QSPI master peripheral and allocates TX/RX DMA channels.">initialize()</a></span> must have been called and the QSPI peripheral must be idle. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd><span class="tt">CLKDIV</span>, <span class="tt">mClockMode</span>, <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a492d0c79f41007b29bc3e9a1140c3321">mCapacity</a></span>, and <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a95048c2f0698e53bfd88ab8bcf250478">mLastSpec</a></span> are updated and the QSPI peripheral is re-enabled. </dd></dl>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000002">Deprecated</a></b></dt><dd>None. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000004">Deprecated</a></b></dt><dd>None. </dd></dl>
 
 <p>Implements <a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#ab6d13da695ab1cbbedd8066ef8925a39">Quadspi</a>.</p>
 
@@ -407,7 +407,7 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>Calls <span class="tt">updateForm()</span> automatically if <span class="tt">&amp;dataform</span> differs from <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a461b89a0945a8120279c9a6d5b0f0182">mLastForm</a></span>. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a2f769259edb1305b074423e1fef1d02a" title="Initializes the Nuvoton QSPI master peripheral and allocates TX/RX DMA channels.">initialize()</a></span> and <span class="tt"><a class="el" href="#a4356d0f00bd582ee8d35297cdb747301" title="Configures target device timing specifications (clock divider, capacity, and CPOL/CPHA mode).">setSpecification()</a></span> must have been called. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>The word has been shifted over the bus and <span class="tt">data</span> contains the value read from <span class="tt">mDev-&gt;RX</span>. </dd></dl>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000003">Deprecated</a></b></dt><dd>None. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000005">Deprecated</a></b></dt><dd>None. </dd></dl>
 
 <p>Implements <a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a1cb26683636ba107b7caf43ea21389fd">Quadspi</a>.</p>
 
@@ -461,7 +461,7 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>Selects TX-only, RX-only (using <span class="tt">QSPI_CTL_RXONLY_Msk</span>), or simultaneous TX+RX PDMA transfer based on <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a></span> and <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a982a62f0bf8a73a84cef7e891741a93d">mRxFlag</a></span>. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a2f769259edb1305b074423e1fef1d02a" title="Initializes the Nuvoton QSPI master peripheral and allocates TX/RX DMA channels.">initialize()</a></span> and <span class="tt"><a class="el" href="#a4356d0f00bd582ee8d35297cdb747301" title="Configures target device timing specifications (clock divider, capacity, and CPOL/CPHA mode).">setSpecification()</a></span> must have been called, and <span class="tt">data</span> must be a valid buffer for <span class="tt">size</span> units. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>All PDMA transfers and bus shifting have completed, RX FIFO is cleared, and PDMA requests are disabled. </dd></dl>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000005">Deprecated</a></b></dt><dd>None. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000007">Deprecated</a></b></dt><dd>None. </dd></dl>
 
 <p>Implements <a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#a967783aa742e004e8722eb9481b1d8b2">Quadspi</a>.</p>
 
@@ -509,7 +509,7 @@ Additional Inherited Members</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd>Clears the RX FIFO after the transfer completes to prevent stale bytes from affecting subsequent reads. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a2f769259edb1305b074423e1fef1d02a" title="Initializes the Nuvoton QSPI master peripheral and allocates TX/RX DMA channels.">initialize()</a></span> and <span class="tt"><a class="el" href="#a4356d0f00bd582ee8d35297cdb747301" title="Configures target device timing specifications (clock divider, capacity, and CPOL/CPHA mode).">setSpecification()</a></span> must have been called, and <span class="tt">dataform</span> must enable TX. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>The word is transmitted and the QSPI RX FIFO is cleared. </dd></dl>
-<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000004">Deprecated</a></b></dt><dd>None. </dd></dl>
+<dl class="deprecated"><dt><b><a class="el" href="deprecated.html#_deprecated000006">Deprecated</a></b></dt><dd>None. </dd></dl>
 
 <p>Implements <a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#ac0afbaa981cf31d01878ad55b5603ff4">Quadspi</a>.</p>
 
