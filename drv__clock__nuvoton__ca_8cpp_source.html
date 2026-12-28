@@ -864,152 +864,128 @@ $(function(){initNavTree('drv__clock__nuvoton__ca_8cpp_source.html','',''); });
 <div class="line"><a id="l00770" name="l00770"></a><span class="lineno">  770</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
 <div class="line"><a id="l00771" name="l00771"></a><span class="lineno">  771</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
 <div class="line"><a id="l00772" name="l00772"></a><span class="lineno">  772</span> </div>
-<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>    <span class="comment">// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.</span></div>
-<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>    uint32_t primask = __getCoreInterruptStatus();</div>
-<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>    __disable_irq();</div>
-<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span> </div>
-<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
-<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST0, en, position);</div>
-<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>    __DSB();</div>
-<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
-<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span> </div>
-<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>    __setCoreInterruptStatus(primask);</div>
-<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span> </div>
-<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>    <span class="comment">// On reset release, wait until hardware clears the bit (e.g., MCTLPRST takes 128 PCLKs).</span></div>
-<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>    <span class="keywordflow">if</span>(!en)</div>
-<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>    {</div>
-<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
-<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span>        {</div>
-<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST0, position))</div>
-<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span>        }</div>
-<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
-<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span>    }</div>
-<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span> </div>
-<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span>}</div>
-<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span><span class="comment"></span> </div>
-<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00799" name="l00799"></a><span class="lineno">  799</span><span class="comment"> * @details Validates `position &lt;= 30`, masks core interrupts around the `SYS-&gt;RLKTZS` unlock and</span></div>
-<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span><span class="comment"> *          `SYS-&gt;IPRST1` write, issues `__DSB()`, re-locks and restores interrupts, and polls until</span></div>
-<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span><span class="comment"> *          cleared when `en == false`.</span></div>
-<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span><span class="comment"> * @see MA35H0 Series TRM Section 6.2 (SYS_IPRST1)</span></div>
-<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span><span class="comment"> * @todo Factor shared reset logic across `setIpRst0` ~ `setIpRst3` into a helper.</span></div>
-<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span><span class="comment"> * @bug `SYS-&gt;RLKTZS`만 언락하므로, `SSPCC_PSSETx`에서 TZNS 속성으로 설정된 주변장치의 리셋 비트는</span></div>
-<div class="line"><a id="l00805" name="l00805"></a><span class="lineno">  805</span><span class="comment"> *      Secure 상태에서 `SYS-&gt;RLKTZS`를 통해 변경할 수 없습니다.</span></div>
-<div class="line"><a id="l00806" name="l00806"></a><span class="lineno">  806</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00807" name="l00807"></a><span class="lineno">  807</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Clock::setIpRst1(uint8_t position, <span class="keywordtype">bool</span> en)</div>
-<div class="line"><a id="l00808" name="l00808"></a><span class="lineno">  808</span>{</div>
-<div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
-<div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
-<div class="line"><a id="l00811" name="l00811"></a><span class="lineno">  811</span> </div>
-<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span>    <span class="comment">// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.</span></div>
-<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span>    uint32_t primask = __getCoreInterruptStatus();</div>
-<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span>    __disable_irq();</div>
-<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span> </div>
-<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
-<div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST1, en, position);</div>
-<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span>    __DSB();</div>
-<div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
-<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span> </div>
-<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span>    __setCoreInterruptStatus(primask);</div>
-<div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span> </div>
-<div class="line"><a id="l00823" name="l00823"></a><span class="lineno">  823</span>    <span class="comment">// On reset release, poll until the target reset bit reads back as 0.</span></div>
-<div class="line"><a id="l00824" name="l00824"></a><span class="lineno">  824</span>    <span class="keywordflow">if</span>(!en)</div>
-<div class="line"><a id="l00825" name="l00825"></a><span class="lineno">  825</span>    {</div>
-<div class="line"><a id="l00826" name="l00826"></a><span class="lineno">  826</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
-<div class="line"><a id="l00827" name="l00827"></a><span class="lineno">  827</span>        {</div>
-<div class="line"><a id="l00828" name="l00828"></a><span class="lineno">  828</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST1, position))</div>
-<div class="line"><a id="l00829" name="l00829"></a><span class="lineno">  829</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span>        }</div>
-<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
-<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span>    }</div>
-<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span> </div>
-<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span>}</div>
-<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span><span class="comment"></span> </div>
-<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span><span class="comment"> * @details Validates `position &lt;= 30`, masks core interrupts around the `SYS-&gt;RLKTZS` unlock and</span></div>
-<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span><span class="comment"> *          `SYS-&gt;IPRST2` write, issues `__DSB()`, re-locks and restores interrupts, and polls until</span></div>
-<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span><span class="comment"> *          cleared when `en == false`.</span></div>
-<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span><span class="comment"> * @see MA35H0 Series TRM Section 6.2 (SYS_IPRST2)</span></div>
-<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span><span class="comment"> * @todo Support bit 31 (`ADC0RST`) using an unsigned mask (`1UL &lt;&lt; position`).</span></div>
-<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span><span class="comment"> * @bug `position &gt; 30` 검사로 인해 유효한 비트 31(`SYS_IPRST2_ADC0RST_Pos`)이 거부됩니다.</span></div>
-<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span><span class="comment"> *      비트 31을 허용하려면 부호 있는 `1 &lt;&lt; position`을 사용하는 `setBitData` 대신 `1UL &lt;&lt; position`을</span></div>
-<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span><span class="comment"> *      사용해야 합니다. 또한 `SYS-&gt;RLKTZS`만 언락하므로 TZNS 속성 주변장치는 Secure 상태에서 리셋할 수 없습니다.</span></div>
-<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Clock::setIpRst2(uint8_t position, <span class="keywordtype">bool</span> en)</div>
-<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>{</div>
-<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
-<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
-<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span> </div>
-<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>    <span class="comment">// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.</span></div>
-<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>    uint32_t primask = __getCoreInterruptStatus();</div>
-<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>    __disable_irq();</div>
+<div class="line"><a id="l00773" name="l00773"></a><span class="lineno">  773</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
+<div class="line"><a id="l00774" name="l00774"></a><span class="lineno">  774</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST0, en, position);</div>
+<div class="line"><a id="l00775" name="l00775"></a><span class="lineno">  775</span>    __DSB();</div>
+<div class="line"><a id="l00776" name="l00776"></a><span class="lineno">  776</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
+<div class="line"><a id="l00777" name="l00777"></a><span class="lineno">  777</span> </div>
+<div class="line"><a id="l00778" name="l00778"></a><span class="lineno">  778</span>    <span class="comment">// On reset release, wait until hardware clears the bit (e.g., MCTLPRST takes 128 PCLKs).</span></div>
+<div class="line"><a id="l00779" name="l00779"></a><span class="lineno">  779</span>    <span class="keywordflow">if</span>(!en)</div>
+<div class="line"><a id="l00780" name="l00780"></a><span class="lineno">  780</span>    {</div>
+<div class="line"><a id="l00781" name="l00781"></a><span class="lineno">  781</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
+<div class="line"><a id="l00782" name="l00782"></a><span class="lineno">  782</span>        {</div>
+<div class="line"><a id="l00783" name="l00783"></a><span class="lineno">  783</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST0, position))</div>
+<div class="line"><a id="l00784" name="l00784"></a><span class="lineno">  784</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00785" name="l00785"></a><span class="lineno">  785</span>        }</div>
+<div class="line"><a id="l00786" name="l00786"></a><span class="lineno">  786</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00787" name="l00787"></a><span class="lineno">  787</span>    }</div>
+<div class="line"><a id="l00788" name="l00788"></a><span class="lineno">  788</span> </div>
+<div class="line"><a id="l00789" name="l00789"></a><span class="lineno">  789</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00790" name="l00790"></a><span class="lineno">  790</span>}</div>
+<div class="line"><a id="l00791" name="l00791"></a><span class="lineno">  791</span><span class="comment"></span> </div>
+<div class="line"><a id="l00792" name="l00792"></a><span class="lineno">  792</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00793" name="l00793"></a><span class="lineno">  793</span><span class="comment"> * @details Validates `position &lt;= 30`, masks core interrupts around the `SYS-&gt;RLKTZS` unlock and</span></div>
+<div class="line"><a id="l00794" name="l00794"></a><span class="lineno">  794</span><span class="comment"> *          `SYS-&gt;IPRST1` write, issues `__DSB()`, re-locks and restores interrupts, and polls until</span></div>
+<div class="line"><a id="l00795" name="l00795"></a><span class="lineno">  795</span><span class="comment"> *          cleared when `en == false`.</span></div>
+<div class="line"><a id="l00796" name="l00796"></a><span class="lineno">  796</span><span class="comment"> * @see MA35H0 Series TRM Section 6.2 (SYS_IPRST1)</span></div>
+<div class="line"><a id="l00797" name="l00797"></a><span class="lineno">  797</span><span class="comment"> * @todo Factor shared reset logic across `setIpRst0` ~ `setIpRst3` into a helper.</span></div>
+<div class="line"><a id="l00798" name="l00798"></a><span class="lineno">  798</span><span class="comment"> * @bug `SYS-&gt;RLKTZS`만 언락하므로, `SSPCC_PSSETx`에서 TZNS 속성으로 설정된 주변장치의 리셋 비트는</span></div>
+<div class="line"><a id="l00799" name="l00799"></a><span class="lineno">  799</span><span class="comment"> *      Secure 상태에서 `SYS-&gt;RLKTZS`를 통해 변경할 수 없습니다.</span></div>
+<div class="line"><a id="l00800" name="l00800"></a><span class="lineno">  800</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00801" name="l00801"></a><span class="lineno">  801</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Clock::setIpRst1(uint8_t position, <span class="keywordtype">bool</span> en)</div>
+<div class="line"><a id="l00802" name="l00802"></a><span class="lineno">  802</span>{</div>
+<div class="line"><a id="l00803" name="l00803"></a><span class="lineno">  803</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
+<div class="line"><a id="l00804" name="l00804"></a><span class="lineno">  804</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
+<div class="line"><a id="l00805" name="l00805"></a><span class="lineno">  805</span> </div>
+<div class="line"><a id="l00806" name="l00806"></a><span class="lineno">  806</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
+<div class="line"><a id="l00807" name="l00807"></a><span class="lineno">  807</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST1, en, position);</div>
+<div class="line"><a id="l00808" name="l00808"></a><span class="lineno">  808</span>    __DSB();</div>
+<div class="line"><a id="l00809" name="l00809"></a><span class="lineno">  809</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
+<div class="line"><a id="l00810" name="l00810"></a><span class="lineno">  810</span> </div>
+<div class="line"><a id="l00811" name="l00811"></a><span class="lineno">  811</span>    <span class="comment">// On reset release, poll until the target reset bit reads back as 0.</span></div>
+<div class="line"><a id="l00812" name="l00812"></a><span class="lineno">  812</span>    <span class="keywordflow">if</span>(!en)</div>
+<div class="line"><a id="l00813" name="l00813"></a><span class="lineno">  813</span>    {</div>
+<div class="line"><a id="l00814" name="l00814"></a><span class="lineno">  814</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
+<div class="line"><a id="l00815" name="l00815"></a><span class="lineno">  815</span>        {</div>
+<div class="line"><a id="l00816" name="l00816"></a><span class="lineno">  816</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST1, position))</div>
+<div class="line"><a id="l00817" name="l00817"></a><span class="lineno">  817</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00818" name="l00818"></a><span class="lineno">  818</span>        }</div>
+<div class="line"><a id="l00819" name="l00819"></a><span class="lineno">  819</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00820" name="l00820"></a><span class="lineno">  820</span>    }</div>
+<div class="line"><a id="l00821" name="l00821"></a><span class="lineno">  821</span> </div>
+<div class="line"><a id="l00822" name="l00822"></a><span class="lineno">  822</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00823" name="l00823"></a><span class="lineno">  823</span>}</div>
+<div class="line"><a id="l00824" name="l00824"></a><span class="lineno">  824</span><span class="comment"></span> </div>
+<div class="line"><a id="l00825" name="l00825"></a><span class="lineno">  825</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00826" name="l00826"></a><span class="lineno">  826</span><span class="comment"> * @details Validates `position &lt;= 30`, masks core interrupts around the `SYS-&gt;RLKTZS` unlock and</span></div>
+<div class="line"><a id="l00827" name="l00827"></a><span class="lineno">  827</span><span class="comment"> *          `SYS-&gt;IPRST2` write, issues `__DSB()`, re-locks and restores interrupts, and polls until</span></div>
+<div class="line"><a id="l00828" name="l00828"></a><span class="lineno">  828</span><span class="comment"> *          cleared when `en == false`.</span></div>
+<div class="line"><a id="l00829" name="l00829"></a><span class="lineno">  829</span><span class="comment"> * @see MA35H0 Series TRM Section 6.2 (SYS_IPRST2)</span></div>
+<div class="line"><a id="l00830" name="l00830"></a><span class="lineno">  830</span><span class="comment"> * @todo Support bit 31 (`ADC0RST`) using an unsigned mask (`1UL &lt;&lt; position`).</span></div>
+<div class="line"><a id="l00831" name="l00831"></a><span class="lineno">  831</span><span class="comment"> * @bug `position &gt; 30` 검사로 인해 유효한 비트 31(`SYS_IPRST2_ADC0RST_Pos`)이 거부됩니다.</span></div>
+<div class="line"><a id="l00832" name="l00832"></a><span class="lineno">  832</span><span class="comment"> *      비트 31을 허용하려면 부호 있는 `1 &lt;&lt; position`을 사용하는 `setBitData` 대신 `1UL &lt;&lt; position`을</span></div>
+<div class="line"><a id="l00833" name="l00833"></a><span class="lineno">  833</span><span class="comment"> *      사용해야 합니다. 또한 `SYS-&gt;RLKTZS`만 언락하므로 TZNS 속성 주변장치는 Secure 상태에서 리셋할 수 없습니다.</span></div>
+<div class="line"><a id="l00834" name="l00834"></a><span class="lineno">  834</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00835" name="l00835"></a><span class="lineno">  835</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Clock::setIpRst2(uint8_t position, <span class="keywordtype">bool</span> en)</div>
+<div class="line"><a id="l00836" name="l00836"></a><span class="lineno">  836</span>{</div>
+<div class="line"><a id="l00837" name="l00837"></a><span class="lineno">  837</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
+<div class="line"><a id="l00838" name="l00838"></a><span class="lineno">  838</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
+<div class="line"><a id="l00839" name="l00839"></a><span class="lineno">  839</span> </div>
+<div class="line"><a id="l00840" name="l00840"></a><span class="lineno">  840</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
+<div class="line"><a id="l00841" name="l00841"></a><span class="lineno">  841</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST2, en, position);</div>
+<div class="line"><a id="l00842" name="l00842"></a><span class="lineno">  842</span>    __DSB();</div>
+<div class="line"><a id="l00843" name="l00843"></a><span class="lineno">  843</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
+<div class="line"><a id="l00844" name="l00844"></a><span class="lineno">  844</span> </div>
+<div class="line"><a id="l00845" name="l00845"></a><span class="lineno">  845</span>    <span class="comment">// On reset release, poll until the target reset bit reads back as 0.</span></div>
+<div class="line"><a id="l00846" name="l00846"></a><span class="lineno">  846</span>    <span class="keywordflow">if</span>(!en)</div>
+<div class="line"><a id="l00847" name="l00847"></a><span class="lineno">  847</span>    {</div>
+<div class="line"><a id="l00848" name="l00848"></a><span class="lineno">  848</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
+<div class="line"><a id="l00849" name="l00849"></a><span class="lineno">  849</span>        {</div>
+<div class="line"><a id="l00850" name="l00850"></a><span class="lineno">  850</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST2, position))</div>
+<div class="line"><a id="l00851" name="l00851"></a><span class="lineno">  851</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00852" name="l00852"></a><span class="lineno">  852</span>        }</div>
+<div class="line"><a id="l00853" name="l00853"></a><span class="lineno">  853</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00854" name="l00854"></a><span class="lineno">  854</span>    }</div>
 <div class="line"><a id="l00855" name="l00855"></a><span class="lineno">  855</span> </div>
-<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
-<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST2, en, position);</div>
-<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span>    __DSB();</div>
-<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
-<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span> </div>
-<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span>    __setCoreInterruptStatus(primask);</div>
-<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span> </div>
-<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span>    <span class="comment">// On reset release, poll until the target reset bit reads back as 0.</span></div>
-<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span>    <span class="keywordflow">if</span>(!en)</div>
-<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span>    {</div>
-<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
-<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span>        {</div>
-<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST2, position))</div>
-<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>        }</div>
-<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
-<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>    }</div>
+<div class="line"><a id="l00856" name="l00856"></a><span class="lineno">  856</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00857" name="l00857"></a><span class="lineno">  857</span>}</div>
+<div class="line"><a id="l00858" name="l00858"></a><span class="lineno">  858</span><span class="comment"></span> </div>
+<div class="line"><a id="l00859" name="l00859"></a><span class="lineno">  859</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00860" name="l00860"></a><span class="lineno">  860</span><span class="comment"> * @details Validates `position &lt;= 30`, masks core interrupts around the `SYS-&gt;RLKTZS` unlock and</span></div>
+<div class="line"><a id="l00861" name="l00861"></a><span class="lineno">  861</span><span class="comment"> *          `SYS-&gt;IPRST3` write, issues `__DSB()`, re-locks and restores interrupts, and polls until</span></div>
+<div class="line"><a id="l00862" name="l00862"></a><span class="lineno">  862</span><span class="comment"> *          cleared when `en == false`.</span></div>
+<div class="line"><a id="l00863" name="l00863"></a><span class="lineno">  863</span><span class="comment"> * @see MA35H0 Series TRM Section 6.2 (SYS_IPRST3)</span></div>
+<div class="line"><a id="l00864" name="l00864"></a><span class="lineno">  864</span><span class="comment"> * @todo Support bit 31 (`SSPCCRST`) using an unsigned mask (`1UL &lt;&lt; position`).</span></div>
+<div class="line"><a id="l00865" name="l00865"></a><span class="lineno">  865</span><span class="comment"> * @bug `position &gt; 30` 검사로 인해 유효한 비트 31(`SYS_IPRST3_SSPCCRST_Pos`)이 거부됩니다.</span></div>
+<div class="line"><a id="l00866" name="l00866"></a><span class="lineno">  866</span><span class="comment"> *      비트 31을 허용하려면 부호 있는 `1 &lt;&lt; position`을 사용하는 `setBitData` 대신 `1UL &lt;&lt; position`을</span></div>
+<div class="line"><a id="l00867" name="l00867"></a><span class="lineno">  867</span><span class="comment"> *      사용해야 합니다. 또한 `SYS-&gt;RLKTZS`만 언락하므로 TZNS 속성 주변장치는 Secure 상태에서 리셋할 수 없습니다.</span></div>
+<div class="line"><a id="l00868" name="l00868"></a><span class="lineno">  868</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00869" name="l00869"></a><span class="lineno">  869</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Clock::setIpRst3(uint8_t position, <span class="keywordtype">bool</span> en)</div>
+<div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>{</div>
+<div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
+<div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
 <div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span> </div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>}</div>
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span><span class="comment"></span> </div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span><span class="comment"> * @details Validates `position &lt;= 30`, masks core interrupts around the `SYS-&gt;RLKTZS` unlock and</span></div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span><span class="comment"> *          `SYS-&gt;IPRST3` write, issues `__DSB()`, re-locks and restores interrupts, and polls until</span></div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span><span class="comment"> *          cleared when `en == false`.</span></div>
-<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span><span class="comment"> * @see MA35H0 Series TRM Section 6.2 (SYS_IPRST3)</span></div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span><span class="comment"> * @todo Support bit 31 (`SSPCCRST`) using an unsigned mask (`1UL &lt;&lt; position`).</span></div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span><span class="comment"> * @bug `position &gt; 30` 검사로 인해 유효한 비트 31(`SYS_IPRST3_SSPCCRST_Pos`)이 거부됩니다.</span></div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span><span class="comment"> *      비트 31을 허용하려면 부호 있는 `1 &lt;&lt; position`을 사용하는 `setBitData` 대신 `1UL &lt;&lt; position`을</span></div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span><span class="comment"> *      사용해야 합니다. 또한 `SYS-&gt;RLKTZS`만 언락하므로 TZNS 속성 주변장치는 Secure 상태에서 리셋할 수 없습니다.</span></div>
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Clock::setIpRst3(uint8_t position, <span class="keywordtype">bool</span> en)</div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>{</div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>    <span class="keywordflow">if</span> (position &gt; 30)</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>        <span class="keywordflow">return</span> error_t::OUT_OF_RANGE;</div>
-<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span> </div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>    <span class="comment">// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.</span></div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>    uint32_t primask = __getCoreInterruptStatus();</div>
-<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>    __disable_irq();</div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span> </div>
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST3, en, position);</div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>    __DSB();</div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span> </div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>    __setCoreInterruptStatus(primask);</div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span> </div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>    <span class="comment">// On reset release, poll until the target reset bit reads back as 0.</span></div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>    <span class="keywordflow">if</span>(!en)</div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    {</div>
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>        {</div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST3, position))</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>        }</div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>    }</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span> </div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>}</div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span> </div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span><span class="preprocessor">#endif</span></div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span> </div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span>    <a class="code hl_function" href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">unlockSecure</a>();</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(SYS-&gt;IPRST3, en, position);</div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>    __DSB();</div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    <a class="code hl_function" href="classClock.html#afb186138a267c5cfa5d72b2286024c24">lockSecure</a>();</div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span> </div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>    <span class="comment">// On reset release, poll until the target reset bit reads back as 0.</span></div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    <span class="keywordflow">if</span>(!en)</div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>    {</div>
+<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>        <span class="keywordflow">for</span>(uint32_t i = 0; i &lt; 1000000UL; i++)</div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>        {</div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>            <span class="keywordflow">if</span>(!<a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#ac48755bd4da5d96de34ad7bca12758a5">getBitData</a>(SYS-&gt;IPRST3, position))</div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>                <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>        }</div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>    }</div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span> </div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>}</div>
+<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span> </div>
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span><span class="preprocessor">#endif</span></div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span> </div>
 <div class="ttc" id="aNuvotonClock_8h_html"><div class="ttname"><a href="NuvotonClock_8h.html">NuvotonClock.h</a></div><div class="ttdoc">Clock controller driver class header file for Nuvoton MCUs.</div></div>
 <div class="ttc" id="aclassClock_html_a211622f05ef6e0a4b4f66d1783ab676d"><div class="ttname"><a href="classClock.html#a211622f05ef6e0a4b4f66d1783ab676d">Clock::getLircFrequency</a></div><div class="ttdeci">uint32_t getLircFrequency()</div><div class="ttdoc">Gets the frequency of the Low-speed Internal RC Oscillator (LIRC).</div></div>
 <div class="ttc" id="aclassClock_html_a29961f897a4c707b76621cfc8d7e7461"><div class="ttname"><a href="classClock.html#a29961f897a4c707b76621cfc8d7e7461">Clock::unlockSecure</a></div><div class="ttdeci">void unlockSecure()</div><div class="ttdoc">PLL clock source enumeration.</div></div>
