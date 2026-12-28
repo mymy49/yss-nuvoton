@@ -770,16 +770,10 @@ error_t Clock::setIpRst0(uint8_t position, bool en)
 	if (position > 30)
 		return error_t::OUT_OF_RANGE;
 
-	// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.
-	uint32_t primask = __getCoreInterruptStatus();
-	__disable_irq();
-
 	unlockSecure();
 	setBitData(SYS->IPRST0, en, position);
 	__DSB();
 	lockSecure();
-
-	__setCoreInterruptStatus(primask);
 
 	// On reset release, wait until hardware clears the bit (e.g., MCTLPRST takes 128 PCLKs).
 	if(!en)
@@ -809,16 +803,10 @@ error_t Clock::setIpRst1(uint8_t position, bool en)
 	if (position > 30)
 		return error_t::OUT_OF_RANGE;
 
-	// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.
-	uint32_t primask = __getCoreInterruptStatus();
-	__disable_irq();
-
 	unlockSecure();
 	setBitData(SYS->IPRST1, en, position);
 	__DSB();
 	lockSecure();
-
-	__setCoreInterruptStatus(primask);
 
 	// On reset release, poll until the target reset bit reads back as 0.
 	if(!en)
@@ -849,16 +837,10 @@ error_t Clock::setIpRst2(uint8_t position, bool en)
 	if (position > 30)
 		return error_t::OUT_OF_RANGE;
 
-	// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.
-	uint32_t primask = __getCoreInterruptStatus();
-	__disable_irq();
-
 	unlockSecure();
 	setBitData(SYS->IPRST2, en, position);
 	__DSB();
 	lockSecure();
-
-	__setCoreInterruptStatus(primask);
 
 	// On reset release, poll until the target reset bit reads back as 0.
 	if(!en)
@@ -889,16 +871,10 @@ error_t Clock::setIpRst3(uint8_t position, bool en)
 	if (position > 30)
 		return error_t::OUT_OF_RANGE;
 
-	// Save interrupt state and disable IRQs so the unlock sequence cannot be interrupted.
-	uint32_t primask = __getCoreInterruptStatus();
-	__disable_irq();
-
 	unlockSecure();
 	setBitData(SYS->IPRST3, en, position);
 	__DSB();
 	lockSecure();
-
-	__setCoreInterruptStatus(primask);
 
 	// On reset release, poll until the target reset bit reads back as 0.
 	if(!en)

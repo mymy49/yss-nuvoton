@@ -16,25 +16,36 @@
 #include <drv/peripherals.h>
 #include <config.h>
 #include <instance.h>
-#include <yss/reg.h>
 
 #if defined(__M251_SUBFAMILY)
 #define FBDIV_VALUE		(24)
 #define EADC_MAX_CLK	(14000000)
 #endif
 
+/**
+ * @details Configures the Nuvoton M2xx system and peripheral clock tree at early startup:
+ *          1. Selects either external HXT (`HXT_CLOCK_FREQ`) or internal HIRC/4 as the PLL input clock.
+ *          2. Enables the PLL and switches `HCLK` to PLL with PCLK0/PCLK1 prescalers.
+ *          3. Configures UART0 ~ UART3 clock sources to PLL, EADC clock frequency below `EADC_MAX_CLK`,
+ *             and TIMER0 ~ TIMER3 clock sources to their respective APB clocks (`PCLK0`/`PCLK1`).
+ * @see Clock::enablePll(), Clock::setHclkClockSource(), Clock::setUart0ClockSource(),
+ *      Clock::setAdcClockFrequency(), Clock::setTimer0ClockSource()
+ * @todo None.
+ * @bug None.
+ */
 void __WEAK initializeSystem(void)
 {
-	uint32_t srcClk, reg;
+	uint32_t clk;
 
-	// Enable External High-Speed Crystal clock (HXT)
+	// Enable External High-Speed Crystal clock (HXT) if configured; otherwise use HIRC/4 (12 MHz)
 #if defined(HXT_CLOCK_FREQ)
 	clock.enableHxt(HXT_CLOCK_FREQ);
-	srcClk = HXT_CLOCK_FREQ;
+	clk = HXT_CLOCK_FREQ;
 #else
-	srcClk = clock.getHircFrequency() / 4;
+	clk = clock.getHircFrequency() / 4;
 #endif
 
+	// Configure and enable PLL from the selected reference clock
 	clock.enablePll
 	(
 #if defined(HXT_CLOCK_FREQ)
@@ -42,42 +53,32 @@ void __WEAK initializeSystem(void)
 #else
 		Clock::PLL_SRC_HIRC,
 #endif
-		srcClk / 4000000,
+		clk / 4000000,
 		FBDIV_VALUE,
 		1
 	);
 
+	// Switch HCLK to PLL (HCLK/1) with PCLK0 = HCLK/2 and PCLK1 = HCLK/2
 	clock.setHclkClockSource(Clock::HCLK_SRC_PLL, 0, 1, 1); 
 
-	// Change clock source of UART0 and UART1 to PLL
-	setTwoFieldsData(CLK->CLKSEL1,	CLK_CLKSEL1_UART0SEL_Msk, 1, CLK_CLKSEL1_UART0SEL_Pos, 
-									CLK_CLKSEL1_UART1SEL_Msk, 1, CLK_CLKSEL1_UART1SEL_Pos);
-
-	// Change clock source of UART2 and UART3 to PLL
-	setTwoFieldsData(CLK->CLKSEL3,	CLK_CLKSEL3_UART2SEL_Msk, 1, CLK_CLKSEL3_UART2SEL_Pos, 
-									CLK_CLKSEL3_UART3SEL_Msk, 1, CLK_CLKSEL3_UART3SEL_Pos);
+	// Change clock source of UART0, UART1, UART2, and UART3 to PLL
+	clock.setUart0ClockSource(Clock::UART_CLK_SRC_PLL);
+	clock.setUart1ClockSource(Clock::UART_CLK_SRC_PLL);
+	clock.setUart2ClockSource(Clock::UART_CLK_SRC_PLL);
+	clock.setUart3ClockSource(Clock::UART_CLK_SRC_PLL);
 
 	// Change EADC clock frequency below the maximum operating frequency
-	srcClk = clock.getApb0ClockFrequency();
-	srcClk = (srcClk + EADC_MAX_CLK - 1) / EADC_MAX_CLK;
-	if(srcClk > 0)
-		srcClk--;
-
-	setFieldData(CLK->CLKDIV0, CLK_CLKDIV0_EADCDIV_Msk, srcClk, CLK_CLKDIV0_EADCDIV_Pos);
-	
+	clock.setAdcClockFrequency(EADC_MAX_CLK);
 
 	// Change clock source of TIMER0, TIMER1, TIMER2, and TIMER3 to PCLK
-	setTwoFieldsData(CLK->CLKSEL1,	CLK_CLKSEL1_TMR0SEL_Msk, 2, CLK_CLKSEL1_TMR0SEL_Pos, 
-									CLK_CLKSEL1_TMR1SEL_Msk, 2, CLK_CLKSEL1_TMR1SEL_Pos);
-	setTwoFieldsData(CLK->CLKSEL1,	CLK_CLKSEL1_TMR2SEL_Msk, 2, CLK_CLKSEL1_TMR2SEL_Pos, 
-									CLK_CLKSEL1_TMR3SEL_Msk, 2, CLK_CLKSEL1_TMR3SEL_Pos);
-/*
-	// Change clock source of SPI0, SPI1, SPI2, and SPI3 to PLL
-	reg = CLK->CLKSEL2;
-	reg &= ~(CLK_CLKSEL2_SPI0SEL_Msk | CLK_CLKSEL2_SPI1SEL_Msk | CLK_CLKSEL2_SPI2SEL_Msk | CLK_CLKSEL2_SPI3SEL_Msk);
-	reg |= (1 << CLK_CLKSEL2_SPI0SEL_Pos) | (1 << CLK_CLKSEL2_SPI1SEL_Pos) | (1 << CLK_CLKSEL2_SPI2SEL_Pos) | (1 << CLK_CLKSEL2_SPI3SEL_Pos);
-	CLK->CLKSEL2 = reg;
-*/
+	clock.setTimer0ClockSource(Clock::TIMER_CLK_SRC_PCLK0);
+	clock.setTimer1ClockSource(Clock::TIMER_CLK_SRC_PCLK0);
+	clock.setTimer2ClockSource(Clock::TIMER_CLK_SRC_PCLK1);
+	clock.setTimer3ClockSource(Clock::TIMER_CLK_SRC_PCLK1);
+
+	// Optional: Change clock source of SPI0 and SPI1 to PLL
+	clock.setSpi0ClockSource(Clock::SPI_CLK_SRC_PLL);
+	clock.setSpi1ClockSource(Clock::SPI_CLK_SRC_PLL);
 }
 
 void initializeDma(void)

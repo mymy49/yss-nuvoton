@@ -377,7 +377,7 @@ public:
 	void enableAhb0Clock(uint32_t position, bool en = true);
 #endif	
 
-#if defined(__M251_SUBFAMILY) || defined(__M4xx_FAMILY)
+#if defined(__M4xx_FAMILY)
 	/**
 	 * @brief Enables or disables a clock gate on the AHB1 bus.
 	 *
@@ -407,7 +407,7 @@ public:
 	void enableApb1Clock(uint32_t position, bool en = true);
 #endif	
 
-#if defined(__M251_SUBFAMILY) || defined(__M4xx_FAMILY) || defined(__MA35H0_FAMILY)
+#if defined(__M4xx_FAMILY) || defined(__MA35H0_FAMILY)
 	/**
 	 * @brief Enables or disables a clock gate on the APB2 bus.
 	 *
@@ -416,6 +416,143 @@ public:
 	 */
 	void enableApb2Clock(uint32_t position, bool en = true);
 #endif	
+
+#if defined(__M251_SUBFAMILY)
+	/**
+	 * @brief Cortex-M23 SysTick external clock source enumeration for M251 (`CLK->CLKSEL0.STCLKSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum sysTickClkSrc_t
+	{
+		SYSTICK_CLK_SRC_HXT = 0,        ///< External high-speed crystal oscillator (HXT)
+		SYSTICK_CLK_SRC_LXT = 1,        ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+		SYSTICK_CLK_SRC_HXT_DIV2 = 2,   ///< HXT divided by 2
+		SYSTICK_CLK_SRC_HCLK_DIV2 = 3,  ///< HCLK divided by 2
+		SYSTICK_CLK_SRC_HIRC_DIV2 = 7   ///< HIRC divided by 2
+	};
+
+	/**
+	 * @brief Selects the Cortex-M23 SysTick external clock source (`CLK->CLKSEL0.STCLKSEL`).
+	 * @param[in] src Target SysTick clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning After `initializeYss()` has been called, this function must be called within `clock.lock()` and `clock.unlock()`. When `SysTick->CTRL.CLKSOURCE == 0`, the selected clock must not exceed `HCLK / 2`.
+	 * @note Modifies write-protected `CLK_CLKSEL0_STCLKSEL_Msk` via `unlockSecure()` / `lockSecure()`.
+	 * @pre Target clock source must be enabled and stable.
+	 * @post `CLK->CLKSEL0.STCLKSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setSysTickClockSource(sysTickClkSrc_t src);
+
+	/**
+	 * @brief USB Device (USBD) clock source enumeration for M251 (`CLK->CLKSEL0.USBDSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum usbdClkSrc_t
+	{
+		USBD_CLK_SRC_HIRC = 0,          ///< 48 MHz internal high-speed RC oscillator (HIRC)
+		USBD_CLK_SRC_PLL = 1            ///< PLL divided output (`PLL / (USBDIV + 1)`)
+	};
+
+	/**
+	 * @brief Selects the USB Device (USBD) clock source (`CLK->CLKSEL0.USBDSEL`).
+	 * @param[in] src Target USBD clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning After `initializeYss()` has been called, this function must be called within `clock.lock()` and `clock.unlock()`. Ensure the selected source supplies 48 MHz for USB full-speed operation.
+	 * @note Modifies write-protected `CLK_CLKSEL0_USBDSEL_Msk` via `unlockSecure()` / `lockSecure()`.
+	 * @pre Target clock source must be enabled and stable.
+	 * @post `CLK->CLKSEL0.USBDSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setUsbdClockSource(usbdClkSrc_t src);
+
+	/**
+	 * @brief Watchdog Timer (WDT) clock source enumeration for M251 (`CLK->CLKSEL1.WDTSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum wdtClkSrc_t
+	{
+		WDT_CLK_SRC_LXT = 1,            ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+		WDT_CLK_SRC_HCLK_DIV2048 = 2,   ///< HCLK divided by 2048
+		WDT_CLK_SRC_LIRC = 3            ///< Internal 38.4 kHz low-speed RC oscillator (LIRC)
+	};
+
+	/**
+	 * @brief Selects the Watchdog Timer (WDT) clock source (`CLK->CLKSEL1.WDTSEL`).
+	 * @param[in] src Target WDT clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning After `initializeYss()` has been called, this function must be called within `clock.lock()` and `clock.unlock()`. Forced to LIRC (`3`) when `CONFIG0[31]`, `CONFIG0[4]`, and `CONFIG0[3]` are all 1.
+	 * @note Modifies write-protected `CLK_CLKSEL1_WDTSEL_Msk` via `unlockSecure()` / `lockSecure()`.
+	 * @pre Target clock source must be enabled and stable.
+	 * @post `CLK->CLKSEL1.WDTSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setWdtClockSource(wdtClkSrc_t src);
+
+	/**
+	 * @brief Window Watchdog Timer (WWDT) clock source enumeration for M251 (`CLK->CLKSEL1.WWDTSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum wwdtClkSrc_t
+	{
+		WWDT_CLK_SRC_HCLK_DIV2048 = 2,  ///< HCLK divided by 2048
+		WWDT_CLK_SRC_LIRC = 3           ///< Internal 38.4 kHz low-speed RC oscillator (LIRC)
+	};
+
+	/**
+	 * @brief Selects the Window Watchdog Timer (WWDT) clock source (`CLK->CLKSEL1.WWDTSEL`).
+	 * @param[in] src Target WWDT clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning After `initializeYss()` has been called, this function must be called within `clock.lock()` and `clock.unlock()`.
+	 * @note Modifies write-protected `CLK_CLKSEL1_WWDTSEL_Msk` via `unlockSecure()` / `lockSecure()`.
+	 * @pre Target clock source must be enabled and stable.
+	 * @post `CLK->CLKSEL1.WWDTSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setWwdtClockSource(wwdtClkSrc_t src);
+
+	/**
+	 * @brief Clock Output (CLKO) clock source enumeration for M251 (`CLK->CLKSEL1.CLKOSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum clkoClkSrc_t
+	{
+		CLKO_CLK_SRC_HXT = 0,           ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		CLKO_CLK_SRC_LXT = 1,           ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+		CLKO_CLK_SRC_HCLK = 2,          ///< System HCLK
+		CLKO_CLK_SRC_HIRC = 3,          ///< 48 MHz internal high-speed RC oscillator (HIRC)
+		CLKO_CLK_SRC_LIRC = 4,          ///< 38.4 kHz internal low-speed RC oscillator (LIRC)
+		CLKO_CLK_SRC_MIRC = 5,          ///< 4 MHz internal medium-speed RC oscillator (MIRC)
+		CLKO_CLK_SRC_PLL = 6,           ///< PLL output clock
+		CLKO_CLK_SRC_SOF = 7            ///< Internal USB SOF synchronous clock
+	};
+
+	/**
+	 * @brief Selects the Clock Output (CLKO) clock source (`CLK->CLKSEL1.CLKOSEL`).
+	 * @param[in] src Target CLKO clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the current and target clock sources are running when switching.
+	 * @note Modifies `CLK_CLKSEL1_CLKOSEL_Msk`.
+	 * @pre Target clock source must be enabled and stable.
+	 * @post `CLK->CLKSEL1.CLKOSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setClkoClockSource(clkoClkSrc_t src);
+#endif
 
 #if defined(__MA35H0_FAMILY)
 	/**
@@ -428,23 +565,84 @@ public:
 		UART_CLK_SRC_HXT = 0,               ///< 24 MHz external high-speed crystal oscillator (HXT)
 		UART_CLK_SRC_SYSCLK_DIVIDED_BY_2    ///< SYSCLK1 divided by 2 (CLKSEL2 UARTxSEL = 01b)
 	};
+#elif defined(__M251_SUBFAMILY)
+	/**
+	 * @brief UART peripheral clock source enumeration for M251 (`CLK->CLKSEL1`, `CLK->CLKSEL3`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum uartClkSrc_t
+	{
+		UART_CLK_SRC_HXT = 0,               ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		UART_CLK_SRC_PLL = 1,               ///< PLL output clock
+		UART_CLK_SRC_LXT = 2,               ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+		UART_CLK_SRC_HIRC = 3,              ///< 48 MHz internal high-speed RC oscillator (HIRC)
+		UART_CLK_SRC_PCLK = 4,              ///< APB clock (PCLK0 for UART0/UART2, PCLK1 for UART1/UART3)
+		UART_CLK_SRC_PCLK0 = 4,             ///< Alias for `UART_CLK_SRC_PCLK` (UART0/UART2)
+		UART_CLK_SRC_PCLK1 = 4,             ///< Alias for `UART_CLK_SRC_PCLK` (UART1/UART3)
+		UART_CLK_SRC_LIRC = 5               ///< 38.4 kHz internal low-speed RC oscillator (LIRC)
+	};
 #endif	
 
-#if defined(__MA35H0_FAMILY)
+#if defined(__MA35H0_FAMILY) || defined(__M251_SUBFAMILY)
 	/**
-	 * @brief Selects the clock source for UART0 (`CLK->CLKSEL2.UART0SEL`).
+	 * @brief Selects the clock source for UART0 (`CLK->CLKSEL2.UART0SEL` on MA35H0, `CLK->CLKSEL1.UART0SEL` on M251).
 	 * @param[in] src Target UART clock source.
 	 * @return None.
 	 * @author Yoon-Ki Hong
-	 * @date 2026-12-27
+	 * @date 2026-12-29
 	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
-	 * @note Modifies `CLK_CLKSEL2_UART0SEL_Msk`.
+	 * @note Modifies `CLK_CLKSEL2_UART0SEL_Msk` (MA35H0) or `CLK_CLKSEL1_UART0SEL_Msk` (M251).
 	 * @pre Target clock source must be running and stable.
 	 * @post UART0 clock source field is updated to `src`.
 	 * @deprecated None.
 	 */
 	void setUart0ClockSource(uartClkSrc_t src);
 #endif	
+
+#if defined(__M251_SUBFAMILY)
+	/**
+	 * @brief Selects the clock source for UART1 (`CLK->CLKSEL1.UART1SEL`).
+	 * @param[in] src Target UART clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL1_UART1SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post UART1 clock source field is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setUart1ClockSource(uartClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for UART2 (`CLK->CLKSEL3.UART2SEL`).
+	 * @param[in] src Target UART clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL3_UART2SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post UART2 clock source field is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setUart2ClockSource(uartClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for UART3 (`CLK->CLKSEL3.UART3SEL`).
+	 * @param[in] src Target UART clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL3_UART3SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post UART3 clock source field is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setUart3ClockSource(uartClkSrc_t src);
+#endif
 
 #if defined(__MA35H0_FAMILY)
 	/**
@@ -494,6 +692,343 @@ public:
 	void setUart6ClockSource(uartClkSrc_t src);
 #endif	
 
+#if defined(__M251_SUBFAMILY)
+	error_t setAdcClockFrequency(uint32_t freq);
+
+	uint32_t getAdcClockFrequency();
+
+	/**
+	 * @brief Timer peripheral clock source enumeration for M251 (`CLK->CLKSEL1.TMRxSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum timerClkSrc_t
+	{
+		TIMER_CLK_SRC_HXT = 0,          ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		TIMER_CLK_SRC_LXT = 1,          ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+		TIMER_CLK_SRC_PCLK = 2,         ///< APB clock (PCLK0 for TIMER0/TIMER1, PCLK1 for TIMER2/TIMER3)
+		TIMER_CLK_SRC_PCLK0 = 2,        ///< Alias for `TIMER_CLK_SRC_PCLK` (TIMER0/TIMER1)
+		TIMER_CLK_SRC_PCLK1 = 2,        ///< Alias for `TIMER_CLK_SRC_PCLK` (TIMER2/TIMER3)
+		TIMER_CLK_SRC_Tx_PIN = 3,       ///< External clock from T0~T3 pin
+		TIMER_CLK_SRC_LIRC = 5,         ///< 38.4 kHz internal low-speed RC oscillator (LIRC)
+		TIMER_CLK_SRC_HIRC = 7          ///< 48 MHz internal high-speed RC oscillator (HIRC)
+	};
+
+	/**
+	 * @brief Selects the clock source for TIMER0 (`CLK->CLKSEL1.TMR0SEL`).
+	 * @param[in] src Target TIMER0 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL1_TMR0SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL1.TMR0SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setTimer0ClockSource(timerClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for TIMER1 (`CLK->CLKSEL1.TMR1SEL`).
+	 * @param[in] src Target TIMER1 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL1_TMR1SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL1.TMR1SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setTimer1ClockSource(timerClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for TIMER2 (`CLK->CLKSEL1.TMR2SEL`).
+	 * @param[in] src Target TIMER2 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL1_TMR2SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL1.TMR2SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setTimer2ClockSource(timerClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for TIMER3 (`CLK->CLKSEL1.TMR3SEL`).
+	 * @param[in] src Target TIMER3 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL1_TMR3SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL1.TMR3SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setTimer3ClockSource(timerClkSrc_t src);
+
+	/**
+	 * @brief PWM peripheral clock source enumeration for M251 (`CLK->CLKSEL2.PWMxSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum pwmClkSrc_t
+	{
+		PWM_CLK_SRC_PLL = 0,            ///< PLL output clock
+		PWM_CLK_SRC_PCLK = 1,           ///< APB clock (PCLK0 for PWM0, PCLK1 for PWM1)
+		PWM_CLK_SRC_PCLK0 = 1,          ///< Alias for `PWM_CLK_SRC_PCLK` (PWM0)
+		PWM_CLK_SRC_PCLK1 = 1           ///< Alias for `PWM_CLK_SRC_PCLK` (PWM1)
+	};
+
+	/**
+	 * @brief Selects the clock source for PWM0 (`CLK->CLKSEL2.PWM0SEL`).
+	 * @param[in] src Target PWM0 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure the target clock source is enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_PWM0SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.PWM0SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setPwm0ClockSource(pwmClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for PWM1 (`CLK->CLKSEL2.PWM1SEL`).
+	 * @param[in] src Target PWM1 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure the target clock source is enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_PWM1SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.PWM1SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setPwm1ClockSource(pwmClkSrc_t src);
+
+	/**
+	 * @brief QSPI peripheral clock source enumeration for M251 (`CLK->CLKSEL2.QSPI0SEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum qspiClkSrc_t
+	{
+		QSPI_CLK_SRC_HXT = 0,           ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		QSPI_CLK_SRC_PLL = 1,           ///< PLL output clock
+		QSPI_CLK_SRC_PCLK0 = 2,         ///< APB0 clock (PCLK0)
+		QSPI_CLK_SRC_HIRC = 3           ///< 48 MHz internal high-speed RC oscillator (HIRC)
+	};
+
+	/**
+	 * @brief Selects the clock source for QSPI0 (`CLK->CLKSEL2.QSPI0SEL`).
+	 * @param[in] src Target QSPI0 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_QSPI0SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.QSPI0SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setQspi0ClockSource(qspiClkSrc_t src);
+
+	/**
+	 * @brief SPI peripheral clock source enumeration for M251 (`CLK->CLKSEL2.SPIxSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum spiClkSrc_t
+	{
+		SPI_CLK_SRC_HXT = 0,            ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		SPI_CLK_SRC_PLL = 1,            ///< PLL output clock
+		SPI_CLK_SRC_PCLK = 2,           ///< APB clock (PCLK1 for SPI0, PCLK0 for SPI1)
+		SPI_CLK_SRC_PCLK0 = 2,          ///< Alias for `SPI_CLK_SRC_PCLK` (SPI1)
+		SPI_CLK_SRC_PCLK1 = 2,          ///< Alias for `SPI_CLK_SRC_PCLK` (SPI0)
+		SPI_CLK_SRC_HIRC = 3            ///< 48 MHz internal high-speed RC oscillator (HIRC)
+	};
+
+	/**
+	 * @brief Selects the clock source for SPI0 (`CLK->CLKSEL2.SPI0SEL`).
+	 * @param[in] src Target SPI0 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_SPI0SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.SPI0SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setSpi0ClockSource(spiClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for SPI1 (`CLK->CLKSEL2.SPI1SEL`).
+	 * @param[in] src Target SPI1 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_SPI1SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.SPI1SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setSpi1ClockSource(spiClkSrc_t src);
+
+	/**
+	 * @brief BPWM peripheral clock source enumeration for M251 (`CLK->CLKSEL2.BPWMxSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum bpwmClkSrc_t
+	{
+		BPWM_CLK_SRC_PLL = 0,           ///< PLL output clock
+		BPWM_CLK_SRC_PCLK = 1,          ///< APB clock (PCLK0 for BPWM0, PCLK1 for BPWM1)
+		BPWM_CLK_SRC_PCLK0 = 1,         ///< Alias for `BPWM_CLK_SRC_PCLK` (BPWM0)
+		BPWM_CLK_SRC_PCLK1 = 1          ///< Alias for `BPWM_CLK_SRC_PCLK` (BPWM1)
+	};
+
+	/**
+	 * @brief Selects the clock source for BPWM0 (`CLK->CLKSEL2.BPWM0SEL`).
+	 * @param[in] src Target BPWM0 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure the target clock source is enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_BPWM0SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.BPWM0SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setBpwm0ClockSource(bpwmClkSrc_t src);
+
+	/**
+	 * @brief Selects the clock source for BPWM1 (`CLK->CLKSEL2.BPWM1SEL`).
+	 * @param[in] src Target BPWM1 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure the target clock source is enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_BPWM1SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.BPWM1SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setBpwm1ClockSource(bpwmClkSrc_t src);
+
+	/**
+	 * @brief LCD controller clock source enumeration for M251 (`CLK->CLKSEL2.LCDSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum lcdClkSrc_t
+	{
+		LCD_CLK_SRC_LIRC = 0,           ///< 38.4 kHz internal low-speed RC oscillator (LIRC)
+		LCD_CLK_SRC_LXT = 1             ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+	};
+
+	/**
+	 * @brief Selects the LCD controller clock source (`CLK->CLKSEL2.LCDSEL`).
+	 * @param[in] src Target LCD clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Only applicable to M251 family parts equipped with an LCD controller (e.g., M254/M256/M258).
+	 * @note Modifies `CLK_CLKSEL2_LCDSEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.LCDSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setLcdClockSource(lcdClkSrc_t src);
+
+	/**
+	 * @brief LCD charge pump clock source enumeration for M251 (`CLK->CLKSEL2.LCDCPSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum lcdCpClkSrc_t
+	{
+		LCDCP_CLK_SRC_MIRC1P2M = 0,     ///< 1.2 MHz MIRC clock (MIRC1P2M)
+		LCDCP_CLK_SRC_MIRC = 1          ///< 4 MHz internal medium-speed RC oscillator (MIRC)
+	};
+
+	/**
+	 * @brief Selects the LCD charge pump clock source (`CLK->CLKSEL2.LCDCPSEL`).
+	 * @param[in] src Target LCD charge pump clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Only applicable to M251 family parts equipped with an LCD charge pump.
+	 * @note Modifies `CLK_CLKSEL2_LCDCPSEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.LCDCPSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setLcdCpClockSource(lcdCpClkSrc_t src);
+
+	/**
+	 * @brief Programmable Serial I/O (PSIO) clock source enumeration for M251 (`CLK->CLKSEL2.PSIOSEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum psioClkSrc_t
+	{
+		PSIO_CLK_SRC_HXT = 0,           ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		PSIO_CLK_SRC_LXT = 1,           ///< External 32.768 kHz low-speed crystal oscillator (LXT)
+		PSIO_CLK_SRC_PCLK1 = 2,         ///< APB1 clock (PCLK1)
+		PSIO_CLK_SRC_PLL = 3,           ///< PLL output clock
+		PSIO_CLK_SRC_LIRC = 4,          ///< 38.4 kHz internal low-speed RC oscillator (LIRC)
+		PSIO_CLK_SRC_HIRC = 7           ///< 48 MHz internal high-speed RC oscillator (HIRC)
+	};
+
+	/**
+	 * @brief Selects the Programmable Serial I/O (PSIO) clock source (`CLK->CLKSEL2.PSIOSEL`).
+	 * @param[in] src Target PSIO clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL2_PSIOSEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL2.PSIOSEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setPsioClockSource(psioClkSrc_t src);
+
+	/**
+	 * @brief Smart Card (SC) peripheral clock source enumeration for M251 (`CLK->CLKSEL3.SC0SEL`).
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 */
+	enum scClkSrc_t
+	{
+		SC_CLK_SRC_HXT = 0,             ///< External 4~32 MHz high-speed crystal oscillator (HXT)
+		SC_CLK_SRC_PLL = 1,             ///< PLL output clock
+		SC_CLK_SRC_PCLK0 = 2,           ///< APB0 clock (PCLK0)
+		SC_CLK_SRC_HIRC = 3             ///< 48 MHz internal high-speed RC oscillator (HIRC)
+	};
+
+	/**
+	 * @brief Selects the Smart Card 0 (SC0) clock source (`CLK->CLKSEL3.SC0SEL`).
+	 * @param[in] src Target SC0 clock source.
+	 * @return None.
+	 * @author Yoon-Ki Hong
+	 * @date 2026-12-29
+	 * @warning Ensure both the currently selected and newly selected clock sources are enabled and stable before switching.
+	 * @note Modifies `CLK_CLKSEL3_SC0SEL_Msk`.
+	 * @pre Target clock source must be running and stable.
+	 * @post `CLK->CLKSEL3.SC0SEL` is updated to `src`.
+	 * @deprecated None.
+	 */
+	void setSc0ClockSource(scClkSrc_t src);
+#endif
+
 #if defined(__M251_SUBFAMILY) || defined(__M4xx_FAMILY)
 	/**
 	 * @brief Enters Power Down mode.
@@ -527,7 +1062,7 @@ public:
 	void enableDdrControllerCoreClockGating(bool en);
 #endif	
 
-#if defined(__MA35H0_FAMILY)
+#if defined(__MA35H0_FAMILY) || defined(__M251_SUBFAMILY)
 	/**
 	 * @brief Asserts or de-asserts a peripheral reset bit in `SYS->IPRST0`.
 	 * @param[in] position Zero-based bit position in `SYS->IPRST0` (valid range: 0 ~ 30).
@@ -544,7 +1079,7 @@ public:
 	error_t setIpRst0(uint8_t position, bool en);
 #endif
 
-#if defined(__MA35H0_FAMILY)
+#if defined(__MA35H0_FAMILY) || defined(__M251_SUBFAMILY)
 	/**
 	 * @brief Asserts or de-asserts a peripheral reset bit in `SYS->IPRST1`.
 	 * @param[in] position Zero-based bit position in `SYS->IPRST1` (valid range: 0 ~ 30).
@@ -561,7 +1096,7 @@ public:
 	error_t setIpRst1(uint8_t position, bool en);
 #endif
 
-#if defined(__MA35H0_FAMILY)
+#if defined(__MA35H0_FAMILY) || defined(__M251_SUBFAMILY)
 	/**
 	 * @brief Asserts or de-asserts a peripheral reset bit in `SYS->IPRST2`.
 	 * @param[in] position Zero-based bit position in `SYS->IPRST2` (currently guarded to 0 ~ 30).

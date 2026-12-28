@@ -64,6 +64,8 @@
 #define FVCO_MAX_FREQ	100000000
 #define FOUT_MIN_FREQ	 16000000
 #define FOUT_MAX_FREQ	100000000
+#define ADC_MAX_FREQ	14000000
+#define ADC_MIN_FREQ	4000000
 #elif defined(__M25x_FAMILY)
 #define MAX_HCLK_FREQ	 48000000
 #define MAX_PCLK0_FREQ	 48000000
@@ -82,6 +84,32 @@
 
 static uint32_t gHxtFreq __attribute__((section(".non_init")));
 
+/**
+ * @details Writes the three-step unlock key sequence (`0x59` -> `0x16` -> `0x88`) to `SYS->RLKTZS`
+ *          to disable write protection on TrustZone Secure (TZS) system and clock registers.
+ * @see Clock::lockSecure()
+ * @todo None.
+ * @bug 없음. (호출자는 시퀀스 실행 중 인터럽트 마스킹 등으로 다른 주소 쓰기가 끼어들지 않도록 보장해야 합니다.)
+ */
+void Clock::unlockSecure()
+{
+    SYS->REGLCTL = 0x59UL;
+    SYS->REGLCTL = 0x16UL;
+    SYS->REGLCTL = 0x88UL;
+}
+
+/**
+ * @details Writes `0x00` to `SYS->RLKTZS` to re-enable write protection on TrustZone Secure (TZS)
+ *          system and clock registers.
+ * @see Clock::unlockSecure()
+ * @todo None.
+ * @bug 없음.
+ */
+void Clock::lockSecure()
+{
+    SYS->REGLCTL = 0x00UL;
+}
+
 error_t Clock::enableHxt(uint32_t hseHz)
 {
 	if(hseHz > MAX_HXT_FREQ || hseHz < MIN_HXT_FREQ)
@@ -93,9 +121,7 @@ error_t Clock::enableHxt(uint32_t hseHz)
 	PF->MODE &= ~(GPIO_MODE_MODE2_Msk | GPIO_MODE_MODE3_Msk);	
 	
 	// Register Unlock sequence
-	SYS->REGLCTL = 0x59;
-	SYS->REGLCTL = 0x16;
-	SYS->REGLCTL = 0x88;
+	unlockSecure();
 
 #if defined(__M251_SUBFAMILY)
 	// HXT Gain Settings
@@ -137,13 +163,13 @@ error_t Clock::enableHxt(uint32_t hseHz)
 		if (CLK->STATUS & CLK_STATUS_HXTSTB_Msk)
 		{
 			// Register Lock
-			SYS->REGLCTL = 0x00;
+			lockSecure();
 			return error_t::ERROR_NONE;
 		}
 	}
 
 	// Register Lock
-	SYS->REGLCTL = 0x00;
+	lockSecure();
 	return error_t::TIMEOUT;
 }
 
@@ -263,9 +289,7 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 		return error_t::WRONG_CLOCK_FREQUENCY;
 	
 	// Register Unlock sequence
-	SYS->REGLCTL = 0x59;
-	SYS->REGLCTL = 0x16;
-	SYS->REGLCTL = 0x88;
+	unlockSecure();
 	
 	reg &= ~(CLK_PLLCTL_BP_Msk | CLK_PLLCTL_OE_Msk | CLK_PLLCTL_OUTDIV_Msk | CLK_PLLCTL_INDIV_Msk | CLK_PLLCTL_FBDIV_Msk | CLK_PLLCTL_PLLSRC_Msk);
 	reg |= (indiv << CLK_PLLCTL_INDIV_Pos) | (fbdiv << CLK_PLLCTL_FBDIV_Pos) | (outdiv << CLK_PLLCTL_OUTDIV_Pos) | (src << CLK_PLLCTL_PLLSRC_Pos);
@@ -278,13 +302,13 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 		if (CLK->STATUS & CLK_STATUS_PLLSTB_Msk)
 		{
 			// Register Lock
-			SYS->REGLCTL = 0x00;
+			lockSecure();
 			return error_t::ERROR_NONE;
 		}
 	}
 
 	// Register Lock
-	SYS->REGLCTL = 0x00;
+	lockSecure();
 
 	return error_t::TIMEOUT;
 }
@@ -413,9 +437,7 @@ error_t Clock::setHclkClockSource(hclkSrc_t src, uint8_t hclkDiv, uint8_t pclk0D
 		return error_t::WRONG_CLOCK_FREQUENCY;
 
 	// Register Unlock sequence
-	SYS->REGLCTL = 0x59;
-	SYS->REGLCTL = 0x16;
-	SYS->REGLCTL = 0x88;
+	unlockSecure();
 
 #if defined(__M480_FAMILY)
 	FMC->CYCCTL = clk / 27000000 + 1;
@@ -446,7 +468,7 @@ error_t Clock::setHclkClockSource(hclkSrc_t src, uint8_t hclkDiv, uint8_t pclk0D
 	CLK->CLKSEL0 = reg;
 
 	// Register Lock
-	SYS->REGLCTL = 0x00;
+	lockSecure();
 		
 	return error_t::ERROR_NONE;
 }
@@ -461,59 +483,49 @@ void Clock::enableAhb0Clock(uint32_t position, bool en)
 		CLK->AHBCLK0 &= ~(1 << position);		
 	__enable_irq();
 #elif defined(__M480_FAMILY) || defined(__M43x_SUBFAMILY) || defined(__M25x_FAMILY)
-	__disable_irq();	
-	if(en)
-		CLK->AHBCLK |= 1 << position;
-	else
-		CLK->AHBCLK &= ~(1 << position);		
-	__enable_irq();
+	setBitData(CLK->AHBCLK, en, position);
 #endif
 }
 
+#if defined(__M4xx_FAMILY)
 void Clock::enableAhb1Clock(uint32_t position, bool en)
 {
-#if defined(__M46x_SUBFAMILY)
-	__disable_irq();	
-	if(en)
-		CLK->AHBCLK1 |= 1 << position;
-	else
-		CLK->AHBCLK1 &= ~(1 << position);		
-	__enable_irq();
-#elif defined(__M480_FAMILY) || defined(__M43x_SUBFAMILY) || defined(__M25x_FAMILY)
-#endif
+	setBitData(CLK->AHBCLK1, en, position);
 }
+#endif
 
 void Clock::enableApb0Clock(uint32_t position, bool en)
 {
 	__disable_irq();	
-	if(en)
-		CLK->APBCLK0 |= 1 << position;
-	else
-		CLK->APBCLK0 &= ~(1 << position);		
+	switch(position)
+	{
+	case 0 :
+		unlockSecure();
+		break;
+	}
+
+	setBitData(CLK->APBCLK0, en, position);
+
+	switch(position)
+	{
+	case 0 :
+		lockSecure();
+		break;
+	}
 	__enable_irq();
 }
 
 void Clock::enableApb1Clock(uint32_t position, bool en)
 {
-	__disable_irq();	
-	if(en)
-		CLK->APBCLK1 |= 1 << position;
-	else
-		CLK->APBCLK1 &= ~(1 << position);		
-	__enable_irq();
+	setBitData(CLK->APBCLK1, en, position);
 }
 
+#if defined(__M4xx_FAMILY) || defined(__MA35H0_FAMILY)
 void Clock::enableApb2Clock(uint32_t position, bool en)
 {
-#if defined(__M46x_SUBFAMILY)
-	__disable_irq();	
-	if(en)
-		CLK->APBCLK2 |= 1 << position;
-	else
-		CLK->APBCLK2 &= ~(1 << position);		
-	__enable_irq();
-#endif
+	setBitData(CLK->APBCLK2, en, position);
 }
+#endif
 
 uint32_t Clock::getHclkClockFrequency(void)
 {
@@ -599,14 +611,12 @@ void Clock::enterPowerDownMode(void)
 error_t Clock::enableLirc(bool en)
 {
 	// Register Unlock sequence
-	SYS->REGLCTL = 0x59;
-	SYS->REGLCTL = 0x16;
-	SYS->REGLCTL = 0x88;
+	unlockSecure();
 	
 	setBitData(CLK->PWRCTL, en, CLK_PWRCTL_LIRCEN_Pos);
 	
 	// Register Lock
-	SYS->REGLCTL = 0x00;
+	lockSecure();
 	
 	if(en)
 	{
@@ -621,14 +631,12 @@ error_t Clock::enableLirc(bool en)
 error_t Clock::enableMirc(bool en)
 {
 	// Register Unlock sequence
-	SYS->REGLCTL = 0x59;
-	SYS->REGLCTL = 0x16;
-	SYS->REGLCTL = 0x88;
+	unlockSecure();
 	
 	setBitData(CLK->PWRCTL, en, CLK_PWRCTL_MIRCEN_Pos);
 	
 	// Register Lock
-	SYS->REGLCTL = 0x00;
+	lockSecure();
 	
 	if(en)
 	{
@@ -643,14 +651,12 @@ error_t Clock::enableMirc(bool en)
 error_t Clock::enableHirc(bool en)
 {
 	// Register Unlock sequence
-	SYS->REGLCTL = 0x59;
-	SYS->REGLCTL = 0x16;
-	SYS->REGLCTL = 0x88;
+	unlockSecure();
 	
 	setBitData(CLK->PWRCTL, en, CLK_PWRCTL_HIRCEN_Pos);
 	
 	// Register Lock
-	SYS->REGLCTL = 0x00;
+	lockSecure();
 	
 	if(en)
 	{
@@ -661,6 +667,441 @@ error_t Clock::enableHirc(bool en)
 	return error_t::ERROR_NONE;
 }
 
+#if defined(__M251_SUBFAMILY)
+/**
+ * @details Unlocks write-protected registers via `unlockSecure()`, writes `src` into
+ *          `CLK->CLKSEL0.STCLKSEL`, and re-locks registers via `lockSecure()`.
+ *          After `initializeYss()` is called, callers must surround this call with
+ *          `clock.lock()` and `clock.unlock()` for thread safety.
+ * @see Clock::setHclkClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setSysTickClockSource(sysTickClkSrc_t src)
+{
+	// Unlock write-protected CLKSEL0, update STCLKSEL, and re-lock.
+	// Callers must hold clock.lock() / clock.unlock() after initializeYss().
+	unlockSecure();
+	setFieldData(CLK->CLKSEL0, CLK_CLKSEL0_STCLKSEL_Msk, src, CLK_CLKSEL0_STCLKSEL_Pos);
+	lockSecure();
+}
+
+/**
+ * @details Unlocks write-protected registers via `unlockSecure()`, writes `src` into
+ *          `CLK->CLKSEL0.USBDSEL`, and re-locks registers via `lockSecure()`.
+ *          After `initializeYss()` is called, callers must surround this call with
+ *          `clock.lock()` and `clock.unlock()` for thread safety.
+ * @see Clock::setSysTickClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setUsbdClockSource(usbdClkSrc_t src)
+{
+	// Unlock write-protected CLKSEL0, update USBDSEL, and re-lock.
+	// Callers must hold clock.lock() / clock.unlock() after initializeYss().
+	unlockSecure();
+	setFieldData(CLK->CLKSEL0, CLK_CLKSEL0_USBDSEL_Msk, src, CLK_CLKSEL0_USBDSEL_Pos);
+	lockSecure();
+}
+
+/**
+ * @details Unlocks write-protected registers via `unlockSecure()`, writes `src` into
+ *          `CLK->CLKSEL1.WDTSEL`, and re-locks registers via `lockSecure()`.
+ *          After `initializeYss()` is called, callers must surround this call with
+ *          `clock.lock()` and `clock.unlock()` for thread safety.
+ * @see Clock::setWwdtClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setWdtClockSource(wdtClkSrc_t src)
+{
+	// Unlock write-protected CLKSEL1, update WDTSEL, and re-lock.
+	// Callers must hold clock.lock() / clock.unlock() after initializeYss().
+	unlockSecure();
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_WDTSEL_Msk, src, CLK_CLKSEL1_WDTSEL_Pos);
+	lockSecure();
+}
+
+/**
+ * @details Unlocks write-protected registers via `unlockSecure()`, writes `src` into
+ *          `CLK->CLKSEL1.WWDTSEL`, and re-locks registers via `lockSecure()`.
+ *          After `initializeYss()` is called, callers must surround this call with
+ *          `clock.lock()` and `clock.unlock()` for thread safety.
+ * @see Clock::setWdtClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setWwdtClockSource(wwdtClkSrc_t src)
+{
+	// Unlock write-protected CLKSEL1, update WWDTSEL, and re-lock.
+	// Callers must hold clock.lock() / clock.unlock() after initializeYss().
+	unlockSecure();
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_WWDTSEL_Msk, src, CLK_CLKSEL1_WWDTSEL_Pos);
+	lockSecure();
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.CLKOSEL` using `setFieldData()`.
+ * @see Clock::setSysTickClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setClkoClockSource(clkoClkSrc_t src)
+{
+	// Update CLKO clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_CLKOSEL_Msk, src, CLK_CLKSEL1_CLKOSEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.TMR0SEL` using `setFieldData()`.
+ * @see Clock::setTimer1ClockSource(), Clock::setTimer2ClockSource(), Clock::setTimer3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setTimer0ClockSource(timerClkSrc_t src)
+{
+	// Update TIMER0 clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_TMR0SEL_Msk, src, CLK_CLKSEL1_TMR0SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.TMR1SEL` using `setFieldData()`.
+ * @see Clock::setTimer0ClockSource(), Clock::setTimer2ClockSource(), Clock::setTimer3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setTimer1ClockSource(timerClkSrc_t src)
+{
+	// Update TIMER1 clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_TMR1SEL_Msk, src, CLK_CLKSEL1_TMR1SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.TMR2SEL` using `setFieldData()`.
+ * @see Clock::setTimer0ClockSource(), Clock::setTimer1ClockSource(), Clock::setTimer3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setTimer2ClockSource(timerClkSrc_t src)
+{
+	// Update TIMER2 clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_TMR2SEL_Msk, src, CLK_CLKSEL1_TMR2SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.TMR3SEL` using `setFieldData()`.
+ * @see Clock::setTimer0ClockSource(), Clock::setTimer1ClockSource(), Clock::setTimer2ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setTimer3ClockSource(timerClkSrc_t src)
+{
+	// Update TIMER3 clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_TMR3SEL_Msk, src, CLK_CLKSEL1_TMR3SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.UART0SEL` using `setFieldData()`.
+ * @see Clock::setUart1ClockSource(), Clock::setUart2ClockSource(), Clock::setUart3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setUart0ClockSource(uartClkSrc_t src)
+{
+	// Update UART0 clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_UART0SEL_Msk, src, CLK_CLKSEL1_UART0SEL_Pos);	
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL1.UART1SEL` using `setFieldData()`.
+ * @see Clock::setUart0ClockSource(), Clock::setUart2ClockSource(), Clock::setUart3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setUart1ClockSource(uartClkSrc_t src)
+{
+	// Update UART1 clock source field in CLKSEL1
+	setFieldData(CLK->CLKSEL1, CLK_CLKSEL1_UART1SEL_Msk, src, CLK_CLKSEL1_UART1SEL_Pos);	
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL3.UART2SEL` using `setFieldData()`.
+ * @see Clock::setUart0ClockSource(), Clock::setUart1ClockSource(), Clock::setUart3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setUart2ClockSource(uartClkSrc_t src)
+{
+	// Update UART2 clock source field in CLKSEL3
+	setFieldData(CLK->CLKSEL3, CLK_CLKSEL3_UART2SEL_Msk, src, CLK_CLKSEL3_UART2SEL_Pos);	
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL3.UART3SEL` using `setFieldData()`.
+ * @see Clock::setUart0ClockSource(), Clock::setUart1ClockSource(), Clock::setUart2ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setUart3ClockSource(uartClkSrc_t src)
+{
+	// Update UART3 clock source field in CLKSEL3
+	setFieldData(CLK->CLKSEL3, CLK_CLKSEL3_UART3SEL_Msk, src, CLK_CLKSEL3_UART3SEL_Pos);	
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.PWM0SEL` using `setFieldData()`.
+ * @see Clock::setPwm1ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setPwm0ClockSource(pwmClkSrc_t src)
+{
+	// Update PWM0 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_PWM0SEL_Msk, src, CLK_CLKSEL2_PWM0SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.PWM1SEL` using `setFieldData()`.
+ * @see Clock::setPwm0ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setPwm1ClockSource(pwmClkSrc_t src)
+{
+	// Update PWM1 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_PWM1SEL_Msk, src, CLK_CLKSEL2_PWM1SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.QSPI0SEL` using `setFieldData()`.
+ * @see Clock::setSpi0ClockSource(), Clock::setSpi1ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setQspi0ClockSource(qspiClkSrc_t src)
+{
+	// Update QSPI0 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_QSPI0SEL_Msk, src, CLK_CLKSEL2_QSPI0SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.SPI0SEL` using `setFieldData()`.
+ * @see Clock::setSpi1ClockSource(), Clock::setQspi0ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setSpi0ClockSource(spiClkSrc_t src)
+{
+	// Update SPI0 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_SPI0SEL_Msk, src, CLK_CLKSEL2_SPI0SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.SPI1SEL` using `setFieldData()`.
+ * @see Clock::setSpi0ClockSource(), Clock::setQspi0ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setSpi1ClockSource(spiClkSrc_t src)
+{
+	// Update SPI1 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_SPI1SEL_Msk, src, CLK_CLKSEL2_SPI1SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.BPWM0SEL` using `setFieldData()`.
+ * @see Clock::setBpwm1ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setBpwm0ClockSource(bpwmClkSrc_t src)
+{
+	// Update BPWM0 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_BPWM0SEL_Msk, src, CLK_CLKSEL2_BPWM0SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.BPWM1SEL` using `setFieldData()`.
+ * @see Clock::setBpwm0ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setBpwm1ClockSource(bpwmClkSrc_t src)
+{
+	// Update BPWM1 clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_BPWM1SEL_Msk, src, CLK_CLKSEL2_BPWM1SEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.LCDSEL` using `setFieldData()`.
+ * @see Clock::setLcdCpClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setLcdClockSource(lcdClkSrc_t src)
+{
+	// Update LCD controller clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_LCDSEL_Msk, src, CLK_CLKSEL2_LCDSEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.LCDCPSEL` using `setFieldData()`.
+ * @see Clock::setLcdClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setLcdCpClockSource(lcdCpClkSrc_t src)
+{
+	// Update LCD charge pump clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_LCDCPSEL_Msk, src, CLK_CLKSEL2_LCDCPSEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL2.PSIOSEL` using `setFieldData()`.
+ * @see Clock::setSc0ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setPsioClockSource(psioClkSrc_t src)
+{
+	// Update PSIO clock source field in CLKSEL2
+	setFieldData(CLK->CLKSEL2, CLK_CLKSEL2_PSIOSEL_Msk, src, CLK_CLKSEL2_PSIOSEL_Pos);
+}
+
+/**
+ * @details Writes `src` into `CLK->CLKSEL3.SC0SEL` using `setFieldData()`.
+ * @see Clock::setUart2ClockSource(), Clock::setUart3ClockSource()
+ * @todo None.
+ * @bug None.
+ */
+void Clock::setSc0ClockSource(scClkSrc_t src)
+{
+	// Update Smart Card 0 (SC0) clock source field in CLKSEL3
+	setFieldData(CLK->CLKSEL3, CLK_CLKSEL3_SC0SEL_Msk, src, CLK_CLKSEL3_SC0SEL_Pos);
+}
+#endif
+
+error_t Clock::setIpRst0(uint8_t position, bool en)
+{
+	if (position > 30)
+		return error_t::OUT_OF_RANGE;
+
+	unlockSecure();
+	setBitData(SYS->IPRST0, en, position);
+	__DSB();
+	lockSecure();
+
+	// On reset release, wait until hardware clears the bit (e.g., MCTLPRST takes 128 PCLKs).
+	if(!en)
+	{
+		for(uint32_t i = 0; i < 1000000UL; i++)
+		{
+			if(!getBitData(SYS->IPRST0, position))
+				return error_t::ERROR_NONE;
+		}
+		return error_t::TIMEOUT;
+	}
+
+	return error_t::ERROR_NONE;
+}
+
+error_t Clock::setIpRst1(uint8_t position, bool en)
+{
+	if (position > 30)
+		return error_t::OUT_OF_RANGE;
+
+	setBitData(SYS->IPRST1, en, position);
+	__DSB();
+
+	// On reset release, wait until hardware clears the bit (e.g., MCTLPRST takes 128 PCLKs).
+	if(!en)
+	{
+		for(uint32_t i = 0; i < 1000000UL; i++)
+		{
+			if(!getBitData(SYS->IPRST1, position))
+				return error_t::ERROR_NONE;
+		}
+		return error_t::TIMEOUT;
+	}
+
+	return error_t::ERROR_NONE;
+}
+
+error_t Clock::setIpRst2(uint8_t position, bool en)
+{
+	if (position > 30)
+		return error_t::OUT_OF_RANGE;
+
+	setBitData(SYS->IPRST2, en, position);
+	__DSB();
+
+	// On reset release, wait until hardware clears the bit (e.g., MCTLPRST takes 128 PCLKs).
+	if(!en)
+	{
+		for(uint32_t i = 0; i < 1000000UL; i++)
+		{
+			if(!getBitData(SYS->IPRST2, position))
+				return error_t::ERROR_NONE;
+		}
+		return error_t::TIMEOUT;
+	}
+
+	return error_t::ERROR_NONE;
+}
+
+error_t Clock::setAdcClockFrequency(uint32_t freq)
+{
+	if(freq > ADC_MAX_FREQ)
+		return error_t::WRONG_CLOCK_FREQUENCY;
+
+	uint32_t clk = getApb1ClockFrequency();
+	uint32_t div;
+
+	div = (clk + freq - 1) / freq;
+	if(div == 0)
+		return error_t::WRONG_CONFIG;
+	div--;
+	
+	clk /= div + 1;
+	if(clk < ADC_MIN_FREQ)
+		return error_t::WRONG_CLOCK_FREQUENCY;
+	
+	setFieldData(CLK->CLKDIV0, CLK_CLKDIV0_EADCDIV_Msk, div, CLK_CLKDIV0_EADCDIV_Pos);
+	
+	return error_t::ERROR_NONE;	
+}
+
+uint32_t Clock::getAdcClockFrequency()
+{
+	return (uint32_t)getApb1ClockFrequency() / ((uint32_t)getFieldData(CLK->CLKDIV0, CLK_CLKDIV0_EADCDIV_Msk, CLK_CLKDIV0_EADCDIV_Pos) + 1);
+}
+
+//uint32_t Clock::getAdcMaxClockFrequency()
+//{
+//	return ADC_MAX_FREQ;
+//}
+
+//uint32_t Clock::getAdcMinClockFrequency()
+//{
+//	return ADC_MIN_FREQ;
+//}
+
+//error_t Clock::setAdcClockDivide(uint32_t div)
+//{
+//	if(div > 0xFF)
+//		return error_t::WRONG_CONFIG;
+
+//	uint32_t clk = getAdcClockSourceFrequency();
+
+//	clk /= div + 1;
+
+//	if(clk < ADC_MIN_FREQ || clk > ADC_MAX_FREQ)
+//		return error_t::WRONG_CLOCK_FREQUENCY;
+	
+//	setFieldData(CLK->CLKDIV0, CLK_CLKDIV0_EADCDIV_Msk, div, CLK_CLKDIV0_EADCDIV_Pos);
+	
+//	return error_t::ERROR_NONE;
+//}
 
 #endif
 
