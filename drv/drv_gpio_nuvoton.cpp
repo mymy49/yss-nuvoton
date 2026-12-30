@@ -41,7 +41,7 @@ Gpio::Gpio(const Drv::setup_t drvSetup, const setup_t setup) : Drv(drvSetup)
 error_t Gpio::setAsOutput(uint8_t pin, otype_t otype, slewrate_t slewrate)
 {
 	if(pin > 15)
-		return error_t::INVALID_PIN_INDEX;
+		return error_t::GPIO_INVALID_PIN_INDEX;
 
 	uint32_t primask = __getCoreInterruptStatus();
 	__disable_irq();
@@ -61,7 +61,7 @@ error_t Gpio::setAsInput(uint8_t pin)
 	uint32_t reg;
 
 	if(pin > 15)
-		return error_t::INVALID_PIN_INDEX;
+		return error_t::GPIO_INVALID_PIN_INDEX;
 	
 	uint32_t primask = __getCoreInterruptStatus();
 	__disable_irq();
@@ -89,11 +89,11 @@ error_t Gpio::setAsAltFunc(uint8_t pin, altFunc_t altfunc, atype_t atype, slewra
 	volatile uint32_t *des;
 
 	if(pin > 15)
-		return error_t::INVALID_PIN_INDEX;
+		return error_t::GPIO_INVALID_PIN_INDEX;
 	if(altfunc > 15)
-		return error_t::INVALID_ALT_FUNC;
+		return error_t::GPIO_INVALID_ALT_FUNC;
 	if(atype > 1)
-		return error_t::INVALID_ALT_FUNC_OUTPUT_TYPE;
+		return error_t::GPIO_INVALID_ALT_FUNC_OUTPUT_TYPE;
 
 	uint32_t primask = __getCoreInterruptStatus();
 	__disable_irq();
@@ -148,7 +148,7 @@ error_t Gpio::setPullUpDown(uint8_t pin, pupd_t pupd)
 	uint32_t reg;
 
 	if(pin > 15)
-		return error_t::INVALID_PIN_INDEX;
+		return error_t::GPIO_INVALID_PIN_INDEX;
 	
 	uint32_t primask = __getCoreInterruptStatus();
 	__disable_irq();
@@ -167,7 +167,7 @@ error_t Gpio::setPullUpDown(uint8_t pin, pupd_t pupd)
 error_t Gpio::setGpioInterrupt(uint8_t pin, source_t src, void (*isr)(void))
 {
 	if(pin >= 16)
-		return error_t::INVALID_PIN_INDEX;
+		return error_t::GPIO_INVALID_PIN_INDEX;
 
 	uint32_t primask = __getCoreInterruptStatus();
 	__disable_irq();
@@ -211,7 +211,7 @@ error_t Gpio::setGpioInterrupt(uint8_t pin, source_t src, void (*isr)(void))
 error_t Gpio::setGpioInterrupt(uint8_t pin, source_t src, triggerId_t trigger)
 {
 	if(pin >= 16)
-		return error_t::INVALID_PIN_INDEX;
+		return error_t::GPIO_INVALID_PIN_INDEX;
 
 	uint32_t primask = __getCoreInterruptStatus();
 	__disable_irq();

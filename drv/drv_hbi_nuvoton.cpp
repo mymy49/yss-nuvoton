@@ -32,7 +32,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 	mCapacity = 0;
 
 	if(hbiClkFreq == 0 || hbiClkFreq > config.maxFrequency)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 	// Multiply input configuration timings by 2.0.
 	config.tACC_min_ns *= 2.f;
@@ -56,7 +56,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 	if(buf < 0)
 		buf = 0;
 	else if(buf > 3)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	setFieldData(HBI->CONFIG, HBI_CONFIG_CSST_Msk, buf, HBI_CONFIG_CSST_Pos);
 
 	// ACCT (Access Time)
@@ -88,7 +88,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 		break;
 	
 	default :
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	}
 	setFieldData(HBI->CONFIG, HBI_CONFIG_ACCT_Msk, buf, HBI_CONFIG_ACCT_Pos);
 
@@ -97,7 +97,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 	if(buf < 0)
 		buf = 0;
 	else if(buf > 3)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	setFieldData(HBI->CONFIG, HBI_CONFIG_CSH_Msk, buf, HBI_CONFIG_CSH_Pos);
 
 	// CSHI (Chip Select High Between Transactions)
@@ -105,7 +105,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 	if(buf < 0)
 		buf = 0;
 	else if(buf > 15)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	setFieldData(HBI->CONFIG, HBI_CONFIG_CSHI_Msk, buf, HBI_CONFIG_CSHI_Pos);
 	
 	// BGSIZE (Burst Group Size)
@@ -128,7 +128,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 		break;
 	
 	default :
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	}
 	setFieldData(HBI->CONFIG, HBI_CONFIG_BGSIZE_Msk, buf, HBI_CONFIG_BGSIZE_Pos);
 
@@ -140,7 +140,7 @@ error_t NuvotonHbi::initialize(config_t config, uint32_t hbiClkFreq)
 	if(buf < 0)
 		buf = 0;
 	else if(buf > 2048)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	setFieldData(HBI->CONFIG, HBI_CONFIG_CSMAXLT_Msk, buf, HBI_CONFIG_CSMAXLT_Pos);
 
 	// Perform write/read loop test to verify memory interface integrity.

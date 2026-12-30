@@ -81,7 +81,7 @@ error_t NuvotonI2sInSpi::initialize(const config_t &spec)
 	bclk = bclk / spec.sampleRate;
 	bclk--;
 	if(bclk < 0)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 	mclk = mclk / spec.sampleRate;
 

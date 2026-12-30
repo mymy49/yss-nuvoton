@@ -108,7 +108,7 @@ error_t NuvotonSdh::sendCmd(cmd_t cmd, uint32_t arg, response_t responseType)
 		break;
 	
 	default :
-		return error_t::UNSUPPORTED_RESPONSE_TYPE;
+		return error_t::SD_UNSUPPORTED_RESPONSE_TYPE;
 	}
 
 	setFieldData(ctl, SDH_CTL_CMDCODE_Msk, cmd, SDH_CTL_CMDCODE_Pos);
@@ -134,7 +134,7 @@ error_t NuvotonSdh::sendCmd(cmd_t cmd, uint32_t arg, response_t responseType)
 		if(mDev->INTSTS & SDH_INTSTS_CRC16_Msk)
 			break;
 		else
-			return error_t::DATA_CRC_FAIL;
+			return error_t::SD_DATA_CRC_FAILED;
 
 	default :
 		break;
@@ -151,13 +151,13 @@ error_t NuvotonSdh::sendCmd(cmd_t cmd, uint32_t arg, response_t responseType)
 		if(mDev->INTSTS & SDH_INTSTS_CRC7_Msk)
 			return error_t::ERROR_NONE;
 		else
-			return error_t::CMD_CRC_FAIL;
+			return error_t::SD_CMD_CRC_FAILED;
 
 	case RESPONSE_R3 :
 		return error_t::ERROR_NONE;
 	
 	default :
-		return error_t::UNSUPPORTED_RESPONSE_TYPE;
+		return error_t::SD_UNSUPPORTED_RESPONSE_TYPE;
 	}
 }
 

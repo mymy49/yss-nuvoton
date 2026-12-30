@@ -128,7 +128,7 @@ error_t NuvotonUart::changeBaudrate(int32_t baud)
 	brd -= 2;
 
 	if(brd > 0xFFFF || brd < 0)
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	
 	setTwoFieldsData(mDev->BAUD,	UART_BAUD_BRD_Msk, brd, UART_BAUD_BRD_Pos,
 									UART_BAUD_BAUDM0_Msk | UART_BAUD_BAUDM1_Msk, 3, UART_BAUD_BAUDM0_Pos);

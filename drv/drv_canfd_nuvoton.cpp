@@ -53,7 +53,7 @@ error_t NuvotonCanFd::initialize(config_t config)
 	
 	// Validate total allocated sizes are within limits.
 	if(malloc.stdFilterCount > 128 || malloc.extFilterCount > 64 || malloc.rxFifoCount0 > 64 || malloc.rxFifoCount1 > 64 || malloc.txEventFifo > 32 || (malloc.txFifoCount + malloc.txBufferCount) > 32)
-		return error_t::OVERSIZE;
+		return error_t::OVERSIZED;
 
 	uint32_t addr = 0;
 
@@ -141,7 +141,7 @@ error_t NuvotonCanFd::initialize(config_t config)
 
 	// Verify allocated RAM offsets do not exceed available CAN FD SRAM capacity.
 	if(addr >= 1536)
-		return error_t::OVERSIZE;
+		return error_t::OVERSIZED;
 
 	// Exit initialization mode to start CAN FD normal operation.
 	mDev->CCCR &= ~(CANFD_CCCR_INIT_Msk | CANFD_CCCR_CCE_Msk);

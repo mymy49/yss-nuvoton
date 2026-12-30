@@ -109,7 +109,7 @@ error_t NuvotonQuadspi::setSpecification(const specification_t &spec)
 	
 	// Verify that the resulting clock frequency does not exceed the device limit
 	if(spec.maxFrequncy < clk / (div + 1))
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	// Program hardware clock divider and cache device capacity
 	mDev->CLKDIV = div;
@@ -278,7 +278,7 @@ void NuvotonQuadspi::updateForm(const dataform_t &dataform)
 
 /**
  * @details Applies `dataform` via `updateForm()` if it differs from `mLastForm`, checks that `mTxFlag`
- *          is enabled (returning `WRONG_DIRECTION` otherwise), writes `data` to `mDev->TX`, yields
+ *          is enabled (returning `INVALID_DIRECTION` otherwise), writes `data` to `mDev->TX`, yields
  *          until `QSPI_STATUS_BUSY_Msk` clears, and flushes the RX FIFO (`QSPI_FIFOCTL_RXFBCLR_Msk`).
  * @see NuvotonQuadspi::updateForm()
  * @see NuvotonQuadspi::transfer()
@@ -293,7 +293,7 @@ error_t NuvotonQuadspi::transmit(const dataform_t &dataform, uint32_t data)
 
 	// Reject transmit calls when the active dataform is read-only
 	if(!mTxFlag)
-		return error_t::WRONG_DIRECTION;
+		return error_t::INVALID_DIRECTION;
 
 	// Write single word to TX register and yield until shifting completes
 	mDev->TX = data;

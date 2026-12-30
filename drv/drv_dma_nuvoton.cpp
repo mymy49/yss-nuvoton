@@ -208,7 +208,7 @@ error_t Dma::transferAsCircularMode(const dmaInfo_t &dmaInfo, void *src, uint16_
 		src2 = (uint32_t)(uint64_t)&((uint32_t*)src)[count / 2];
 		break;
 	default :
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	}
 
 	if(dmaInfo.ctl & 1 << 14) // Memory -> Peripheral

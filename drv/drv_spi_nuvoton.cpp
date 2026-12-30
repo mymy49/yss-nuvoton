@@ -47,7 +47,7 @@ error_t NuvotonSpi::setSpecification(const specification_t &spec)
 		div--;
 
 	if(div > 0x1FF)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	switch(spec.mode)
 	{

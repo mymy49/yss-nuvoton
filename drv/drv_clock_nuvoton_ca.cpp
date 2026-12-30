@@ -604,7 +604,7 @@ error_t Clock::enablePll(PLL_T *pll, pllMode_t mode, uint32_t m, uint32_t n, uin
 	else if (pll == &CLK->PLL[5])
 		stbMask = CLK_STATUS_VPLLSTB_Msk;
 	else
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 
 	// Validate common divider register field bounds (INDIV: 1..63, FBDIV: 16..2047, OUTDIV: 1..7).
 	if (m < 1 || m > 63 || n < 16 || n > 2047 || p < 1 || p > 7)
@@ -647,7 +647,7 @@ error_t Clock::enablePll(PLL_T *pll, pllMode_t mode, uint32_t m, uint32_t n, uin
 	// Integer mode: 1 MHz <= FREF/M <= 40 MHz
 	// Fractional / Spread Spectrum mode: 10 MHz <= FREF/M <= 40 MHz
 	if (fpfd < fpfdMin || fpfd > APLL_FPFD_MAX)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	// Compute FVCO and FOUT using 64-bit arithmetic to avoid overflow.
 	uint64_t dn = ((uint64_t)n << 24) + frac;
@@ -658,10 +658,10 @@ error_t Clock::enablePll(PLL_T *pll, pllMode_t mode, uint32_t m, uint32_t n, uin
 
 	// Verify VCO (600 MHz ~ 2400 MHz) and output (85.7 MHz ~ 2400 MHz) constraints.
 	if (fvco < APLL_FVCO_MIN || fvco > APLL_FVCO_MAX)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	if (fout < APLL_FOUT_MIN || fout > APLL_FOUT_MAX)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	// Verify Spread Spectrum modulation frequency (15 kHz ~ 50 kHz) and down-spread range (<= 3%).
 	if (mode == PLL_MODE_SPREAD_SPECTRUM)
@@ -669,7 +669,7 @@ error_t Clock::enablePll(PLL_T *pll, pllMode_t mode, uint32_t m, uint32_t n, uin
 		uint64_t ss = (uint64_t)ssrate + 1ULL;
 		uint64_t fmod = fref / ((uint64_t)m * ss * 2ULL);
 		if (fmod < APLL_FMOD_MIN || fmod > APLL_FMOD_MAX)
-			return error_t::WRONG_CLOCK_FREQUENCY;
+			return error_t::INVALID_CLOCK_FREQUENCY;
 
 		// Maximum SLOPE for 3% down-spreading (+1 LSB tolerance for integer rounding).
 		uint64_t maxSlope = (dn * 3ULL) / (100ULL * ss) + 1ULL;

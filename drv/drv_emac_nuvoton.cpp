@@ -18,7 +18,7 @@ error_t NuvotonEmac::initialize(config_t config)
 	uint32_t csr = getClockFrequency();
 
 	if(csr < 20000000)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	else if(csr < 35000000)
 		csr = 2;
 	else if(csr < 60000000)
@@ -32,7 +32,7 @@ error_t NuvotonEmac::initialize(config_t config)
 	else if(csr < 300000000)
 		csr = 5;
 	else
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	if (mDev == EMAC0)
 		SYS->EMAC0MISCR |= SYS_EMAC0MISCR_RMIIEN_Msk;

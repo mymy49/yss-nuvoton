@@ -67,7 +67,7 @@ public :
 	 * @brief Configures target device timing specifications (clock divider, capacity, and CPOL/CPHA mode).
 	 *
 	 * @param[in] spec Device specification parameters (max frequency, capacity, clock mode).
-	 * @return error_t Returns `ERROR_NONE` on success, or `WRONG_CLOCK_FREQUENCY` if the target frequency cannot be satisfied.
+	 * @return error_t Returns `ERROR_NONE` on success, or `INVALID_CLOCK_FREQUENCY` if the target frequency cannot be satisfied.
 	 * @author Yoon-Ki Hong
 	 * @date 2026-12-02
 	 * @warning Disables and re-enables the QSPI controller while updating clock settings; do not call during an active transfer.
@@ -99,10 +99,10 @@ public :
 	 *
 	 * @param[in] dataform Constant reference to the transaction data format configuration.
 	 * @param[in] data Data word to transmit.
-	 * @return error_t Returns `ERROR_NONE` on success, or `WRONG_DIRECTION` if `dataform` disables transmission.
+	 * @return error_t Returns `ERROR_NONE` on success, or `INVALID_DIRECTION` if `dataform` disables transmission.
 	 * @author Yoon-Ki Hong
 	 * @date 2026-12-02
-	 * @warning Returns `error_t::WRONG_DIRECTION` without transmitting if `mTxFlag` is false for the given `dataform`.
+	 * @warning Returns `error_t::INVALID_DIRECTION` without transmitting if `mTxFlag` is false for the given `dataform`.
 	 * @note Clears the RX FIFO after the transfer completes to prevent stale bytes from affecting subsequent reads.
 	 * @pre `initialize()` and `setSpecification()` must have been called, and `dataform` must enable TX.
 	 * @post The word is transmitted and the QSPI RX FIFO is cleared.

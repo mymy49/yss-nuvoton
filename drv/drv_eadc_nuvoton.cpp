@@ -30,7 +30,7 @@ error_t NuvotonEadc::initialize(uint8_t numOfChannel)
 	error_t result;
 
 	if(numOfChannel >= NUM_OF_MAX_ADC_CH)
-		return error_t::OVERSIZE;
+		return error_t::OVERSIZED;
 
 	// Allocate channel descriptors.
 	result = malloc(numOfChannel);

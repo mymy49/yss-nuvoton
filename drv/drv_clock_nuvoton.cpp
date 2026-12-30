@@ -204,7 +204,7 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 #elif defined(__M25x_FAMILY)
 	if(indiv > 15 || fbdiv > 63 || outdiv > 3)
 #endif
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	
 	switch(src)
 	{
@@ -223,7 +223,7 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 		break;
 	
 	default :
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	}
 
 	// STBSEL Configuration
@@ -242,7 +242,7 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 		clk = clk / indiv;
 #endif
 	if(4000000 > clk || clk > 8000000)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 	// Verify FVCO range boundaries.
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY)
@@ -254,7 +254,7 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 		clk = clk  * fbdiv;		
 #endif
 	if(FVCO_MIN_FREQ > clk || clk > FVCO_MAX_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	// Verify FOUT range boundaries.
 #if defined(__M480_FAMILY) || defined(__M4xx_FAMILY)
@@ -286,7 +286,7 @@ error_t Clock::enablePll(pllSrc_t src, uint8_t indiv, uint16_t fbdiv, uint8_t ou
 #endif
 
 	if(FOUT_MIN_FREQ > clk || clk > FOUT_MAX_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 	// Register Unlock sequence
 	unlockSecure();
@@ -390,7 +390,7 @@ error_t Clock::setHclkClockSource(hclkSrc_t src, uint8_t hclkDiv, uint8_t pclk0D
 	volatile uint32_t reg;
 
 	if(hclkDiv > 15 || pclk0Div > 15 || pclk1Div > 15)
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 
 	switch(src)
 	{
@@ -405,7 +405,7 @@ error_t Clock::setHclkClockSource(hclkSrc_t src, uint8_t hclkDiv, uint8_t pclk0D
 	case HCLK_SRC_PLL :
 		clk = getPllFrequency();
 		if(hclkDiv != 0)
-			return error_t::WRONG_CONFIG;
+			return error_t::INVALID_CONFIG;
 		break;
 #if defined(__M251_SUBFAMILY)
 	case HCLK_SRC_MIRC :
@@ -421,20 +421,20 @@ error_t Clock::setHclkClockSource(hclkSrc_t src, uint8_t hclkDiv, uint8_t pclk0D
 		break;
 
 	default :
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	}
 	
 	clk /= hclkDiv + 1;
 	if(clk > MAX_HCLK_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 	buf = clk / (1 << pclk0Div);
 	if(buf > MAX_PCLK0_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	buf = clk / (1 << pclk1Div);
 	if(buf > MAX_PCLK1_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	// Register Unlock sequence
 	unlockSecure();
@@ -1052,19 +1052,19 @@ error_t Clock::setIpRst2(uint8_t position, bool en)
 error_t Clock::setAdcClockFrequency(uint32_t freq)
 {
 	if(freq > ADC_MAX_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	uint32_t clk = getApb1ClockFrequency();
 	uint32_t div;
 
 	div = (clk + freq - 1) / freq;
 	if(div == 0)
-		return error_t::WRONG_CONFIG;
+		return error_t::INVALID_CONFIG;
 	div--;
 	
 	clk /= div + 1;
 	if(clk < ADC_MIN_FREQ)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 	setFieldData(CLK->CLKDIV0, CLK_CLKDIV0_EADCDIV_Msk, div, CLK_CLKDIV0_EADCDIV_Pos);
 	
@@ -1089,14 +1089,14 @@ uint32_t Clock::getAdcClockFrequency()
 //error_t Clock::setAdcClockDivide(uint32_t div)
 //{
 //	if(div > 0xFF)
-//		return error_t::WRONG_CONFIG;
+//		return error_t::INVALID_CONFIG;
 
 //	uint32_t clk = getAdcClockSourceFrequency();
 
 //	clk /= div + 1;
 
 //	if(clk < ADC_MIN_FREQ || clk > ADC_MAX_FREQ)
-//		return error_t::WRONG_CLOCK_FREQUENCY;
+//		return error_t::INVALID_CLOCK_FREQUENCY;
 	
 //	setFieldData(CLK->CLKDIV0, CLK_CLKDIV0_EADCDIV_Msk, div, CLK_CLKDIV0_EADCDIV_Pos);
 	

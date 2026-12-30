@@ -50,7 +50,7 @@ error_t NuvotonI2c::initialize(mainConfig_t config)
 	// Calculate clock divider. Formula: divider = (PCLK / (4 * BusClock)) - 1
 	div = (uint32_t)(((div * 10) / (busClock * 4) + 5) / 10 - 1);;
 	if(div < 4)
-		return error_t::WRONG_CLOCK_FREQUENCY;
+		return error_t::INVALID_CLOCK_FREQUENCY;
 
 	mDev->CLKDIV = div;
 	mDev->CTL0 |= I2C_CTL0_I2CEN_Msk | I2C_CTL0_INTEN_Msk;

@@ -209,12 +209,12 @@ error_t Usbd::send(uint8_t ep, void *src, uint16_t size, bool response)
 	Timeout timeout(200);
 
 	if(ep >= USBD_MAX_EP)
-		return error_t::UNSUPPORTED_EP;
+		return error_t::USB_UNSUPPORTED_EP;
 
 	ep = mInEpAllocTable[ep];
 
 	if(ep >= USBD_MAX_EP)
-		return error_t::UNSUPPORTED_EP_BUF;
+		return error_t::USB_UNSUPPORTED_EP_BUF_SIZE;
 	
 	if(size >= mMaxPayload[ep])
 	{
@@ -257,7 +257,7 @@ error_t Usbd::send(uint8_t ep, void *src, uint16_t size, bool response)
 error_t Usbd::stall(uint8_t ep)
 {
 	if(ep >= USBD_MAX_EP)
-		return error_t::UNSUPPORTED_EP;
+		return error_t::USB_UNSUPPORTED_EP;
 	
 	if(ep == 0)	
 	{
@@ -267,7 +267,7 @@ error_t Usbd::stall(uint8_t ep)
 	else
 	{
 		if(ep >= USBD_MAX_EP)
-			return error_t::UNSUPPORTED_EP_BUF;
+			return error_t::USB_UNSUPPORTED_EP_BUF_SIZE;
 
 		if(mInEpAllocTable[ep] > 0)
 			mDev->EP[mInEpAllocTable[ep]].CFGP |= USBD_CFGP_SSTALL_Msk;
@@ -365,12 +365,12 @@ uint32_t Usbd::getOutRxDataSize(uint8_t ep)
 error_t Usbd::getOutRxData(uint8_t ep, void* des, uint8_t size)
 {
 	if(ep >= USBD_MAX_EP)
-		return error_t::UNSUPPORTED_EP;
+		return error_t::USB_UNSUPPORTED_EP;
 
 	ep = mOutEpAllocTable[ep];
 
 	if(ep >= USBD_MAX_EP)
-		return error_t::UNSUPPORTED_EP_BUF;
+		return error_t::USB_UNSUPPORTED_EP_BUF_SIZE;
 
 	copyBuffer((uint8_t*)des, (uint8_t*)mSetupRxBuffer + mDev->EP[ep].BUFSEG, size);
 	

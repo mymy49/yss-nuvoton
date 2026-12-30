@@ -46,8 +46,8 @@ error_t Flash::erasePage(uint16_t page)
 
 	enable(false);
 
-	if(result == error_t::ISPFF_FLAG)
-		return error_t::LOCK_MODE;
+	if(result == error_t::FLASH_ISP_FAILED)
+		return error_t::FLASH_LOCKED;
 	else
 		return result;
 }
@@ -105,7 +105,7 @@ error_t Flash::readUniqueId(uint32_t *des, uint8_t index)
 	error_t result;
 	
 	if(index > 2)
-		return error_t::INDEX_OVER;
+		return error_t::INDEX_OUT_OF_BOUNDS;
 
 	enable(true);
 	
@@ -140,10 +140,10 @@ error_t Flash::program32bit(uint32_t addr, uint32_t data)
 
 	enable(false);
 
-	if(result == error_t::ISPFF_FLAG)
-		return error_t::BROWN_OUT_DETECTED;
+	if(result == error_t::FLASH_ISP_FAILED)
+		return error_t::FLASH_BROWN_OUT_DETECTED;
 	else if(FMC->ISPSTS & FMC_ISPSTS_PGFF_Msk)
-		return error_t::FAILED_FLASH_PROGRAM;
+		return error_t::FLASH_PROGRAM_FAILED;
 	else
 		return result;
 }
@@ -185,7 +185,7 @@ error_t Flash::executeCommand(uint8_t cmd)
 
 		if(FMC->ISPSTS & FMC_ISPSTS_ISPFF_Msk)
 		{
-			result = error_t::ISPFF_FLAG;
+			result = error_t::FLASH_ISP_FAILED;
 			break;
 		}
 		

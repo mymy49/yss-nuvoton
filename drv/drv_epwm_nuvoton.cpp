@@ -39,7 +39,7 @@ error_t NuvotonEpwm::initialize(uint8_t ch, uint32_t freq)
 error_t NuvotonEpwm::changeFrequency(uint8_t ch, uint32_t freq)
 {
 	if(ch >= 6)
-		return error_t::OUT_OF_CHANNEL;
+		return error_t::OUT_OF_CHANNELS;
 
 	int32_t psc, period, clk;
 
@@ -90,7 +90,7 @@ error_t NuvotonEpwm::changeFrequency(uint8_t ch, uint32_t freq)
 error_t NuvotonEpwm::start(uint8_t ch)
 {
 	if(ch >= 6)
-		return error_t::OUT_OF_CHANNEL;
+		return error_t::OUT_OF_CHANNELS;
 
 	// Enable the designated EPWM counter.
 	setBitData(mDev->CNTEN, true, ch);
@@ -101,7 +101,7 @@ error_t NuvotonEpwm::start(uint8_t ch)
 error_t NuvotonEpwm::stop(uint8_t ch)
 {
 	if(ch >= 6)
-		return error_t::OUT_OF_CHANNEL;
+		return error_t::OUT_OF_CHANNELS;
 
 	// Disable the designated EPWM counter.
 	setBitData(mDev->CNTEN, false, ch);
@@ -112,7 +112,7 @@ error_t NuvotonEpwm::stop(uint8_t ch)
 error_t NuvotonEpwm::setAsPwmOutput(uint8_t ch, bool inverse)
 {
 	if(ch > 5)
-		return error_t::OUT_OF_CHANNEL;
+		return error_t::OUT_OF_CHANNELS;
 	
 	// Enable pin output and set output polarity.
 	setBitData(mDev->POEN, true, ch);
@@ -129,7 +129,7 @@ error_t NuvotonEpwm::setAsPwmOutput(uint8_t ch, bool inverse)
 error_t NuvotonEpwm::setDutyRatio(uint8_t ch, float ratio)
 {
 	if(ch > 5)
-		return error_t::OUT_OF_CHANNEL;
+		return error_t::OUT_OF_CHANNELS;
 
 	// Calculate target comparison value.
 	int32_t period = mDev->PERIOD[ch], cmp = (float)period * ratio;
