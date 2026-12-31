@@ -124,7 +124,7 @@ $(function(){initNavTree('drv__eadc__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> result;</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span> </div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    <span class="keywordflow">if</span>(numOfChannel &gt;= NUM_OF_MAX_ADC_CH)</div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">return</span> error_t::OVERSIZE;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>        <span class="keywordflow">return</span> error_t::OVERSIZED;</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    <span class="comment">// Allocate channel descriptors.</span></div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    result = <a class="code hl_functionRef" href="https://mymy49.github.io/yss/classAdc.html#ae4e69ac0e7b936ae336dec18f05aa4bf">malloc</a>(numOfChannel);</div>

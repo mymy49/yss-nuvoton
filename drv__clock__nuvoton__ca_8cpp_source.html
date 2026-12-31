@@ -698,7 +698,7 @@ $(function(){initNavTree('drv__clock__nuvoton__ca_8cpp_source.html','',''); });
 <div class="line"><a id="l00604" name="l00604"></a><span class="lineno">  604</span>    <span class="keywordflow">else</span> <span class="keywordflow">if</span> (pll == &amp;CLK-&gt;PLL[5])</div>
 <div class="line"><a id="l00605" name="l00605"></a><span class="lineno">  605</span>        stbMask = CLK_STATUS_VPLLSTB_Msk;</div>
 <div class="line"><a id="l00606" name="l00606"></a><span class="lineno">  606</span>    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>        <span class="keywordflow">return</span> error_t::WRONG_CONFIG;</div>
+<div class="line"><a id="l00607" name="l00607"></a><span class="lineno">  607</span>        <span class="keywordflow">return</span> error_t::INVALID_CONFIG;</div>
 <div class="line"><a id="l00608" name="l00608"></a><span class="lineno">  608</span> </div>
 <div class="line"><a id="l00609" name="l00609"></a><span class="lineno">  609</span>    <span class="comment">// Validate common divider register field bounds (INDIV: 1..63, FBDIV: 16..2047, OUTDIV: 1..7).</span></div>
 <div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span>    <span class="keywordflow">if</span> (m &lt; 1 || m &gt; 63 || n &lt; 16 || n &gt; 2047 || p &lt; 1 || p &gt; 7)</div>
@@ -741,7 +741,7 @@ $(function(){initNavTree('drv__clock__nuvoton__ca_8cpp_source.html','',''); });
 <div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>    <span class="comment">// Integer mode: 1 MHz &lt;= FREF/M &lt;= 40 MHz</span></div>
 <div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>    <span class="comment">// Fractional / Spread Spectrum mode: 10 MHz &lt;= FREF/M &lt;= 40 MHz</span></div>
 <div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span>    <span class="keywordflow">if</span> (fpfd &lt; fpfdMin || fpfd &gt; APLL_FPFD_MAX)</div>
-<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        <span class="keywordflow">return</span> error_t::WRONG_CLOCK_FREQUENCY;</div>
+<div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>        <span class="keywordflow">return</span> error_t::INVALID_CLOCK_FREQUENCY;</div>
 <div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span> </div>
 <div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>    <span class="comment">// Compute FVCO and FOUT using 64-bit arithmetic to avoid overflow.</span></div>
 <div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>    uint64_t dn = ((uint64_t)n &lt;&lt; 24) + frac;</div>
@@ -752,10 +752,10 @@ $(function(){initNavTree('drv__clock__nuvoton__ca_8cpp_source.html','',''); });
 <div class="line"><a id="l00658" name="l00658"></a><span class="lineno">  658</span> </div>
 <div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span>    <span class="comment">// Verify VCO (600 MHz ~ 2400 MHz) and output (85.7 MHz ~ 2400 MHz) constraints.</span></div>
 <div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    <span class="keywordflow">if</span> (fvco &lt; APLL_FVCO_MIN || fvco &gt; APLL_FVCO_MAX)</div>
-<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>        <span class="keywordflow">return</span> error_t::WRONG_CLOCK_FREQUENCY;</div>
+<div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>        <span class="keywordflow">return</span> error_t::INVALID_CLOCK_FREQUENCY;</div>
 <div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span> </div>
 <div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>    <span class="keywordflow">if</span> (fout &lt; APLL_FOUT_MIN || fout &gt; APLL_FOUT_MAX)</div>
-<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>        <span class="keywordflow">return</span> error_t::WRONG_CLOCK_FREQUENCY;</div>
+<div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span>        <span class="keywordflow">return</span> error_t::INVALID_CLOCK_FREQUENCY;</div>
 <div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span> </div>
 <div class="line"><a id="l00666" name="l00666"></a><span class="lineno">  666</span>    <span class="comment">// Verify Spread Spectrum modulation frequency (15 kHz ~ 50 kHz) and down-spread range (&lt;= 3%).</span></div>
 <div class="line"><a id="l00667" name="l00667"></a><span class="lineno">  667</span>    <span class="keywordflow">if</span> (mode == PLL_MODE_SPREAD_SPECTRUM)</div>
@@ -763,7 +763,7 @@ $(function(){initNavTree('drv__clock__nuvoton__ca_8cpp_source.html','',''); });
 <div class="line"><a id="l00669" name="l00669"></a><span class="lineno">  669</span>        uint64_t ss = (uint64_t)ssrate + 1ULL;</div>
 <div class="line"><a id="l00670" name="l00670"></a><span class="lineno">  670</span>        uint64_t fmod = fref / ((uint64_t)m * ss * 2ULL);</div>
 <div class="line"><a id="l00671" name="l00671"></a><span class="lineno">  671</span>        <span class="keywordflow">if</span> (fmod &lt; APLL_FMOD_MIN || fmod &gt; APLL_FMOD_MAX)</div>
-<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>            <span class="keywordflow">return</span> error_t::WRONG_CLOCK_FREQUENCY;</div>
+<div class="line"><a id="l00672" name="l00672"></a><span class="lineno">  672</span>            <span class="keywordflow">return</span> error_t::INVALID_CLOCK_FREQUENCY;</div>
 <div class="line"><a id="l00673" name="l00673"></a><span class="lineno">  673</span> </div>
 <div class="line"><a id="l00674" name="l00674"></a><span class="lineno">  674</span>        <span class="comment">// Maximum SLOPE for 3% down-spreading (+1 LSB tolerance for integer rounding).</span></div>
 <div class="line"><a id="l00675" name="l00675"></a><span class="lineno">  675</span>        uint64_t maxSlope = (dn * 3ULL) / (100ULL * ss) + 1ULL;</div>

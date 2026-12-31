@@ -133,11 +133,11 @@ $(function(){initNavTree('drv__uuart__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    uint32_t stopbit;</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">if</span>(config.mode == MODE_ONE_WIRE)</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">return</span> error_t::NOT_SUPPORTED_YET;</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca9aa273ba67888312ed61ec49edd0cc92">error_t::NOT_SUPPORTED_YET</a>;</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    <span class="comment">// Configure baudrate.</span></div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    result = changeBaudrate(config.baudrate);</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">if</span>(result != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    <span class="keywordflow">if</span>(result != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        <span class="keywordflow">return</span> result;</div>
 <div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span> </div>
 <div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <span class="comment">// Configure data length to 8 bits, LSB First.</span></div>
@@ -178,7 +178,7 @@ $(function(){initNavTree('drv__uuart__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    {</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        mTxDma = yss::allocateDma();</div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="keywordflow">if</span>(mTxDma == <span class="keyword">nullptr</span>)</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keywordflow">return</span> error_t::DMA_ALLOCATION_FAILED;</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>            <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca0881033fedff45657d00b127998fe9e5">error_t::DMA_ALLOCATION_FAILED</a>;</div>
 <div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
 <div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        mTxDma-&gt;setSource(mTxDmaInfo.src);</div>
 <div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
@@ -188,7 +188,7 @@ $(function(){initNavTree('drv__uuart__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#abc82166295f640ab64422521a694e1b7">setBitData</a>(mDev-&gt;PROTCTL, 1, UUART_PROTCTL_PROTEN_Pos);</div>
 <div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span> </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>}</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span> </div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> NuvotonUuart::changeBaudrate(int32_t baud)</div>
@@ -214,20 +214,20 @@ $(function(){initNavTree('drv__uuart__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#aadd875c50f85a8cbbc22c6b41c83b916">setTwoFieldsData</a>(mDev-&gt;BRGEN,   UUART_BRGEN_CLKDIV_Msk, div, UUART_BRGEN_CLKDIV_Pos,</div>
 <div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>                                    UUART_BRGEN_DSCNT_Msk, dscnt, UUART_BRGEN_DSCNT_Pos);</div>
 <div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>}</div>
 <div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
 <div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> NuvotonUuart::transmit(<span class="keywordtype">void</span> *src, int32_t  size, uint32_t timeout)</div>
 <div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>{</div>
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    <span class="keywordflow">if</span>(size == 0)</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    </div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    mTxDma-&gt;transfer(mTxDmaInfo, src, size);</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <span class="keywordflow">while</span> (mDev-&gt;PROTSTS &amp; USPI_PROTSTS_BUSY_Msk)</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
 <div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>}</div>
 <div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
 <div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> NuvotonUuart::transmit(int8_t data, uint32_t timeout)</div>
@@ -238,7 +238,7 @@ $(function(){initNavTree('drv__uuart__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <span class="keywordflow">while</span> (~mDev-&gt;PROTSTS &amp; UUART_PROTSTS_TXENDIF_Msk)</div>
 <div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>        <a class="code hl_functionRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a>();</div>
 <div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>}</div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span> </div>
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span><span class="keywordtype">void</span> NuvotonUuart::isr(<span class="keywordtype">void</span>)</div>
@@ -268,6 +268,9 @@ $(function(){initNavTree('drv__uuart__nuvoton_8cpp_source.html','',''); });
 <div class="ttc" id="aclassDrv_html_a50f50c3485cd938f9e4f0c9e7be5753a"><div class="ttname"><a href="https://mymy49.github.io/yss/classDrv.html#a50f50c3485cd938f9e4f0c9e7be5753a">Drv::getClockFrequency</a></div><div class="ttdeci">uint32_t getClockFrequency(void)</div></div>
 <div class="ttc" id="aclassUart_html"><div class="ttname"><a href="https://mymy49.github.io/yss/classUart.html">Uart</a></div></div>
 <div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689c"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a></div><div class="ttdeci">error_t</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689ca0881033fedff45657d00b127998fe9e5"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca0881033fedff45657d00b127998fe9e5">error_t::DMA_ALLOCATION_FAILED</a></div><div class="ttdeci">@ DMA_ALLOCATION_FAILED</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a></div><div class="ttdeci">@ ERROR_NONE</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689ca9aa273ba67888312ed61ec49edd0cc92"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca9aa273ba67888312ed61ec49edd0cc92">error_t::NOT_SUPPORTED_YET</a></div><div class="ttdeci">@ NOT_SUPPORTED_YET</div></div>
 <div class="ttc" id="amcu_8h_html"><div class="ttname"><a href="mcu_8h.html">mcu.h</a></div><div class="ttdoc">Target MCU architecture selection, capability macros, and core interrupt abstractions.</div></div>
 <div class="ttc" id="anamespacethread_html_aaa349a9c5a01e3248acc2793b8d8bac1"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield</a></div><div class="ttdeci">void yield(void)</div></div>
 <div class="ttc" id="aperipherals_8h_html"><div class="ttname"><a href="peripherals_8h.html">peripherals.h</a></div><div class="ttdoc">Nuvoton target hardware register and peripheral definition wrapper header.</div></div>

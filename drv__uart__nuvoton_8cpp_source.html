@@ -222,7 +222,7 @@ $(function(){initNavTree('drv__uart__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>    brd -= 2;</div>
 <div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span> </div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <span class="keywordflow">if</span>(brd &gt; 0xFFFF || brd &lt; 0)</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keywordflow">return</span> error_t::WRONG_CONFIG;</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>        <span class="keywordflow">return</span> error_t::INVALID_CONFIG;</div>
 <div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>    </div>
 <div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_defineRef" href="https://mymy49.github.io/yss/reg_8h.html#aadd875c50f85a8cbbc22c6b41c83b916">setTwoFieldsData</a>(mDev-&gt;BAUD,    UART_BAUD_BRD_Msk, brd, UART_BAUD_BRD_Pos,</div>
 <div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>                                    UART_BAUD_BAUDM0_Msk | UART_BAUD_BAUDM1_Msk, 3, UART_BAUD_BAUDM0_Pos);</div>

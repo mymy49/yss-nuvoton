@@ -185,9 +185,9 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>    <span class="keywordflow">for</span> (uint32_t timeout = 0; timeout &lt; POLL_TIMEOUT; ++timeout)</div>
 <div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>    {</div>
 <div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordflow">if</span> ((reg &amp; mask) == expected)</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>            <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    }</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
 <div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span><span class="comment">// 1. Level-1 Page Tables (4 x 1 GB blocks cover the entire 4 GB 32-bit address space; 4 KB aligned).</span></div>
@@ -417,10 +417,10 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span>    unlockSecureReg();</div>
 <div class="line"><a id="l00324" name="l00324"></a><span class="lineno">  324</span> </div>
 <div class="line"><a id="l00325" name="l00325"></a><span class="lineno">  325</span>    <span class="comment">// Ensure HXT (24 MHz) is stable before configuring DDR-PLL</span></div>
-<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">if</span> (waitMaskSet(CLK-&gt;STATUS, CLK_STATUS_HXTSTB_Msk, CLK_STATUS_HXTSTB_Msk) != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno">  326</span>    <span class="keywordflow">if</span> (waitMaskSet(CLK-&gt;STATUS, CLK_STATUS_HXTSTB_Msk, CLK_STATUS_HXTSTB_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span>    {</div>
 <div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>        lockSecureReg();</div>
-<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00330" name="l00330"></a><span class="lineno">  330</span>    }</div>
 <div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span> </div>
 <div class="line"><a id="l00332" name="l00332"></a><span class="lineno">  332</span>    <span class="comment">// Power down DDR-PLL while reprogramming dividers</span></div>
@@ -434,10 +434,10 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>    CLK-&gt;PLL[2].CTL1 = (6UL &lt;&lt; CLK_PLLnCTL1_OUTDIV_Pos); <span class="comment">// PD=0, BP=0</span></div>
 <div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span> </div>
 <div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="comment">// Wait until DDR-PLL locks</span></div>
-<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="keywordflow">if</span> (waitMaskSet(CLK-&gt;STATUS, CLK_STATUS_DDRPLLSTB_Msk, CLK_STATUS_DDRPLLSTB_Msk) != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="keywordflow">if</span> (waitMaskSet(CLK-&gt;STATUS, CLK_STATUS_DDRPLLSTB_Msk, CLK_STATUS_DDRPLLSTB_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    {</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>        lockSecureReg();</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    }</div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span> </div>
 <div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    <span class="comment">// Enable DDR Port0/Port6, DDR PUB APB clock, and SSMCC APB clock</span></div>
@@ -449,7 +449,7 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>    SYS-&gt;MISCFCR0 |= SYS_MISCFCR0_DDRCGDIS_Msk;</div>
 <div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span> </div>
 <div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>    lockSecureReg();</div>
-<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>}</div>
 <div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span><span class="comment"></span> </div>
 <div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span><span class="comment">/**</span></div>
@@ -545,8 +545,8 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00451" name="l00451"></a><span class="lineno">  451</span>    DDRPHY_T *phy = DDRPHY_DEV;</div>
 <div class="line"><a id="l00452" name="l00452"></a><span class="lineno">  452</span> </div>
 <div class="line"><a id="l00453" name="l00453"></a><span class="lineno">  453</span>    <span class="comment">// Wait for automatic post-reset PHY initialization (PLL lock, DDL cal, ZQ cal) to finish</span></div>
-<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00454" name="l00454"></a><span class="lineno">  454</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00455" name="l00455"></a><span class="lineno">  455</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00456" name="l00456"></a><span class="lineno">  456</span> </div>
 <div class="line"><a id="l00457" name="l00457"></a><span class="lineno">  457</span>    <span class="comment">// 16-bit data bus uses only Byte Lane 0 (DX0) and Byte Lane 1 (DX1); disable DX2..DX8</span></div>
 <div class="line"><a id="l00458" name="l00458"></a><span class="lineno">  458</span>    phy-&gt;DX2GCR &amp;= ~DDRPHY_DX0GCR_DXEN_Msk;</div>
@@ -582,45 +582,45 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00488" name="l00488"></a><span class="lineno">  488</span>    <span class="comment">// Re-run PHY PLL lock, DDL calibration, ZQ calibration, and PHY reset with updated PLLCR/DCR</span></div>
 <div class="line"><a id="l00489" name="l00489"></a><span class="lineno">  489</span>    phy-&gt;PIR = DDRPHY_PIR_INIT_Msk | DDRPHY_PIR_ZCAL_Msk |</div>
 <div class="line"><a id="l00490" name="l00490"></a><span class="lineno">  490</span>               DDRPHY_PIR_PLLINIT_Msk | DDRPHY_PIR_DCAL_Msk | DDRPHY_PIR_PHYRST_Msk;</div>
-<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00491" name="l00491"></a><span class="lineno">  491</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00492" name="l00492"></a><span class="lineno">  492</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00493" name="l00493"></a><span class="lineno">  493</span> </div>
 <div class="line"><a id="l00494" name="l00494"></a><span class="lineno">  494</span>    <span class="comment">// TRM Table 6.9-1 Step 5: Tell PUB that uMCTL2 will perform SDRAM initialization</span></div>
 <div class="line"><a id="l00495" name="l00495"></a><span class="lineno">  495</span>    phy-&gt;PIR = DDRPHY_PIR_INIT_Msk | DDRPHY_PIR_CTLDINIT_Msk;</div>
-<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00496" name="l00496"></a><span class="lineno">  496</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00497" name="l00497"></a><span class="lineno">  497</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00498" name="l00498"></a><span class="lineno">  498</span> </div>
 <div class="line"><a id="l00499" name="l00499"></a><span class="lineno">  499</span>    <span class="comment">// TRM Table 6.9-1 Steps 6-9: Enable dfi_init_complete_en via quasi-dynamic SWCTL handshake</span></div>
 <div class="line"><a id="l00500" name="l00500"></a><span class="lineno">  500</span>    ctl-&gt;SWCTL = 0x00000000UL;</div>
 <div class="line"><a id="l00501" name="l00501"></a><span class="lineno">  501</span>    ctl-&gt;DFIMISC |= UMCTL2_DFIMISC_dfi_init_complete_en_Msk;</div>
 <div class="line"><a id="l00502" name="l00502"></a><span class="lineno">  502</span>    ctl-&gt;SWCTL = UMCTL2_SWCTL_sw_done_Msk;</div>
-<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;SWSTAT, UMCTL2_SWSTAT_sw_done_ack_Msk, UMCTL2_SWSTAT_sw_done_ack_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00503" name="l00503"></a><span class="lineno">  503</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;SWSTAT, UMCTL2_SWSTAT_sw_done_ack_Msk, UMCTL2_SWSTAT_sw_done_ack_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00504" name="l00504"></a><span class="lineno">  504</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00505" name="l00505"></a><span class="lineno">  505</span> </div>
 <div class="line"><a id="l00506" name="l00506"></a><span class="lineno">  506</span>    <span class="comment">// TRM Table 6.9-1 Step 10: Wait for uMCTL2 to finish SDRAM init and enter Normal mode (01)</span></div>
-<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;STAT, UMCTL2_STAT_operating_mode_Msk, 0x1UL) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00507" name="l00507"></a><span class="lineno">  507</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;STAT, UMCTL2_STAT_operating_mode_Msk, 0x1UL) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00508" name="l00508"></a><span class="lineno">  508</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00509" name="l00509"></a><span class="lineno">  509</span> </div>
 <div class="line"><a id="l00510" name="l00510"></a><span class="lineno">  510</span>    <span class="comment">// TRM Table 6.9-1 Steps 11-16: Mask dfi_init_complete and execute PUB Read DQS Gate Training</span></div>
 <div class="line"><a id="l00511" name="l00511"></a><span class="lineno">  511</span>    ctl-&gt;SWCTL = 0x00000000UL;</div>
 <div class="line"><a id="l00512" name="l00512"></a><span class="lineno">  512</span>    ctl-&gt;DFIMISC &amp;= ~UMCTL2_DFIMISC_dfi_init_complete_en_Msk;</div>
 <div class="line"><a id="l00513" name="l00513"></a><span class="lineno">  513</span>    ctl-&gt;SWCTL = UMCTL2_SWCTL_sw_done_Msk;</div>
-<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;SWSTAT, UMCTL2_SWSTAT_sw_done_ack_Msk, UMCTL2_SWSTAT_sw_done_ack_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00514" name="l00514"></a><span class="lineno">  514</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;SWSTAT, UMCTL2_SWSTAT_sw_done_ack_Msk, UMCTL2_SWSTAT_sw_done_ack_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00515" name="l00515"></a><span class="lineno">  515</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00516" name="l00516"></a><span class="lineno">  516</span> </div>
 <div class="line"><a id="l00517" name="l00517"></a><span class="lineno">  517</span>    <span class="comment">// Run Read DQS Gate Training (Note: Write Leveling is DDR3-only; do NOT set PIR.WL for DDR2)</span></div>
 <div class="line"><a id="l00518" name="l00518"></a><span class="lineno">  518</span>    phy-&gt;PIR = DDRPHY_PIR_INIT_Msk | DDRPHY_PIR_QSGATE_Msk;</div>
-<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00519" name="l00519"></a><span class="lineno">  519</span>    <span class="keywordflow">if</span> (waitMaskSet(phy-&gt;PGSR0, DDRPHY_PGSR0_IDONE_Msk, DDRPHY_PGSR0_IDONE_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00520" name="l00520"></a><span class="lineno">  520</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00521" name="l00521"></a><span class="lineno">  521</span>    <span class="keywordflow">if</span> (phy-&gt;PGSR0 &amp; DDRPHY_PGSR0_QSGERR_Msk)</div>
-<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>        <span class="keywordflow">return</span> error_t::FAIL;</div>
+<div class="line"><a id="l00522" name="l00522"></a><span class="lineno">  522</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689cac2759effffc94bb9acc71d69fe3e8a1f">error_t::FAIL</a>;</div>
 <div class="line"><a id="l00523" name="l00523"></a><span class="lineno">  523</span> </div>
 <div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span>    <span class="comment">// TRM Table 6.9-1 Step 17: Re-enable dfi_init_complete_en and controller auto-refresh</span></div>
 <div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>    ctl-&gt;SWCTL = 0x00000000UL;</div>
 <div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    ctl-&gt;DFIMISC |= UMCTL2_DFIMISC_dfi_init_complete_en_Msk;</div>
 <div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>    ctl-&gt;SWCTL = UMCTL2_SWCTL_sw_done_Msk;</div>
-<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;SWSTAT, UMCTL2_SWSTAT_sw_done_ack_Msk, UMCTL2_SWSTAT_sw_done_ack_Msk) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span>    <span class="keywordflow">if</span> (waitMaskSet(ctl-&gt;SWSTAT, UMCTL2_SWSTAT_sw_done_ack_Msk, UMCTL2_SWSTAT_sw_done_ack_Msk) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span> </div>
 <div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span>    ctl-&gt;RFSHCTL3 &amp;= ~UMCTL2_RFSHCTL3_dis_auto_refresh_Msk;</div>
 <div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>    ctl-&gt;RFSHCTL3 ^= UMCTL2_RFSHCTL3_refresh_update_level_Msk;</div>
@@ -635,7 +635,7 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00541" name="l00541"></a><span class="lineno">  541</span>    ctl-&gt;PCTRL_6 = UMCTL2_PCTRL_0_port_en_Msk;</div>
 <div class="line"><a id="l00542" name="l00542"></a><span class="lineno">  542</span>    ctl-&gt;PCTRL_7 = UMCTL2_PCTRL_0_port_en_Msk;</div>
 <div class="line"><a id="l00543" name="l00543"></a><span class="lineno">  543</span> </div>
-<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00544" name="l00544"></a><span class="lineno">  544</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00545" name="l00545"></a><span class="lineno">  545</span>}</div>
 <div class="line"><a id="l00546" name="l00546"></a><span class="lineno">  546</span><span class="comment"></span> </div>
 <div class="line"><a id="l00547" name="l00547"></a><span class="lineno">  547</span><span class="comment">/**</span></div>
@@ -660,22 +660,22 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00566" name="l00566"></a><span class="lineno">  566</span>    TZC0_DEV-&gt;REGION[0].ATTRIBUTES = TZC_REGION_ATTRIBUTES_s_rd_en_Msk | TZC_REGION_ATTRIBUTES_s_wr_en_Msk;</div>
 <div class="line"><a id="l00567" name="l00567"></a><span class="lineno">  567</span>    TZC0_DEV-&gt;REGION[0].ID_ACCESS  = 0xFFFFFFFFUL; <span class="comment">// Permit Non-Secure masters as well</span></div>
 <div class="line"><a id="l00568" name="l00568"></a><span class="lineno">  568</span>    TZC0_DEV-&gt;GATE_KEEPER          = 0x0000000FUL; <span class="comment">// Open filter channels 0..3</span></div>
-<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>    <span class="keywordflow">if</span> (waitMaskSet(TZC0_DEV-&gt;GATE_KEEPER, 0x000F0000UL, 0x000F0000UL) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00569" name="l00569"></a><span class="lineno">  569</span>    <span class="keywordflow">if</span> (waitMaskSet(TZC0_DEV-&gt;GATE_KEEPER, 0x000F0000UL, 0x000F0000UL) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00570" name="l00570"></a><span class="lineno">  570</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00571" name="l00571"></a><span class="lineno">  571</span> </div>
 <div class="line"><a id="l00572" name="l00572"></a><span class="lineno">  572</span>    <span class="comment">// TZC2 (Channels 0..2: PDMA/SDH/USB/NAND, Crypto)</span></div>
 <div class="line"><a id="l00573" name="l00573"></a><span class="lineno">  573</span>    TZC2_DEV-&gt;REGION[0].ATTRIBUTES = TZC_REGION_ATTRIBUTES_s_rd_en_Msk | TZC_REGION_ATTRIBUTES_s_wr_en_Msk;</div>
 <div class="line"><a id="l00574" name="l00574"></a><span class="lineno">  574</span>    TZC2_DEV-&gt;REGION[0].ID_ACCESS  = 0xFFFFFFFFUL;</div>
 <div class="line"><a id="l00575" name="l00575"></a><span class="lineno">  575</span>    TZC2_DEV-&gt;GATE_KEEPER          = 0x00000007UL; <span class="comment">// Open filter channels 0..2</span></div>
-<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>    <span class="keywordflow">if</span> (waitMaskSet(TZC2_DEV-&gt;GATE_KEEPER, 0x00070000UL, 0x00070000UL) != error_t::ERROR_NONE)</div>
-<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00576" name="l00576"></a><span class="lineno">  576</span>    <span class="keywordflow">if</span> (waitMaskSet(TZC2_DEV-&gt;GATE_KEEPER, 0x00070000UL, 0x00070000UL) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
+<div class="line"><a id="l00577" name="l00577"></a><span class="lineno">  577</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00578" name="l00578"></a><span class="lineno">  578</span> </div>
 <div class="line"><a id="l00579" name="l00579"></a><span class="lineno">  579</span>    <span class="comment">// Restore unused peripheral clocks while keeping DDR0/DDR6 clocks enabled</span></div>
 <div class="line"><a id="l00580" name="l00580"></a><span class="lineno">  580</span>    unlockSecureReg();</div>
 <div class="line"><a id="l00581" name="l00581"></a><span class="lineno">  581</span>    CLK-&gt;SYSCLK0 = savedSysClk0 | CLK_SYSCLK0_DDR0CKEN_Msk | CLK_SYSCLK0_DDR6CKEN_Msk;</div>
 <div class="line"><a id="l00582" name="l00582"></a><span class="lineno">  582</span>    lockSecureReg();</div>
 <div class="line"><a id="l00583" name="l00583"></a><span class="lineno">  583</span> </div>
-<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00584" name="l00584"></a><span class="lineno">  584</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00585" name="l00585"></a><span class="lineno">  585</span>}</div>
 <div class="line"><a id="l00586" name="l00586"></a><span class="lineno">  586</span><span class="comment"></span> </div>
 <div class="line"><a id="l00587" name="l00587"></a><span class="lineno">  587</span><span class="comment">/**</span></div>
@@ -704,7 +704,7 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00610" name="l00610"></a><span class="lineno">  610</span> </div>
 <div class="line"><a id="l00611" name="l00611"></a><span class="lineno">  611</span>    <span class="comment">// Step 1: DDR-PLL &amp; Clocks</span></div>
 <div class="line"><a id="l00612" name="l00612"></a><span class="lineno">  612</span>    result = configureDdrPllAndClocks();</div>
-<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>    <span class="keywordflow">if</span> (result != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00613" name="l00613"></a><span class="lineno">  613</span>    <span class="keywordflow">if</span> (result != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00614" name="l00614"></a><span class="lineno">  614</span>        <span class="keywordflow">return</span> result;</div>
 <div class="line"><a id="l00615" name="l00615"></a><span class="lineno">  615</span> </div>
 <div class="line"><a id="l00616" name="l00616"></a><span class="lineno">  616</span>    <span class="comment">// Step 2: Reset sequence (TRM p.418)</span></div>
@@ -714,10 +714,10 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00620" name="l00620"></a><span class="lineno">  620</span> </div>
 <div class="line"><a id="l00621" name="l00621"></a><span class="lineno">  621</span>    <span class="comment">// De-assert APB reset first while keeping core &amp; PUB in reset, then poll MCTLPRST == 0</span></div>
 <div class="line"><a id="l00622" name="l00622"></a><span class="lineno">  622</span>    SYS-&gt;IPRST0 &amp;= ~SYS_IPRST0_MCTLPRST_Msk;</div>
-<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    <span class="keywordflow">if</span> (waitMaskSet(SYS-&gt;IPRST0, SYS_IPRST0_MCTLPRST_Msk, 0UL) != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00623" name="l00623"></a><span class="lineno">  623</span>    <span class="keywordflow">if</span> (waitMaskSet(SYS-&gt;IPRST0, SYS_IPRST0_MCTLPRST_Msk, 0UL) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00624" name="l00624"></a><span class="lineno">  624</span>    {</div>
 <div class="line"><a id="l00625" name="l00625"></a><span class="lineno">  625</span>        lockSecureReg();</div>
-<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00626" name="l00626"></a><span class="lineno">  626</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00627" name="l00627"></a><span class="lineno">  627</span>    }</div>
 <div class="line"><a id="l00628" name="l00628"></a><span class="lineno">  628</span>    lockSecureReg();</div>
 <div class="line"><a id="l00629" name="l00629"></a><span class="lineno">  629</span> </div>
@@ -730,20 +730,20 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00636" name="l00636"></a><span class="lineno">  636</span>    <span class="comment">// Step 4: Release uMCTL2 core reset and DDR PHY PUB reset</span></div>
 <div class="line"><a id="l00637" name="l00637"></a><span class="lineno">  637</span>    unlockSecureReg();</div>
 <div class="line"><a id="l00638" name="l00638"></a><span class="lineno">  638</span>    SYS-&gt;IPRST0 &amp;= ~(SYS_IPRST0_MCTLCRST_Msk | SYS_IPRST0_DDRPUBRST_Msk);</div>
-<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>    <span class="keywordflow">if</span> (waitMaskSet(SYS-&gt;IPRST0, SYS_IPRST0_MCTLCRST_Msk | SYS_IPRST0_DDRPUBRST_Msk, 0UL) != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00639" name="l00639"></a><span class="lineno">  639</span>    <span class="keywordflow">if</span> (waitMaskSet(SYS-&gt;IPRST0, SYS_IPRST0_MCTLCRST_Msk | SYS_IPRST0_DDRPUBRST_Msk, 0UL) != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00640" name="l00640"></a><span class="lineno">  640</span>    {</div>
 <div class="line"><a id="l00641" name="l00641"></a><span class="lineno">  641</span>        lockSecureReg();</div>
-<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>        <span class="keywordflow">return</span> error_t::TIMEOUT;</div>
+<div class="line"><a id="l00642" name="l00642"></a><span class="lineno">  642</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a>;</div>
 <div class="line"><a id="l00643" name="l00643"></a><span class="lineno">  643</span>    }</div>
 <div class="line"><a id="l00644" name="l00644"></a><span class="lineno">  644</span>    lockSecureReg();</div>
 <div class="line"><a id="l00645" name="l00645"></a><span class="lineno">  645</span> </div>
 <div class="line"><a id="l00646" name="l00646"></a><span class="lineno">  646</span>    result = initializeDdrPhyAndBringUp();</div>
-<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>    <span class="keywordflow">if</span> (result != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00647" name="l00647"></a><span class="lineno">  647</span>    <span class="keywordflow">if</span> (result != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00648" name="l00648"></a><span class="lineno">  648</span>        <span class="keywordflow">return</span> result;</div>
 <div class="line"><a id="l00649" name="l00649"></a><span class="lineno">  649</span> </div>
 <div class="line"><a id="l00650" name="l00650"></a><span class="lineno">  650</span>    <span class="comment">// Step 5: Open SSMCC / TZC-400 channels so CA35 and DMA masters can access 0x80000000</span></div>
 <div class="line"><a id="l00651" name="l00651"></a><span class="lineno">  651</span>    result = configureSsmccTzc400();</div>
-<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>    <span class="keywordflow">if</span> (result != error_t::ERROR_NONE)</div>
+<div class="line"><a id="l00652" name="l00652"></a><span class="lineno">  652</span>    <span class="keywordflow">if</span> (result != <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line"><a id="l00653" name="l00653"></a><span class="lineno">  653</span>        <span class="keywordflow">return</span> result;</div>
 <div class="line"><a id="l00654" name="l00654"></a><span class="lineno">  654</span> </div>
 <div class="line"><a id="l00655" name="l00655"></a><span class="lineno">  655</span>    <span class="comment">// Re-enable automatic DDR core clock gating if desired (optional)</span></div>
@@ -753,7 +753,7 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00659" name="l00659"></a><span class="lineno">  659</span> </div>
 <div class="line"><a id="l00660" name="l00660"></a><span class="lineno">  660</span>    __DSB();</div>
 <div class="line"><a id="l00661" name="l00661"></a><span class="lineno">  661</span>    __ISB();</div>
-<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00662" name="l00662"></a><span class="lineno">  662</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00663" name="l00663"></a><span class="lineno">  663</span>}</div>
 <div class="line"><a id="l00664" name="l00664"></a><span class="lineno">  664</span><span class="comment"></span> </div>
 <div class="line"><a id="l00665" name="l00665"></a><span class="lineno">  665</span><span class="comment">/**</span></div>
@@ -788,10 +788,10 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00694" name="l00694"></a><span class="lineno">  694</span>        <span class="keyword">volatile</span> uint32_t *addr = (<span class="keyword">volatile</span> uint32_t *)(DDR_BASE + offsets[i]);</div>
 <div class="line"><a id="l00695" name="l00695"></a><span class="lineno">  695</span>        uint32_t expected = 0xA55A0000UL ^ (offsets[i] &gt;&gt; 2) ^ (i * 0x1111UL);</div>
 <div class="line"><a id="l00696" name="l00696"></a><span class="lineno">  696</span>        <span class="keywordflow">if</span> (*addr != expected)</div>
-<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>            <span class="keywordflow">return</span> error_t::FAIL;</div>
+<div class="line"><a id="l00697" name="l00697"></a><span class="lineno">  697</span>            <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689cac2759effffc94bb9acc71d69fe3e8a1f">error_t::FAIL</a>;</div>
 <div class="line"><a id="l00698" name="l00698"></a><span class="lineno">  698</span>    }</div>
 <div class="line"><a id="l00699" name="l00699"></a><span class="lineno">  699</span> </div>
-<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>    <span class="keywordflow">return</span> error_t::ERROR_NONE;</div>
+<div class="line"><a id="l00700" name="l00700"></a><span class="lineno">  700</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>;</div>
 <div class="line"><a id="l00701" name="l00701"></a><span class="lineno">  701</span>}</div>
 <div class="line"><a id="l00702" name="l00702"></a><span class="lineno">  702</span> </div>
 <div class="line"><a id="l00703" name="l00703"></a><span class="lineno">  703</span><span class="keyword">extern</span> <span class="stringliteral">&quot;C&quot;</span></div>
@@ -1011,6 +1011,9 @@ $(function(){initNavTree('msp__ma35h0xx_8cpp_source.html','',''); });
 <div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span> </div>
 <div class="ttc" id="aconfig__m251_8h_html_ad18f35ad4210510ae190e270e2790192"><div class="ttname"><a href="config__m251_8h.html#ad18f35ad4210510ae190e270e2790192">THREAD_GIVEN_CLOCK</a></div><div class="ttdeci">#define THREAD_GIVEN_CLOCK</div><div class="ttdef"><b>Definition</b> <a href="config__m251_8h_source.html#l00025">config_m251.h:25</a></div></div>
 <div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689c"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a></div><div class="ttdeci">error_t</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca070a0fb40f6c308ab544b227660aadff">error_t::TIMEOUT</a></div><div class="ttdeci">@ TIMEOUT</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a></div><div class="ttdeci">@ ERROR_NONE</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689cac2759effffc94bb9acc71d69fe3e8a1f"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689cac2759effffc94bb9acc71d69fe3e8a1f">error_t::FAIL</a></div><div class="ttdeci">@ FAIL</div></div>
 <div class="ttc" id="ainstance_8h_html"><div class="ttname"><a href="instance_8h.html">instance.h</a></div></div>
 <div class="ttc" id="ainstance_8h_html_ad81e30048cd2731dfc1fd15d25ccecab"><div class="ttname"><a href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a></div><div class="ttdeci">Clock clock</div></div>
 <div class="ttc" id="anamespacesemaphore_html"><div class="ttname"><a href="https://mymy49.github.io/yss/namespacesemaphore.html">semaphore</a></div></div>

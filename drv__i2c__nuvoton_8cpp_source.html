@@ -144,7 +144,7 @@ $(function(){initNavTree('drv__i2c__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="comment">// Calculate clock divider. Formula: divider = (PCLK / (4 * BusClock)) - 1</span></div>
 <div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    div = (uint32_t)(((div * 10) / (busClock * 4) + 5) / 10 - 1);;</div>
 <div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordflow">if</span>(div &lt; 4)</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">return</span> error_t::WRONG_CLOCK_FREQUENCY;</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        <span class="keywordflow">return</span> error_t::INVALID_CLOCK_FREQUENCY;</div>
 <div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
 <div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    mDev-&gt;CLKDIV = div;</div>
 <div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    mDev-&gt;CTL0 |= I2C_CTL0_I2CEN_Msk | I2C_CTL0_INTEN_Msk;</div>

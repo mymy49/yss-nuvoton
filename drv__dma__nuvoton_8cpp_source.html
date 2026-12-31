@@ -302,7 +302,7 @@ $(function(){initNavTree('drv__dma__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>        src2 = (uint32_t)(uint64_t)&amp;((uint32_t*)src)[count / 2];</div>
 <div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>        <span class="keywordflow">break</span>;</div>
 <div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    default :</div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keywordflow">return</span> error_t::WRONG_CONFIG;</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>        <span class="keywordflow">return</span> error_t::INVALID_CONFIG;</div>
 <div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    }</div>
 <div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span> </div>
 <div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <span class="keywordflow">if</span>(dmaInfo.ctl &amp; 1 &lt;&lt; 14) <span class="comment">// Memory -&gt; Peripheral</span></div>

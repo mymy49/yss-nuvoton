@@ -292,10 +292,10 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca4edc8aade11e1de7bbbdc04704baae5f">ERROR_NONE</a></span> on success, <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca55d0739281b0e2905a33d2509e07afaf">NOT_SUPPORTED_YET</a></span> for slave mode, or <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca7eb40ba17cf62c28a85c282a635e5301">DMA_ALLOCATION_FAILED</a></span> if DMA allocation fails. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt">ERROR_NONE</span> on success, <span class="tt">NOT_SUPPORTED_YET</span> for slave mode, or <span class="tt">DMA_ALLOCATION_FAILED</span> if DMA allocation fails. </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-12-02 </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Slave mode (<span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#afe392d28665ff51d2c529a53df0528ffaad8a0632ee477e77f43de763176902b1">MODE_SUB</a></span>) is not yet supported and returns <span class="tt">error_t::NOT_SUPPORTED_YET</span>. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Slave mode (<span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#afe392d28665ff51d2c529a53df0528ffaad8a0632ee477e77f43de763176902b1">MODE_SUB</a></span>) is not yet supported and returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca9aa273ba67888312ed61ec49edd0cc92">error_t::NOT_SUPPORTED_YET</a></span>. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Allocates two independent DMA channels (<span class="tt">mTxDma</span> and <span class="tt">mRxDma</span>) and binds their peripheral request sources. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd>The QSPI peripheral clock must be enabled via <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classDrv.html#a192e68abd17478eb7fef1556990633a0">enableClock()</a></span> and DMA subsystem must be initialized. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>FIFO thresholds, PDMA reset, and both TX/RX DMA channels are configured and ready for transfers. </dd></dl>
@@ -352,7 +352,7 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca4edc8aade11e1de7bbbdc04704baae5f">ERROR_NONE</a></span> on success, or <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca8aa24e38ad890a469acc0669342a1848">WRONG_CLOCK_FREQUENCY</a></span> if the target frequency cannot be satisfied. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt">ERROR_NONE</span> on success, or <span class="tt">INVALID_CLOCK_FREQUENCY</span> if the target frequency cannot be satisfied. </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-12-02 </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Disables and re-enables the QSPI controller while updating clock settings; do not call during an active transfer. </dd></dl>
@@ -400,7 +400,7 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca4edc8aade11e1de7bbbdc04704baae5f">ERROR_NONE</a></span> on success. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt">ERROR_NONE</span> on success. </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-12-02 </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Blocks the calling thread via <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/namespacethread.html#aaa349a9c5a01e3248acc2793b8d8bac1">thread::yield()</a></span> until the QSPI hardware busy flag clears. </dd></dl>
@@ -454,7 +454,7 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca4edc8aade11e1de7bbbdc04704baae5f">ERROR_NONE</a></span> on success. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt">ERROR_NONE</span> on success. </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-12-02 </dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>On Cortex-A35 (<span class="tt">YSS__CORE_CA35_H_GENERIC</span>), performs D-Cache clean-invalidate before DMA and invalidate after DMA. Ensure <span class="tt">data</span> is properly aligned or isolated from unrelated variables in the same 64-byte cache line. </dd></dl>
@@ -502,10 +502,10 @@ Additional Inherited Members</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca4edc8aade11e1de7bbbdc04704baae5f">ERROR_NONE</a></span> on success, or <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689cac393c2a3aa19596834d3fc0edd5c110e">WRONG_DIRECTION</a></span> if <span class="tt">dataform</span> disables transmission. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> Returns <span class="tt">ERROR_NONE</span> on success, or <span class="tt">INVALID_DIRECTION</span> if <span class="tt">dataform</span> disables transmission. </dd></dl>
 <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-12-02 </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Returns <span class="tt">error_t::WRONG_DIRECTION</span> without transmitting if <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a></span> is false for the given <span class="tt">dataform</span>. </dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Returns <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689cab4999f944362a0812c020f2a5d5ceb8a">error_t::INVALID_DIRECTION</a></span> without transmitting if <span class="tt"><a class="elRef" href="https://mymy49.github.io/yss/classQuadspi.html#affc88aa15d099410eadebd780fd87625">mTxFlag</a></span> is false for the given <span class="tt">dataform</span>. </dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Clears the RX FIFO after the transfer completes to prevent stale bytes from affecting subsequent reads. </dd></dl>
 <dl class="section pre"><dt>Precondition</dt><dd><span class="tt"><a class="el" href="#a2f769259edb1305b074423e1fef1d02a" title="Initializes the Nuvoton QSPI master peripheral and allocates TX/RX DMA channels.">initialize()</a></span> and <span class="tt"><a class="el" href="#a4356d0f00bd582ee8d35297cdb747301" title="Configures target device timing specifications (clock divider, capacity, and CPOL/CPHA mode).">setSpecification()</a></span> must have been called, and <span class="tt">dataform</span> must enable TX. </dd></dl>
 <dl class="section post"><dt>Postcondition</dt><dd>The word is transmitted and the QSPI RX FIFO is cleared. </dd></dl>

@@ -160,9 +160,9 @@ Additional Inherited Members</h2></td></tr>
 <div class="fragment"><div class="line"><span class="comment">// Example from bootloader/App/src/bsp.cpp (MA35H0)</span></div>
 <div class="line"><a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.lock();</div>
 <div class="line"><a class="code hl_enumerationRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a> result = <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableEpll(); <span class="comment">// 500 MHz (SYSCLK0 = 250 MHz)</span></div>
-<div class="line"><span class="keywordflow">if</span> (result == error_t::ERROR_NONE)</div>
+<div class="line"><span class="keywordflow">if</span> (result == <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line">    result = <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableDdrpll(Clock::PLL_MODE_INTEGER, 1, 50, 6); <span class="comment">// 200 MHz</span></div>
-<div class="line"><span class="keywordflow">if</span> (result == error_t::ERROR_NONE)</div>
+<div class="line"><span class="keywordflow">if</span> (result == <a class="code hl_enumvalueRef" href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a>)</div>
 <div class="line">{</div>
 <div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableSysclk0Clock(CLK_SYSCLK0_DDR0CKEN_Pos);</div>
 <div class="line">    <a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.enableSysclk0Clock(CLK_SYSCLK0_DDR6CKEN_Pos);</div>
@@ -172,6 +172,7 @@ Additional Inherited Members</h2></td></tr>
 <div class="line">}</div>
 <div class="line"><a class="code hl_variable" href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a>.unlock();</div>
 <div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689c"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689c">error_t</a></div><div class="ttdeci">error_t</div></div>
+<div class="ttc" id="aerror_8h_html_ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496"><div class="ttname"><a href="https://mymy49.github.io/yss/error_8h.html#ac7659d73a8cdedc08e9f566bb406689ca6a6f8d2f1d20e8b949977ed167b24496">error_t::ERROR_NONE</a></div><div class="ttdeci">@ ERROR_NONE</div></div>
 <div class="ttc" id="ainstance_8h_html_ad81e30048cd2731dfc1fd15d25ccecab"><div class="ttname"><a href="instance_8h.html#ad81e30048cd2731dfc1fd15d25ccecab">clock</a></div><div class="ttdeci">Clock clock</div></div>
 </div><!-- fragment --> <dl class="section author"><dt>Author</dt><dd>Yoon-Ki Hong </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-12-27 </dd></dl>

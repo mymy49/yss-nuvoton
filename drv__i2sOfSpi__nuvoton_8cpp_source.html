@@ -175,7 +175,7 @@ $(function(){initNavTree('drv__i2sOfSpi__nuvoton_8cpp_source.html','',''); });
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    bclk = bclk / spec.sampleRate;</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    bclk--;</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    <span class="keywordflow">if</span>(bclk &lt; 0)</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> error_t::WRONG_CLOCK_FREQUENCY;</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordflow">return</span> error_t::INVALID_CLOCK_FREQUENCY;</div>
 <div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>    </div>
 <div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    mclk = mclk / spec.sampleRate;</div>
 <div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
