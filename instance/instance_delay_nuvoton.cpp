@@ -130,5 +130,20 @@ void setDelayTimer(threadId_t id, uint64_t sleepTime)
 	RUNTIME_DEV->CTL |= TIMER_CTL_CNTEN_Msk;
 }
 
+/**
+ * @details Stops the hardware delay timer, clears any pending interrupt flag and counter
+ *          value, and invalidates the cached sleep duration and target thread ID so a
+ *          removed or already-woken thread cannot receive a stale timer signal.
+ * @see setDelayTimer(), ISR_DELAY_TIME()
+ */
+void stopDelayTimer(void)
+{
+	RUNTIME_DEV->CTL &= ~TIMER_CTL_CNTEN_Msk;
+	RUNTIME_DEV->INTSTS = TIMER_INTSTS_TIF_Msk;
+	RUNTIME_DEV->CNT = 0;
+	gSleepTime = 0;
+	gSleepId = -1;
+}
+
 #endif
 
