@@ -98,9 +98,10 @@ var searchData=
   ['getx_95',['getX',['https://mymy49.github.io/yss/classArea.html#a6070b44aae620e34cb7ab71d64046dbe',1,'Area::getX()'],['https://mymy49.github.io/yss/classPosition.html#a9de720eaff0dabce5d783c8bc43b7096',1,'Position::getX()']]],
   ['gety_96',['getY',['https://mymy49.github.io/yss/classArea.html#a66227506827c613a5a9c9aa200af1582',1,'Area::getY()'],['https://mymy49.github.io/yss/classPosition.html#a4400466675bf6cf498bf8d9e68c54e94',1,'Position::getY()']]],
   ['ghandlercnt_97',['gHandlerCnt',['https://mymy49.github.io/yss/namespacetactileSwitch.html#a6ab850c265be027fd0e9a8d55d9c89bd',1,'tactileSwitch']]],
-  ['gnuvotonaudio10configdescriptor_98',['gNuvotonAudio10ConfigDescriptor',['../UsbClass__NuvotonAudio10_8cpp.html#aee461896ada3bc4cb24247c624961518',1,'UsbClass_NuvotonAudio10.cpp']]],
-  ['gnuvotoncdcconfigdescriptor_99',['gNuvotonCdcConfigDescriptor',['../UsbClass__NuvotonCdc_8cpp.html#a91d74666ed51e2f15f914a9127f052d1',1,'UsbClass_NuvotonCdc.cpp']]],
-  ['gnuvotondualcdcconfigdescriptor_100',['gNuvotonDualCdcConfigDescriptor',['../UsbClass__NuvotonDualCdc_8cpp.html#a69a5c5d26c14888ba000b79fa722a2c6',1,'UsbClass_NuvotonDualCdc.cpp']]],
-  ['gpio_101',['Gpio',['https://mymy49.github.io/yss/classGpio.html',1,'Gpio'],['https://mymy49.github.io/yss/classGpio.html#a5175ed988cd4a6375f655d47f8b2a989',1,'Gpio::Gpio()']]],
-  ['gpio_2eh_102',['Gpio.h',['https://mymy49.github.io/yss/Gpio_8h.html',1,'']]]
+  ['gmutex_98',['gMutex',['https://mymy49.github.io/yss/namespacetactileSwitch.html#a6f9c4df17b2e28a0949c71891ee8cc7e',1,'tactileSwitch']]],
+  ['gnuvotonaudio10configdescriptor_99',['gNuvotonAudio10ConfigDescriptor',['../UsbClass__NuvotonAudio10_8cpp.html#aee461896ada3bc4cb24247c624961518',1,'UsbClass_NuvotonAudio10.cpp']]],
+  ['gnuvotoncdcconfigdescriptor_100',['gNuvotonCdcConfigDescriptor',['../UsbClass__NuvotonCdc_8cpp.html#a91d74666ed51e2f15f914a9127f052d1',1,'UsbClass_NuvotonCdc.cpp']]],
+  ['gnuvotondualcdcconfigdescriptor_101',['gNuvotonDualCdcConfigDescriptor',['../UsbClass__NuvotonDualCdc_8cpp.html#a69a5c5d26c14888ba000b79fa722a2c6',1,'UsbClass_NuvotonDualCdc.cpp']]],
+  ['gpio_102',['Gpio',['https://mymy49.github.io/yss/classGpio.html',1,'Gpio'],['https://mymy49.github.io/yss/classGpio.html#a5175ed988cd4a6375f655d47f8b2a989',1,'Gpio::Gpio()']]],
+  ['gpio_2eh_103',['Gpio.h',['https://mymy49.github.io/yss/Gpio_8h.html',1,'']]]
 ];
